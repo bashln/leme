@@ -35,16 +35,16 @@ describe("parseUserMessageLink", () => {
   it("extracts a URL followed by a comment", () => {
     expect(
       parseUserMessageLink(
-        "https://github.com/lemehq/leme/pull/226 check this",
+        "https://github.com/bashln/leme/pull/226 check this",
       ),
     ).toEqual({
       link: {
-        url: "https://github.com/lemehq/leme/pull/226",
+        url: "https://github.com/bashln/leme/pull/226",
         host: "github.com",
-        displayUrl: "github.com/lemehq/leme/pull/226",
+        displayUrl: "github.com/bashln/leme/pull/226",
         githubWorkItem: {
           kind: "pr",
-          repo: "lemehq/leme",
+          repo: "bashln/leme",
           number: 226,
         },
       },

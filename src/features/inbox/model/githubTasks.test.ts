@@ -223,7 +223,7 @@ describe("dedupeInboxItems", () => {
         number: 10,
         updatedAt: "2026-08-27T10:00:00Z",
         projectPath: "/tmp/agent-terminal",
-        repo: "lemehq/leme",
+        repo: "bashln/leme",
       }),
       item({
         number: 10,
@@ -239,7 +239,7 @@ describe("dedupeInboxItems", () => {
     expect(deduped).toHaveLength(1);
     expect(deduped[0]?.projectPath).toBe("/tmp/monocode");
     expect(inboxItemKey(deduped[0]!)).toBe(
-      "github:lemehq/leme:issue:10",
+      "github:bashln/leme:issue:10",
     );
   });
 
@@ -297,7 +297,7 @@ describe("groupProjectsByRepo", () => {
   it("fetches each GitHub remote once", () => {
     expect(
       groupProjectsByRepo([
-        { path: "/tmp/monocode", repo: "lemehq/leme" },
+        { path: "/tmp/monocode", repo: "bashln/leme" },
         { path: "/tmp/agent-terminal", repo: "LemeHQ/leme" },
         { path: "/tmp/docs", repo: "acme/docs" },
       ]).map((project) => project.path),

@@ -14,7 +14,7 @@ cherry-pick e migração de dado.
 | `mobile/app.json` | `MonoCode` / `hardbeat920.monocode-mobile` / scheme `monocode` | `Leme` / `dev.leme.mobile` / scheme `leme` |
 | `src/`, `mobile/src/`, `index.html` | 127 arquivos | `Leme` em toda string visível |
 | `src-tauri/src/control_cli.rs`, `macos.rs` | texto da CLI e do bundle de dev | `Leme` |
-| Updater | release do `hardbeat920` | `github.com/lemehq/leme` (repo ainda não existe) |
+| Updater | release do `hardbeat920` | `github.com/bashln/leme` (repo ainda não existe) |
 | Star prompt do GitHub | pedia estrela no repo do upstream, via `gh` na conta do usuário | removido (componente, teste e comandos Rust) |
 | README, NOTICE | página do upstream | página do Leme, com atribuição |
 
@@ -29,6 +29,8 @@ cherry-pick e migração de dado.
 
 ## Pendente
 
-- Repositório `lemehq/leme` para o updater e os links de release.
+- Repositório criado em `github.com/bashln/leme`; o updater já aponta para ele,
+  mas não existe release publicado.
 - Ícone, splash e loja.
+- Site provisório em GitHub Pages (ver TODO.md).
 - `.github/workflows/release.yml` ainda publica com nome e conta do upstream.
