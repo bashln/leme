@@ -1,5 +1,33 @@
 {
+  "mobile-lint": {
+    "hash": "7e6b045b957d",
+    "status": 0
+  },
+  "mobile-types": {
+    "hash": "e3b0c44298fc",
+    "status": 0
+  },
+  "runtime": {
+    "hash": "e3b0c44298fc",
+    "status": 0
+  },
+  "rust-clippy": {
+    "hash": "e3b0c44298fc",
+    "status": 0
+  },
+  "rust-fmt": {
+    "hash": "e3b0c44298fc",
+    "status": 0
+  },
+  "rust-test": {
+    "hash": "e3b0c44298fc",
+    "status": 0
+  },
   "shell-syntax": {
+    "hash": "e3b0c44298fc",
+    "status": 0
+  },
+  "web-types": {
     "hash": "e3b0c44298fc",
     "status": 0
   },

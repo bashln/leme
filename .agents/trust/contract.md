@@ -20,3 +20,12 @@ bin/trust-check --json          # saída para o bot
 ```
 
 `baseline.json` guarda status e hash da saída de cada check. Só transição pass -> fail fecha o gate. Falha que já existia no baseline é dívida registrada, não regressão.
+
+## Checks do repo
+
+O gate cobre tipos (root e mobile), lint (mobile), `cargo fmt`, `cargo clippy`,
+a suíte web (`runtime`, o único pulado por `--static`) e `cargo test`.
+
+Os checks que imprimem tempo ou progresso (`clippy`, `runtime`, `rust-test`)
+guardam a saída completa em `${TMPDIR:-/tmp}/monocode-<check>.log` e só ecoam as
+últimas linhas quando falham. Sucesso tem hash estável; falha chega com rastro.
