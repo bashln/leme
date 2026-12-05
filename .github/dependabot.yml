@@ -2,6 +2,8 @@ version: 2
 updates:
   # Monthly, grouped and capped: a dependency bump should not turn into a phone
   # full of review requests. One PR per ecosystem when it is time to look.
+  # Major de codigo nao entra no PR automatico: exige migracao (Expo, Tauri,
+  # Rust). Security updates continuam vindo mesmo com o ignore.
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -10,6 +12,9 @@ updates:
     groups:
       desktop:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm
     directory: /mobile
@@ -19,6 +24,9 @@ updates:
     groups:
       mobile:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: cargo
     directory: /
@@ -28,7 +36,11 @@ updates:
     groups:
       rust:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
+  # Actions major (v4 -> v6) e validado pelo CI e pode entrar.
   - package-ecosystem: github-actions
     directory: /
     schedule:
