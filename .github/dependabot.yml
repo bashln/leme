@@ -21,6 +21,22 @@ updates:
         update-types:
           - version-update:semver-minor
           - version-update:semver-major
+      - dependency-name: "typescript"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: "cuelume"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: "@codemirror/legacy-modes"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: "streamdown"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
 
   - package-ecosystem: npm
     directory: /mobile
@@ -33,6 +49,36 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # RN/React e o stack nativo sao migracao coordenada; minor de 0.x/19.x
+      # quebra tipos e build. Entram por PR manual com CI verde.
+      - dependency-name: "react-native"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: "react"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: "react-dom"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: "@types/react"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: "@types/react-dom"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: "@react-native-ai/apple"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+      - dependency-name: "react-native-reanimated"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
 
   - package-ecosystem: cargo
     directory: /
