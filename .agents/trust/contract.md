@@ -37,3 +37,8 @@ and `cargo test`.
 Checks that print timing or progress (`clippy`, `runtime`, `rust-test`) keep their
 full output in `${TMPDIR:-/tmp}/monocode-<check>.log` and print only the last
 lines on failure. Success keeps a stable hash; failure arrives with a trail.
+
+`runtime` runs vitest with `--maxWorkers=2`. With the default worker count, nine
+`FilePaneNavigation` tests time out inside `vi.waitFor` on a loaded machine while
+passing in isolation. The cap is an environment fix, not a retry: a real failure
+still fails, and the suite stays deterministic enough for a baseline.
