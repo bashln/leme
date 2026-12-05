@@ -2,6 +2,12 @@
 
 <p align="center"><strong>The cockpit for your coding agents.</strong></p>
 
+<p align="center">
+  <a href="./LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="https://github.com/bashln/leme/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/bashln/leme/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/bashln/leme/actions/workflows/android.yml"><img alt="Android" src="https://github.com/bashln/leme/actions/workflows/android.yml/badge.svg"></a>
+</p>
+
 Leme runs the agents you already use — Claude Code, Codex, Cursor, OpenCode,
 Grok, Antigravity, Pi and others — in one place, on the Linux desktop and on
 your phone.

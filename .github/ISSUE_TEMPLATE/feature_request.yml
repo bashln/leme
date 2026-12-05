@@ -1,38 +1,37 @@
 name: Feature request
-description: Suggest an idea or improvement for MonoCode
-title: "[Feature]: "
-labels: [enhancement]
+description: Propose a change in behaviour, not a bug.
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping improve MonoCode.
-
+        Start with the problem, not the solution. A feature that only fits one
+        workflow is usually better as a setting or a script.
   - type: textarea
     id: problem
     attributes:
-      label: Problem
-      description: What problem would this feature solve?
-      placeholder: Describe the limitation or frustration you are experiencing.
+      label: The problem
+      description: What are you trying to do that Leme makes hard today?
     validations:
       required: true
-
   - type: textarea
-    id: solution
+    id: proposal
     attributes:
-      label: Proposed solution
-      description: What would you like MonoCode to do?
+      label: Your proposal
     validations:
       required: true
-
   - type: textarea
     id: alternatives
     attributes:
-      label: Alternatives considered
-      description: Describe any alternative solutions or workarounds you have tried.
-
-  - type: textarea
-    id: context
+      label: Alternatives you tried
+      description: Another tool, a manual workflow, a workaround.
+  - type: dropdown
+    id: surface
     attributes:
-      label: Additional context
-      description: Add screenshots, examples, or any other useful context.
+      label: Where it applies
+      options:
+        - Desktop app
+        - Mobile app
+        - Headless host
+        - Provider support
+        - Documentation

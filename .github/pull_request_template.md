@@ -1,17 +1,19 @@
-## What changed
-
-<!-- One or two sentences. Keep the PR small. -->
-
 ## Why
 
-<!-- The bug or constraint this addresses. -->
+<!-- The problem this solves. One paragraph. -->
 
-## UI
+## What changed
 
-<!-- Screenshot before/after if this changes chrome or layout. -->
+<!-- Bullets. Keep it to what a reviewer needs. -->
 
-## Checklist
+## How it was verified
 
-- [ ] I ran `npm run check`
-- [ ] This PR is small and focused
-- [ ] I did not mix unrelated changes
+<!-- Paste the gate output. A green build is not a green gate. -->
+
+```
+bin/trust-check
+```
+
+## Risk
+
+<!-- Confirmed / evidence-backed risk / unverified hypothesis. -->

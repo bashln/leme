@@ -46,6 +46,13 @@ jobs:
           echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
           echo "Using NDK $ndk"
 
+      - name: Accept SDK licenses
+        run: |
+          sdk="$ANDROID_HOME"
+          manager="$(ls -1d "$sdk"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -1)"
+          test -n "$manager" || { echo "No sdkmanager in $sdk"; exit 1; }
+          yes | "$manager" --licenses > /dev/null || true
+
       - name: Root dependencies
         run: npm ci --no-audit --no-fund
 
@@ -60,6 +67,15 @@ jobs:
       - name: Build the Rust link module
         run: npm run native:android
         working-directory: mobile
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('mobile/package-lock.json') }}
+          restore-keys: gradle-
 
       - name: Assemble debug APK
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace

@@ -1,71 +1,57 @@
 name: Bug report
-description: Report a problem in MonoCode
-labels: [bug]
+description: Something in Leme does not work as expected.
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        MonoCode supports macOS, Linux, and Windows.
-
+        Remove credentials, tokens and personal paths from logs before pasting.
+        For a security issue, use the private report link instead.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where
+      options:
+        - Desktop app (Linux)
+        - Desktop app (macOS)
+        - Desktop app (Windows)
+        - Mobile app
+        - Headless host
+        - Build or CI
   - type: input
     id: version
     attributes:
-      label: MonoCode version
-      placeholder: "0.1.0"
-    validations:
-      required: true
-
-  - type: dropdown
-    id: os
-    attributes:
-      label: Operating system
-      options:
-        - macOS
-        - Linux
-        - Windows
-    validations:
-      required: true
-
+      label: Leme version
+      description: The version shown in Settings, or the commit you built.
   - type: input
-    id: os-version
-    attributes:
-      label: OS version
-      placeholder: "Windows 11, Ubuntu 24.04, macOS 15.5"
-    validations:
-      required: true
-
-  - type: dropdown
     id: provider
     attributes:
-      label: Provider CLI
-      options:
-        - Claude Code
-        - Codex
-        - Cursor
-        - Grok Build
-        - OpenCode
-        - Pi
-        - omp
-        - fx
-        - Multiple / not sure
-    validations:
-      required: true
-
+      label: Provider and CLI version
+      description: For example Claude Code 2.1.301 or Codex 0.159.0.
   - type: textarea
-    id: what-happened
-    attributes:
-      label: What happened
-      description: What did you expect, and what did you get instead?
-    validations:
-      required: true
-
-  - type: textarea
-    id: repro
+    id: steps
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1.
-        2.
-        3.
+        1. Open ...
+        2. Send ...
+        3. Observe ...
     validations:
       required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Paste text, do not attach secrets.

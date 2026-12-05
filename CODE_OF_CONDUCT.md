@@ -1,9 +1,35 @@
-# Code of Conduct
+# Code of conduct
 
-This project follows the [Contributor Covenant](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
+## Our commitment
 
-Be respectful. Harassment, insults, and bad-faith participation are not welcome.
+We want participation in this project to be free of harassment for everyone,
+regardless of experience level, background, identity or language.
 
-The maintainer may warn, restrict, or ban anyone who makes this worse for others.
+## Expected behaviour
 
-Report conduct issues to the maintainer via GitHub, or privately if you prefer.
+- Discuss ideas, not people. Critique the code, the design or the decision.
+- Assume the other person is acting in good faith, and ask before concluding.
+- Keep reviews specific and actionable.
+- Respect that maintainers have limited review time and may decline a change.
+
+## Unacceptable behaviour
+
+- Insults, personal attacks, or dismissive comments about a person's ability.
+- Harassment in any form, public or private.
+- Publishing someone's private information without permission.
+- Sustained disruption of discussions or issues.
+
+## Scope
+
+This applies to issues, pull requests, discussions, commit messages and any other
+project space.
+
+## Enforcement
+
+Report a problem to the maintainers through GitHub's private reporting. Reports
+are handled confidentially. Maintainers may warn, remove comments, close threads,
+or block accounts, in proportion to the behaviour.
+
+## Attribution
+
+Adapted in spirit from the Contributor Covenant, kept short on purpose.
