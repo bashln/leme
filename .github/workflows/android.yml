@@ -32,10 +32,19 @@ jobs:
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android,i686-linux-android
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Install NDK
-        run: sdkmanager --install "ndk;27.1.12297006"
+      # The runner image ships the Android SDK and several NDKs. Pick the newest
+      # installed NDK instead of driving sdkmanager, whose "tools" package no
+      # longer exists and makes setup-android fail.
+      - name: Select Android SDK and NDK
+        run: |
+          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          test -d "$sdk" || { echo "No Android SDK at $sdk"; exit 1; }
+          ndk="$(ls -1d "$sdk"/ndk/* 2>/dev/null | sort -V | tail -1)"
+          test -n "$ndk" || { echo "No NDK installed in $sdk/ndk"; exit 1; }
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
+          echo "Using NDK $ndk"
 
       - name: Root dependencies
         run: npm ci --no-audit --no-fund
@@ -51,16 +60,10 @@ jobs:
       - name: Build the Rust link module
         run: npm run native:android
         working-directory: mobile
-        env:
-          ANDROID_HOME: ${{ env.ANDROID_SDK_ROOT }}
-          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/27.1.12297006
 
       - name: Assemble debug APK
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
         working-directory: mobile/android
-        env:
-          ANDROID_HOME: ${{ env.ANDROID_SDK_ROOT }}
-          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/27.1.12297006
 
       - uses: actions/upload-artifact@v4
         with:
