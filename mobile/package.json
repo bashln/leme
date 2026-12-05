@@ -78,5 +78,9 @@
     "staticFeatureFlags": {
       "IOS_SYNCHRONOUSLY_UPDATE_UI_PROPS": true
     }
+  },
+  "overrides": {
+    "undici": "^6.29.1",
+    "decode-uri-component": "0.5.1"
   }
 }
