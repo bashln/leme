@@ -15,6 +15,12 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # remend 1.5 mudou o reparo de markdown incremental; volta quando a UI
+      # de streaming for adaptada.
+      - dependency-name: "remend"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
 
   - package-ecosystem: npm
     directory: /mobile
