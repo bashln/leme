@@ -63,8 +63,7 @@
     "submit:ios": "npx eas-cli@latest submit --platform ios --profile production",
     "update:beta": "npx eas-cli@latest update --platform ios --channel beta --environment production",
     "native:ios": "node scripts/build-native-link.mjs ios",
-    "native:android": "node scripts/build-native-link.mjs android",
-    "fix:gradle-wrapper": "node scripts/fix-gradle-wrapper.mjs"
+    "native:android": "node scripts/build-native-link.mjs android"
   },
   "private": true,
   "expo": {
