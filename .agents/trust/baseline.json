@@ -7,6 +7,10 @@
     "hash": "e3b0c44298fc",
     "status": 0
   },
+  "readiness": {
+    "hash": "c10e9e20903e",
+    "status": 0
+  },
   "runtime": {
     "hash": "e3b0c44298fc",
     "status": 0

@@ -46,6 +46,14 @@ grep -q '"productName": "Leme"' src-tauri/tauri.conf.json &&
 grep -q '"name": "Leme"' mobile/app.json &&
   ok "mobile product name" || bad "mobile product name is not Leme"
 
+# 4b. No OTA channel owned by someone else. A build must never fetch a bundle
+# from a project we do not control.
+if grep -q 'u\.expo\.dev' mobile/app.json; then
+  bad "mobile app.json still points at an upstream Expo project"
+else
+  ok "no foreign OTA channel in mobile/app.json"
+fi
+
 # 5. No upstream repository reference in anything we ship.
 leaks=$(git grep -ln 'hardbeat920' -- src src-tauri/src crates mobile/src mobile/modules scripts .github 2>/dev/null || true)
 if [ -z "$leaks" ]; then

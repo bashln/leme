@@ -50,7 +50,7 @@ appimage="$(readlink -f "$appimage")"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-tools_dir="${XDG_CACHE_HOME:-$HOME/.cache}/monocode-build"
+tools_dir="${XDG_CACHE_HOME:-$HOME/.cache}/leme-build"
 appimagetool="$tools_dir/appimagetool-$APPIMAGETOOL_VERSION-x86_64.AppImage"
 mkdir -p "$tools_dir"
 if [[ ! -f "$appimagetool" ]] || ! sha256sum --quiet -c <<<"$APPIMAGETOOL_SHA256  $appimagetool" 2>/dev/null; then
@@ -76,8 +76,15 @@ head -c "$offset" "$appimage" > "$work/runtime"
 (cd "$work" && APPIMAGE_EXTRACT_AND_RUN=1 "$appimage" --appimage-extract >/dev/null)
 appdir="$work/squashfs-root"
 
-if [[ ! -x "$appdir/usr/bin/monocode" ]]; then
-  echo "Unexpected AppImage layout: usr/bin/monocode is missing" >&2
+# The binary name comes from the desktop entry. usr/bin also holds bundled
+# helpers (xdg-open), so a glob is not enough.
+desktop="$(find "$appdir/usr/share/applications" -name '*.desktop' -print -quit 2>/dev/null)"
+bin_name="$(sed -n 's/^Exec=//p' "$desktop" 2>/dev/null | head -1 | awk '{print $1}' | xargs -r basename)"
+if [[ -z "$bin_name" || ! -x "$appdir/usr/bin/$bin_name" ]]; then
+  bin_name="$(find "$appdir/usr/bin" -maxdepth 1 -type f -perm -u+x -printf '%s %f\n' 2>/dev/null | sort -rn | head -1 | awk '{print $2}')"
+fi
+if [[ -z "$bin_name" || ! -x "$appdir/usr/bin/$bin_name" ]]; then
+  echo "Unexpected AppImage layout: no application binary in usr/bin" >&2
   exit 1
 fi
 
@@ -88,7 +95,7 @@ rm -rf "$appdir/usr/lib" "$appdir/apprun-hooks" "$appdir/AppRun.wrapped" "$appdi
 
 cat > "$appdir/AppRun" <<'APPRUN'
 #!/bin/sh
-# MonoCode AppImage entry point. The AppImage uses the host's WebKitGTK stack.
+# Leme AppImage entry point. The AppImage uses the host's WebKitGTK stack.
 HERE="$(dirname "$(readlink -f "$0")")"
 
 webkit_ok=
@@ -107,15 +114,16 @@ if [ -z "$webkit_ok" ]; then
   # WebKit lives in the Nix store instead of /usr/lib. The dynamic linker
   # still finds it when the package is installed.
   cat >&2 <<'EOF'
-MonoCode needs WebKitGTK 4.1 on the host. If startup fails, install it:
+Leme needs WebKitGTK 4.1 on the host. If startup fails, install it:
   Debian/Ubuntu: sudo apt install libwebkit2gtk-4.1-0
   Fedora:        sudo dnf install webkit2gtk4.1
   Arch:          sudo pacman -S webkit2gtk-4.1
 EOF
 fi
 
-exec "$HERE/usr/bin/monocode" "$@"
+exec "$HERE/usr/bin/__LEME_BIN__" "$@"
 APPRUN
+sed -i "s|__LEME_BIN__|$bin_name|g" "$appdir/AppRun"
 chmod +x "$appdir/AppRun"
 
 # Fail loudly if a future bundler change ships libraries somewhere else.

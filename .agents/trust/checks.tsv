@@ -5,6 +5,6 @@ mobile-types	cd mobile && node_modules/.bin/tsc --noEmit
 mobile-lint	cd mobile && node_modules/.bin/eslint src --cache --cache-location=.expo/cache/eslint/
 rust-fmt	cargo fmt --check
 rust-clippy	cargo clippy --workspace --all-targets -- -D warnings > "${TMPDIR:-/tmp}/monocode-clippy.log" 2>&1 || { tail -60 "${TMPDIR:-/tmp}/monocode-clippy.log"; exit 1; }
-runtime	env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE node_modules/.bin/vitest run --reporter=dot > "${TMPDIR:-/tmp}/monocode-vitest.log" 2>&1 || { tail -40 "${TMPDIR:-/tmp}/monocode-vitest.log"; exit 1; }
+runtime	env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE node_modules/.bin/vitest run --reporter=dot --maxWorkers=2 > "${TMPDIR:-/tmp}/monocode-vitest.log" 2>&1 || { tail -40 "${TMPDIR:-/tmp}/monocode-vitest.log"; exit 1; }
 rust-test	env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE cargo test --workspace > "${TMPDIR:-/tmp}/monocode-rust-test.log" 2>&1 || { tail -40 "${TMPDIR:-/tmp}/monocode-rust-test.log"; exit 1; }
 readiness	bin/readiness
