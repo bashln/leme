@@ -8,7 +8,14 @@
 # gate contra um worktree sem ler checks.tsv que o agente pode reescrever.
 set -eu
 
-repo=${1:-.}
+repo=.
+case ${1:-} in
+  '' | --*) ;;
+  *)
+    repo=$1
+    shift
+    ;;
+esac
 repo=$(cd "$repo" 2>/dev/null && pwd) || { printf 'trust-check: repo inexistente: %s\n' "$repo" >&2; exit 66; }
 cd "$repo"
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { printf 'trust-check: nao e repo git: %s\n' "$repo" >&2; exit 66; }
@@ -20,11 +27,11 @@ mode=compare
 accept_failing=0
 static_only=0
 
-case ${2:-} in
+case ${1:-} in
   '') ;;
   --baseline)
     mode=baseline
-    [ "${3:-}" = "--accept-failing" ] && accept_failing=1
+    [ "${2:-}" = "--accept-failing" ] && accept_failing=1
     ;;
   --json) mode=json ;;
   --static) static_only=1 ;;

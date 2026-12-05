@@ -77,6 +77,18 @@ fi
 [ -x bin/trust-check ] && ok "trust gate" || bad "missing bin/trust-check"
 [ -f .agents/trust/baseline.json ] && ok "gate baseline" || bad "missing gate baseline"
 
+# 9. The gate has to accept the flag in the documented position. This regressed
+# once without anyone noticing, and every later run read the flag as a repo path.
+mini=$(mktemp -d)
+printf 'ok\ttrue\n' > "$mini/checks.tsv"
+if OPENBOT_TRUST_CHECKS="$mini/checks.tsv" OPENBOT_TRUST_BASELINE="$mini/base.json" \
+     bin/trust-check --json > /dev/null 2>&1; then
+  ok "gate accepts bin/trust-check --json"
+else
+  bad "gate rejects the documented flag position"
+fi
+rm -rf "$mini"
+
 if [ "$fail" -ne 0 ]; then
   printf '\nreadiness: FAILED\n' >&2
   exit 1
