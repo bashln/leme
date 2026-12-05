@@ -1,29 +1,31 @@
-# Política de providers
+# Provider policy
 
-Regra dura do produto: **nunca falamos com a API do fornecedor**. Falamos com o
-binário oficial, não modificado, que o usuário instalou e autenticou.
+Hard rule of the product: **we never talk to the vendor's API**. We talk to the
+official, unmodified binary that the user installed and authenticated.
 
-Fonte: <https://docs.anthropic.com/en/docs/claude-code/legal-and-compliance>
-(consultado 2026-12-03). Codex e providers ACP seguem a mesma forma.
+Source: <https://docs.anthropic.com/en/docs/claude-code/legal-and-compliance>
+(read 2026-12-03). Codex and ACP providers follow the same shape.
 
-## Proibido
+## Forbidden
 
-- Implementar OAuth do fornecedor ou exibir a tela de login dele dentro do app.
-- Coletar, guardar ou intermediar token de sessão ou credencial de assinatura.
-- Rotear credencial de assinatura (Free/Pro/Max/Ultra) pela nossa infraestrutura.
-- Modificar o binário, ou remover/desabilitar método de autenticação dele.
-- Empacotar o binário no instalador sem Commercial Terms acordados.
-- Usar nome ou logo do fornecedor na marca do produto.
+- Implementing the vendor's OAuth or showing its sign-in screen inside the app.
+- Collecting, storing or intermediating session tokens or subscription credentials.
+- Routing subscription credentials (Free/Pro/Max/Ultra) through our infrastructure.
+- Modifying the binary, or removing or disabling any of its authentication methods.
+- Bundling the binary in the installer without agreed Commercial Terms.
+- Using a vendor name or logo in the product's mark.
 
-## Permitido
+## Allowed
 
-- Usuário logado no binário oficial, com a própria assinatura ou a própria API key.
-- Baixar o binário do canal oficial no primeiro uso, sem redistribuir.
-- Hospedar o binário onde o próprio usuário se autentica, com Commercial Terms.
-- Dizer em texto simples que o produto roda o binário X.
+- The user signed in to the official binary, with their own subscription or key.
+- Downloading the binary from the official channel on first use, without
+  redistributing it.
+- Hosting the binary where the user authenticates themselves, under Commercial
+  Terms.
+- Saying in plain text that the product runs binary X.
 
-## Implicação técnica
+## Technical consequence
 
-Adapter de provider traduz stdio/ACP e gerencia processo, versão e permissões.
-Zero código de credencial no nosso lado. Qualquer PR que toque em token, OAuth ou
-proxy de credencial está errado por construção.
+A provider adapter translates stdio/ACP and manages process, version and
+permissions. Zero credential code on our side. Any PR that touches tokens, OAuth
+or credential proxying is wrong by construction.

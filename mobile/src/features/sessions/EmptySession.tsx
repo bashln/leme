@@ -12,7 +12,7 @@ import { FadingBackground } from "@/features/background/FadingBackground";
 import type { EmptyBackground } from "@/features/background/useEmptyBackground";
 import { PixelMascot } from "@/features/mascots/PixelMascot";
 import type { Project } from "@/features/workspace/types";
-import { MONOCODE_MARK } from "@/ui/brand";
+import { LEME_MARK } from "@/ui/brand";
 import { themedStyles } from "@/ui/theme";
 
 import { COMPOSER_FADE, useSessionLayout } from "./SessionScreen";
@@ -105,7 +105,7 @@ export function EmptySession({
           ) : (
             <>
               <Image
-                source={MONOCODE_MARK}
+                source={LEME_MARK}
                 style={styles.mark}
                 accessibilityIgnoresInvertColors
               />

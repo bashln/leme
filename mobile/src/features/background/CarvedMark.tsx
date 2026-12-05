@@ -1,7 +1,7 @@
 import MaskedView from "@react-native-masked-view/masked-view";
 import { Image, StyleSheet, View } from "react-native";
 
-import { MONOCODE_MARK, MONOCODE_MARK_INVERSE } from "@/ui/brand";
+import { LEME_MARK, LEME_MARK_INVERSE } from "@/ui/brand";
 
 /**
  * The Leme mark cut into the background image, lit from above: a darker
@@ -14,12 +14,12 @@ export function CarvedMark({ size }: { size: number }) {
     <View style={box} accessibilityIgnoresInvertColors>
       {/* The lower lip of the cut catches the light, just below the mark. */}
       <Image
-        source={MONOCODE_MARK}
+        source={LEME_MARK}
         tintColor="#ffffff"
         style={[StyleSheet.absoluteFill, styles.rim]}
       />
       <Image
-        source={MONOCODE_MARK}
+        source={LEME_MARK}
         tintColor="#000000"
         style={[StyleSheet.absoluteFill, styles.floor]}
       />
@@ -27,10 +27,10 @@ export function CarvedMark({ size }: { size: number }) {
           through the mark: the shadow its top edges cast into it. */}
       <MaskedView
         style={StyleSheet.absoluteFill}
-        maskElement={<Image source={MONOCODE_MARK} style={box} />}
+        maskElement={<Image source={LEME_MARK} style={box} />}
       >
         <Image
-          source={MONOCODE_MARK_INVERSE}
+          source={LEME_MARK_INVERSE}
           tintColor="#000000"
           blurRadius={2}
           style={[StyleSheet.absoluteFill, styles.shadow]}

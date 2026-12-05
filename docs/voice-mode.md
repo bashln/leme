@@ -1,74 +1,76 @@
-# Modo voz: conversa direta com o agente
+# Voice mode: talking to the agent
 
-Alvo: falar no fone, ouvir resposta, interromper no meio. Sensação de reunião.
+Goal: speak into a headset, hear the answer, interrupt mid-sentence. It should
+feel like a meeting.
 
-## O que já existe
+## What already exists
 
-| Peça | Estado |
+| Piece | State |
 |---|---|
-| Captura de áudio | `expo-audio`, `mobile/src/features/sessions/DictationBar.tsx` |
-| STT | `AppleTranscription` (iOS 26+), em lote, após a gravação — `mobile/src/features/sessions/dictation.ts` |
-| STT Android | não existe: `transcriber()` retorna `null` fora do iOS |
-| TTS | não existe (`expo-speech` não é dependência) |
-| Interromper turno | existe no host (`stopTurn`), usado pelo mobile |
-| Injeção de instrução no prompt | já é padrão em `src/features/monos/model/monoHabits.ts` |
+| Audio capture | `expo-audio`, `mobile/src/features/sessions/DictationBar.tsx` |
+| STT | `AppleTranscription` (iOS 26+), batch, after recording — `mobile/src/features/sessions/dictation.ts` |
+| STT on Android | does not exist: `transcriber()` returns `null` off iOS |
+| TTS | does not exist (`expo-speech` is not a dependency) |
+| Interrupting a turn | exists in the host (`stopTurn`), used by mobile |
+| Injecting instructions into the prompt | already the pattern in `src/features/monos/model/monoHabits.ts` |
 
-Android está bloqueado de propósito hoje: `mobile/app.json` lista
-`RECORD_AUDIO` e `FOREGROUND_SERVICE` em `blockedPermissions`, e o teste
-`mobile/tests/nativePermissions.test.ts` garante que continuem bloqueados.
+Android is blocked on purpose today: `mobile/app.json` lists `RECORD_AUDIO` and
+`FOREGROUND_SERVICE` in `blockedPermissions`, and `mobile/tests/nativePermissions.test.ts`
+keeps them blocked.
 
-## Desenho
+## Design
 
-Áudio fica no aparelho. Pela rede só passa texto, como já acontece na sessão.
+Audio stays on the device. Only text crosses the wire, as it already does for a
+session.
 
 ```
-mic → endpointing → STT → texto → host → CLI do provider
+mic → endpointing → STT → text → host → provider CLI
                                           ↓ tokens
-alto-falante ← TTS ← fatiador de frase ←──┘
+speaker ← TTS ← sentence splitter ←──────┘
 ```
 
-Motivo: não trafegar áudio entre telefone e host mantém o modo voz fora do
-caminho de credencial e reduz o protocolo a texto que já existe.
+Reason: not shipping audio between phone and host keeps voice mode out of the
+credential path and reduces the protocol to text that already exists.
 
-## Fases
+## Phases
 
-**F0 — push-to-talk (spike, 1 a 2 dias).** Segura para falar, solta,
-transcreve, envia, resposta falada com `expo-speech`. Uma volta por vez, sem VAD.
-Prova o laço e mede latência real.
+**F0 — push to talk (spike, 1 to 2 days).** Hold to speak, release, transcribe,
+send, speak the reply with `expo-speech`. One turn at a time, no VAD. Proves the
+loop and measures real latency.
 
-**F1 — mãos livres.** VAD usando o medidor de dB que já existe em `dictation.ts`,
-fim de fala por silêncio, resposta falada automática.
+**F1 — hands free.** VAD using the dB meter already in `dictation.ts`, end of
+speech on silence, replies spoken automatically.
 
-**F2 — barge-in.** Fala durante o TTS para a reprodução, manda `stopTurn` ao
-host, envia a nova fala.
+**F2 — barge in.** Speaking during playback stops the audio, sends `stopTurn` to
+the host, then sends the new utterance.
 
-**F3 — Android.** Desbloquear `RECORD_AUDIO`, serviço em primeiro plano para
-escuta contínua, roteamento SCO do headset Bluetooth, foco de áudio.
+**F3 — Android.** Unblock `RECORD_AUDIO`, foreground service for continuous
+listening, Bluetooth headset SCO routing, audio focus.
 
-## Problemas, por ordem de risco
+## Problems, ordered by risk
 
-1. **Latência do provider, não do áudio.** STT on-device resolve em ~300 ms; a
-   espera é o primeiro token do CLI (1 a 3 s) mais o fechamento do turno. Meta:
-   p50 ≤ 1,2 s até o primeiro áudio. Se não fechar, o produto não é reunião, é
-   walkie-talkie.
-2. **Registro de resposta.** Agente escreve código. Modo voz precisa de diretiva
-   injetada: no máximo duas frases, sem código, sem caminho de arquivo, perguntar
-   antes de agir. Reaproveita o mecanismo de `monoHabits`.
-3. **Aprovação por voz é perigosa.** "sim" tem que casar com uma aprovação
-   pendente específica, de uso único, nunca com expansão de comando. Operação
-   destrutiva pede confirmação em duas etapas, e mesmo assim mostrar na tela.
-4. **Eco.** Sem cancelamento de eco, o TTS entra no mic e o agente conversa
-   consigo. iOS: `AVAudioSession` `.playAndRecord` + `.voiceChat`. Android:
-   `MODE_IN_COMMUNICATION` e SCO. Isso separa demo de produto.
-5. **Android e microfone contínuo.** Serviço em primeiro plano tem tipo declarado
-   e vira pergunta na revisão da Play. Alternativa honesta: push-to-talk com
-   botão do fone, sem serviço em primeiro plano.
-6. **pt-BR no STT.** `isAvailable(locale)` da Apple tem lista limitada. Se pt-BR
-   não estiver coberto, o caminho é Whisper on-device (`whisper.rn`), com custo de
-   tamanho de app e CPU. Verificar antes de qualquer outra coisa.
+1. **Provider latency, not audio.** On-device STT resolves in ~300 ms; the wait
+   is the CLI's first token (1 to 3 s) plus turn finalization. Target: p50 ≤ 1.2 s
+   to first audio. If it does not hold, the product is a walkie-talkie, not a
+   meeting.
+2. **Reply register.** The agent writes code. Voice mode needs an injected
+   directive: at most two sentences, no code, no file paths, ask before acting.
+   Reuse the `monoHabits` mechanism.
+3. **Voice approval is dangerous.** "Yes" must bind to a specific pending
+   approval, single use, never to command expansion. Destructive operations ask
+   twice, and still show the screen.
+4. **Echo.** Without echo cancellation the TTS feeds the mic and the agent talks
+   to itself. iOS: `AVAudioSession` `.playAndRecord` + `.voiceChat`. Android:
+   `MODE_IN_COMMUNICATION` and SCO. This separates a demo from a product.
+5. **Android and continuous microphone.** A foreground service has a declared
+   type and becomes a Play review question. Honest alternative: push to talk
+   with a headset button, no foreground service.
+6. **pt-BR in STT.** Apple's `isAvailable(locale)` covers a limited set. If pt-BR
+   is missing, the path is on-device Whisper (`whisper.rn`), with app size and CPU
+   cost. Check this before anything else.
 
-## Critério de parada do F0
+## F0 stop criterion
 
-Gravar uma pergunta em pt-BR, ouvir a resposta falada, com latência medida do fim
-da fala até o primeiro som. Se pt-BR falhar no STT ou o p50 passar de 3 s, o
-desenho muda antes de escrever mais tela.
+Record one question, hear the spoken answer, with latency measured from end of
+speech to first sound. If pt-BR fails in STT or p50 exceeds 3 s, the design
+changes before more UI is written.

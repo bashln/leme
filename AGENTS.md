@@ -1,20 +1,24 @@
 # AGENTS.md
 
-Regras globais valem aqui: `~/.config/agents-global/AGENTS.md` (autonomia, segredos,
-contrato de saída) e `~/.config/agents-global/directorate.md` (aprovação e
-escalonamento). Este arquivo só carrega o que o repo **não** conta sozinho.
+Global rules apply here in addition to this file:
+`~/.config/agents-global/AGENTS.md` (autonomy, secrets, output contract) and
+`~/.config/agents-global/directorate.md` (approval and escalation). This file
+carries only what the repo does not tell on its own.
 
-Gate do repo: `bin/trust-check` — contrato em `.agents/trust/contract.md`, checks em
-`.agents/trust/checks.tsv`. Antes de declarar pronto, cole a saída do gate.
+Repository gate: `bin/trust-check` — contract in `.agents/trust/contract.md`,
+checks in `.agents/trust/checks.tsv`. Paste the gate output before declaring
+anything done.
 
-## Fatos que o código não conta
+Every document, commit message and user-visible string is English. The only name
+that stays untranslated is the brand, `Leme`.
 
-- Este repo é fork do Monocode (MIT). Código, asset ou fonte que venha de outro
-  repositório mantém a licença original e ganha uma linha em `CREDITS.md`. Fork
-  não apaga autoria: não reescreva o histórico nem remova aviso de copyright.
-- Headless de verdade: build passa, GUI não abre sem `Xvfb` + um gerenciador de
-  janelas. Sem WM o Tauri cria janela 10x10 e o screenshot sai preto.
+## Facts the code does not tell
 
-<!-- Dependência invisível, exceção de ambiente, decisão que o código não explica.
-     Uma linha por fato, com o motivo. O resto sai: stack, mapa de diretório e
-     convenção óbvia o modelo descobre lendo o repo. -->
+- This repo is a fork of Monocode (MIT). Anything imported from another
+  repository keeps its original licence and gets a line in `CREDITS.md`. Fork
+  does not erase authorship: never rewrite history or drop copyright notices.
+- Headless for real: builds pass, but the GUI does not open without `Xvfb` plus a
+  window manager. With no WM the Tauri window is 10x10 and the screenshot is
+  black.
+- `bin/trust-check` needs the `GIT_*` environment unset for the test checks; the
+  commit hook leaks `GIT_INDEX_FILE` into the worktree tests.

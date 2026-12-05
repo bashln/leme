@@ -18,7 +18,7 @@ import { PixelMascot } from "@/features/mascots/PixelMascot";
 import { ProjectMascot } from "@/features/mascots/ProjectMascot";
 import { plainText } from "@/features/sessions/markdownParser";
 import { HEADER_GAP, HEADER_HEIGHT, useKeyboardLift } from "@/features/sessions/SessionScreen";
-import { MONOCODE_MARK } from "@/ui/brand";
+import { LEME_MARK } from "@/ui/brand";
 import { ChoiceMenu } from "@/ui/ChoiceMenu";
 import { CircleButton } from "@/ui/CircleButton";
 import { useWarmDitherLoading } from "@/ui/DitherLoading";
@@ -212,7 +212,7 @@ export function WorkspaceDrawer() {
 
         <View style={[styles.header, { top: headerTop }]}>
           <Image
-            source={MONOCODE_MARK}
+            source={LEME_MARK}
             style={[styles.mark, { tintColor: colors.content }]}
             accessibilityIgnoresInvertColors
           />

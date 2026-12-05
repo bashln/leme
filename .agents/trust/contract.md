@@ -1,22 +1,39 @@
-# Contrato de confiança
+# Trust contract
 
-Pirâmide invertida, do mais barato ao mais caro:
+Inverted pyramid, cheapest first:
 
-1. **Codebase** — API e estrutura que impedem o erro. Mudança de API antes de prompt.
-2. **Static** — `checks.tsv` abaixo. Lint, tipos, testes, CI. Rodam sempre.
-3. **Verify** — `bin/trust-check` compara resultado com `baseline.json`. Regressão falha.
-4. **Prose** — este arquivo e AGENTS.md. Só para juízo que não vira check.
-5. **Humano** — entra em gate falho, ação destrutiva ou segredo. Nunca no diff comum.
+1. **Codebase** — API and structure that make the mistake impossible. Change the
+   API before writing a prompt.
+2. **Static** — `checks.tsv` below. Lint, types, tests, CI. They always run.
+3. **Verify** — `bin/trust-check` compares output with `baseline.json`. A
+   regression fails the gate.
+4. **Prose** — this file and `AGENTS.md`. Only for judgement that does not become
+   a check.
+5. **Human** — enters on a failed gate, a destructive action or a secret. Never
+   on an ordinary diff.
 
-Correção repetida vira linha em `checks.tsv`, não texto novo. Se o erro não pode virar check, este arquivo ganha um exemplo do failure mode.
+A repeated correction becomes a line in `checks.tsv`, not new prose. If the
+mistake cannot become a check, this file gets an example of the failure mode.
 
-## Uso
+## Usage
 
 ```sh
-bin/trust-check                 # compara com baseline
-bin/trust-check --baseline      # captura estado limpo; recusa falha
-bin/trust-check . --baseline --accept-failing   # registra dívida explicitamente
-bin/trust-check --json          # saída para o bot
+bin/trust-check                 # compare with the baseline
+bin/trust-check --baseline      # capture a clean state; refuses failures
+bin/trust-check . --baseline --accept-failing   # record debt explicitly
+bin/trust-check --json          # output for the bot
 ```
 
-`baseline.json` guarda status e hash da saída de cada check. Só transição pass -> fail fecha o gate. Falha que já existia no baseline é dívida registrada, não regressão.
+`baseline.json` stores each check's status and output hash. Only a pass -> fail
+transition closes the gate. A failure already in the baseline is recorded debt,
+not a regression.
+
+## Repository checks
+
+The gate covers types (root and mobile), lint (mobile), `cargo fmt`,
+`cargo clippy`, the web suite (`runtime`, the only check skipped by `--static`)
+and `cargo test`.
+
+Checks that print timing or progress (`clippy`, `runtime`, `rust-test`) keep their
+full output in `${TMPDIR:-/tmp}/monocode-<check>.log` and print only the last
+lines on failure. Success keeps a stable hash; failure arrives with a trail.

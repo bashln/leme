@@ -1,25 +1,32 @@
 # Upstream
 
-Snapshot importado de `https://github.com/hardbeat920/monocode`.
+Snapshot imported from `https://github.com/hardbeat920/monocode`.
 
-| Campo | Valor |
+| Field | Value |
 |---|---|
-| SHA importado | `09d04436` |
-| Data do snapshot | 2026-11-12 |
-| Licença | MIT (ver `LICENSE`) |
-| Tag de importação | `vendor-09d04436` |
+| Imported SHA | `09d04436` |
+| Snapshot date | 2026-11-12 |
+| Licence | MIT (see `LICENSE`) |
+| Import tag | `vendor-09d04436` |
+| Our repository | `https://github.com/bashln/leme` |
 
-## Regra do fork
+## Fork rule
 
-Este repositório é um fork frio: divergimos em produto, não em história.
+This repository is a cold fork: we diverge in product, not in history.
 
-- `upstream` fica configurado e nunca é usado para rebase ou merge.
-- Até o corte de independência, roda uma passada mensal de manutenção:
-  `git log --oneline vendor-09d04436..upstream/main` e cherry-pick de correções de
-  provider, segurança e transporte.
-- Depois do tag de corte, upstream vira apenas referência de leitura.
+- `upstream` stays configured and is never used for rebase or merge.
+- Until the independence cut, run one maintenance pass a month:
+  `git log --oneline vendor-09d04436..upstream/main`, then cherry-pick provider,
+  security and transport fixes.
+- After the cut tag, upstream is read-only reference.
 
-## Marca
+## Trademark
 
-MIT cobre o código, não a marca. Nome, ícone, identidade visual e bundle ids são
-próprios. Nada deste repositório se apresenta como versão oficial do MonoCode.
+MIT covers the code, not the mark. Name, icon, visual identity and bundle ids are
+ours. Nothing here presents itself as an official Monocode release.
+
+## Credit
+
+Anything imported from another repository keeps its licence and gets a line in
+[CREDITS.md](./CREDITS.md). Do not rewrite history and do not remove copyright
+notices.

@@ -1,4 +1,4 @@
-/** The Leme mark (white on transparent), from the desktop app's public/monocode.png. */
-export const MONOCODE_MARK = require("../../assets/images/monocode-mark.png");
+/** The Leme mark (white on transparent), from the desktop app public/leme.png. */
+export const LEME_MARK = require("../../assets/images/leme-mark.png");
 /** The mark's inverse: white wherever the mark is clear, for an inner shadow in it. */
-export const MONOCODE_MARK_INVERSE = require("../../assets/images/monocode-mark-inverse.png");
+export const LEME_MARK_INVERSE = require("../../assets/images/leme-mark-inverse.png");

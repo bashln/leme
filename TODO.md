@@ -1,20 +1,22 @@
 # TODO
 
-## Site
+## Website
 
-- [ ] GitHub Pages como página web provisória do Leme, publicado a partir de
-      `gh-pages` ou de `/docs` na `main`. Conteúdo mínimo: o que é, screenshot,
-      link de download quando existir, e a nota de que é fork não oficial.
+- [ ] GitHub Pages as the temporary website, published from `gh-pages` or from
+      `/docs` on `main`. Minimum content: what it is, a screenshot, a download
+      link when one exists, and the note that this is an unofficial fork.
 
-## Marca
+## Brand
 
-- [ ] Ícone do app a partir do emblema (leme dentro da roda). O JPG atual é capa
-      com texto, não serve para `src-tauri/icons` nem para `mobile/assets`.
-      Precisa de marca quadrada, sem texto, com fundo transparente ou chapado.
-- [ ] Splash e ícone adaptativo do Android com a mesma marca.
+- [x] App icon from the helm emblem (1024px source, generated set for desktop,
+      Android and iOS).
+- [ ] Splash screen and adaptive icon review on a real device.
+- [ ] Store listings in English.
 
-## Produto
+## Product
 
-- [ ] Renomear a feature "Monos" para o vocabulário de navegação.
-- [ ] Publicar releases com nome e conta próprios (`.github/workflows/release.yml`).
-- [ ] Updater: configurar endpoint e chave assim que houver primeiro release.
+- [ ] Rename the "Monos" feature to **Crew** (see `docs/vocabulary.md`).
+- [ ] Publish releases under our own name and account
+      (`.github/workflows/release.yml`).
+- [ ] Updater: configure endpoint and key with the first release.
+- [ ] Voice mode, stage F0 (see `docs/voice-mode.md`).

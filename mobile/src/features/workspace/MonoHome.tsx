@@ -16,7 +16,7 @@ import { PixelMascot } from "@/features/mascots/PixelMascot";
 import { HeaderBlur } from "@/features/files/codeScreen";
 import { plainText } from "@/features/sessions/markdownParser";
 import { useKeyboardLift } from "@/features/sessions/SessionScreen";
-import { MONOCODE_MARK } from "@/ui/brand";
+import { LEME_MARK } from "@/ui/brand";
 import { CircleButton } from "@/ui/CircleButton";
 import { GradualBlur } from "@/ui/GradualBlur";
 import { Icon } from "@/ui/Icon";
@@ -277,7 +277,7 @@ export function MonoHome() {
         <Stack.Toolbar.View hidesSharedBackground>
           <View style={styles.markBox}>
             <Image
-              source={MONOCODE_MARK}
+              source={LEME_MARK}
               style={[styles.mark, { tintColor: colors.content }]}
               accessibilityLabel="Leme"
               accessibilityIgnoresInvertColors

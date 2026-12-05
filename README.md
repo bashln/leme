@@ -1,49 +1,51 @@
 <h1 align="center">Leme</h1>
 
-<p align="center"><strong>O cockpit dos seus agentes de código.</strong></p>
+<p align="center"><strong>The cockpit for your coding agents.</strong></p>
 
-Leme roda os agentes que você já usa — Claude Code, Codex, Cursor, OpenCode,
-Grok, Antigravity, Pi e outros — em um só lugar, no desktop Linux e no celular.
+Leme runs the agents you already use — Claude Code, Codex, Cursor, OpenCode,
+Grok, Antigravity, Pi and others — in one place, on the Linux desktop and on
+your phone.
 
-O celular é controle remoto: o agente continua rodando na sua máquina, você
-acompanha a sessão e aprova o próximo passo de onde estiver.
+The phone is a remote control: the agent keeps running on your machine, you
+follow the session and approve the next step from wherever you are.
 
-## De onde isto vem
+## Where this comes from
 
-Fork de [Monocode](https://github.com/hardbeat920/monocode), MIT. O histórico e a
-autoria do código original estão preservados no Git; o snapshot importado está em
-[UPSTREAM.md](./UPSTREAM.md).
+Fork of [Monocode](https://github.com/hardbeat920/monocode), MIT. The original
+repository's history and authorship are preserved in Git; the imported snapshot
+is recorded in [UPSTREAM.md](./UPSTREAM.md).
 
-Leme não é afiliado, endossado ou patrocinado pelo Monocode nem pelos
-fornecedores de agente. Marcas de terceiros aparecem na interface apenas para
-identificar os produtos que o app dirige. Ver [NOTICE](./NOTICE).
+Leme is not affiliated with, endorsed by, or sponsored by Monocode or by the
+agent vendors. Third-party marks appear in the interface only to identify the
+products the app drives. See [NOTICE](./NOTICE).
 
-## Estado
+## Status
 
-Fork em transição. Ainda não é um produto distribuível: marca em troca, update
-automático desligado e sem releases. O gate de verificação está descrito em
-[AGENTS.md](./AGENTS.md).
+Fork in transition. Not a distributable product yet: branding is still moving,
+the updater is disabled and there are no releases. The verification gate is
+described in [AGENTS.md](./AGENTS.md).
 
-## Rodar a partir do código
+## Run from source
 
-Precisa de Node.js 20+, Rust estável e ao menos um agente instalado e
-autenticado. Dependências de sistema e empacotamento: [docs/building.md](./docs/building.md).
+Needs Node.js 20+, a stable Rust toolchain, and at least one agent installed and
+signed in. System dependencies and packaging: [docs/building.md](./docs/building.md).
 
 ```bash
 npm ci
 npm run tauri dev
 ```
 
-O celular é um projeto Expo separado em [`mobile/`](./mobile/README.md).
+The phone is a separate Expo project in [`mobile/`](./mobile/README.md).
 
-## Documentos
+## Documents
 
-- [Créditos](./CREDITS.md) — tudo importado de outro repo, com licença.
-- [Política de providers](./docs/provider-policy.md) — o app dirige o binário
-  oficial, nunca intermedia credencial.
-- [Desenho da marca](./REBRAND.md) — o que é visível e o que fica interno.
-- [Modo voz](./docs/voice-mode.md) — desenho adiado, guardado.
+- [Credits](./CREDITS.md) — everything imported from another repo, with licence.
+- [Provider policy](./docs/provider-policy.md) — the app drives the vendor binary
+  and never intermediates credentials.
+- [Vocabulary](./docs/vocabulary.md) — the nautical names for people and agents.
+- [Brand surface](./REBRAND.md) — what is user visible and what stays internal.
+- [Voice mode](./docs/voice-mode.md) — deferred design, kept for later.
 
-## Licença
+## Licence
 
-MIT. Ver [LICENSE](./LICENSE).
+MIT. See [LICENSE](./LICENSE).

@@ -121,7 +121,7 @@ async function linuxTree(directory, binary, kind) {
   const icons = join(directory, "usr/share/icons/hicolor/256x256/apps");
   await mkdir(icons, { recursive: true });
   await cp(
-    join(root, "public/monocode.png"),
+    join(root, "public/leme.png"),
     join(icons, "monocode-native.png"),
   );
   return { app, desktop };
@@ -275,7 +275,7 @@ export async function packageNative({
       desktop.replace("Exec=monocode-native %F", "Exec=monocode-gpui %F"),
     );
     await cp(
-      join(root, "public/monocode.png"),
+      join(root, "public/leme.png"),
       join(appDir, "monocode-native.png"),
     );
     await writeFile(
