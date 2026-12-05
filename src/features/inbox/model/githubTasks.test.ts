@@ -229,7 +229,7 @@ describe("dedupeInboxItems", () => {
         number: 10,
         updatedAt: "2026-08-27T10:00:00Z",
         projectPath: "/tmp/monocode",
-        repo: "LemeHQ/leme",
+        repo: "Bashln/leme",
       }),
     ];
     const deduped = dedupeInboxItems(rows, [
@@ -298,7 +298,7 @@ describe("groupProjectsByRepo", () => {
     expect(
       groupProjectsByRepo([
         { path: "/tmp/monocode", repo: "bashln/leme" },
-        { path: "/tmp/agent-terminal", repo: "LemeHQ/leme" },
+        { path: "/tmp/agent-terminal", repo: "Bashln/leme" },
         { path: "/tmp/docs", repo: "acme/docs" },
       ]).map((project) => project.path),
     ).toEqual(["/tmp/monocode", "/tmp/docs"]);
