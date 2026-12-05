@@ -8465,8 +8465,8 @@ mod tests {
     #[test]
     fn pr_head_filter_qualifies_branch_with_repo_owner() {
         assert_eq!(
-            github_pr_head_filter("hardbeat920/monocode", "main").as_deref(),
-            Some("hardbeat920:main")
+            github_pr_head_filter("bashln/leme", "main").as_deref(),
+            Some("bashln:main")
         );
     }
 
@@ -8475,25 +8475,25 @@ mod tests {
         let json = r#"{
             "nameWithOwner": "EricRasputin/monocode-eric",
             "parent": {
-                "name": "monocode",
-                "owner": { "login": "hardbeat920" }
+                "name": "leme",
+                "owner": { "login": "bashln" }
             }
         }"#;
         assert_eq!(
             parse_github_repositories(json).unwrap(),
-            vec!["EricRasputin/monocode-eric", "hardbeat920/monocode"]
+            vec!["EricRasputin/monocode-eric", "bashln/leme"]
         );
     }
 
     #[test]
     fn parse_github_repositories_keeps_a_normal_repo_single() {
         let json = r#"{
-            "nameWithOwner": "hardbeat920/monocode",
+            "nameWithOwner": "bashln/leme",
             "parent": null
         }"#;
         assert_eq!(
             parse_github_repositories(json).unwrap(),
-            vec!["hardbeat920/monocode"]
+            vec!["bashln/leme"]
         );
     }
 
@@ -8634,8 +8634,8 @@ mod tests {
     #[test]
     fn split_github_repo_reads_owner_and_name() {
         assert_eq!(
-            split_github_repo(" hardbeat920/monocode ").unwrap(),
-            ("hardbeat920".into(), "monocode".into())
+            split_github_repo(" bashln/leme ").unwrap(),
+            ("bashln".into(), "leme".into())
         );
         assert!(split_github_repo("monocode").is_err());
         assert!(split_github_repo("acme/web extra").is_err());

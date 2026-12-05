@@ -2,8 +2,8 @@
   "expo": {
     "name": "Leme",
     "slug": "leme-mobile",
-    "owner": "hardbeat920",
-    "version": "1.0.0",
+    "owner": "bashln",
+    "version": "0.1.0",
     "runtimeVersion": {
       "policy": "fingerprint"
     },

@@ -159,7 +159,7 @@ mod tests {
 
     #[test]
     fn the_first_link_keeps_the_text_around_it() {
-        let text = "hey lets review this pr\n\nhttps://github.com/hardbeat920/monocode/pull/1142 its for the native one";
+        let text = "hey lets review this pr\n\nhttps://github.com/bashln/leme/pull/1142 its for the native one";
         let found = parse_user_message_link(text).unwrap();
         assert_eq!(&text[..found.range.start], "hey lets review this pr\n\n");
         assert_eq!(&text[found.range.end..], " its for the native one");
@@ -167,7 +167,7 @@ mod tests {
             found.link.github_work_item,
             Some(GithubWorkItemLink {
                 kind: "pr",
-                repo: "hardbeat920/monocode".into(),
+                repo: "bashln/leme".into(),
                 number: 1142,
             })
         );

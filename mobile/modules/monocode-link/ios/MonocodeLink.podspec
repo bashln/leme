@@ -7,7 +7,7 @@ Pod::Spec.new do |s|
   s.author = 'MonoCode'
   s.homepage = 'https://usemono.dev'
   s.platforms = { :ios => '16.4' }
-  s.source = { :git => 'https://github.com/hardbeat920/monocode.git' }
+  s.source = { :git => 'https://github.com/bashln/leme.git' }
   s.static_framework = true
   s.dependency 'ExpoModulesCore'
   s.source_files = '**/*.swift'

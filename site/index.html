@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leme — the cockpit for your coding agents</title>
+    <meta
+      name="description"
+      content="Leme runs the coding agents you already use in one place: Linux desktop and phone. The agents keep running on your machine."
+    />
+    <link rel="icon" href="./icon.png" />
+    <meta property="og:title" content="Leme" />
+    <meta property="og:description" content="The cockpit for your coding agents." />
+    <meta property="og:image" content="./icon.png" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #030915;
+        --panel: #0a1220;
+        --line: #1b2740;
+        --text: #e6edf7;
+        --muted: #8a9bb5;
+        --accent: #22d3ee;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main { max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; }
+      header { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+      header img { width: 64px; height: 64px; }
+      h1 { font-size: 40px; line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+      .tagline { color: var(--accent); margin: 4px 0 0; font-size: 17px; }
+      p { color: var(--muted); }
+      section { margin-top: 40px; }
+      section img { width: 100%; border: 1px solid var(--line); border-radius: 12px; display: block; }
+      ul { padding-left: 20px; color: var(--muted); }
+      li { margin: 8px 0; }
+      li strong { color: var(--text); font-weight: 600; }
+      .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+      a.button {
+        color: var(--text); text-decoration: none; border: 1px solid var(--line);
+        background: var(--panel); padding: 10px 16px; border-radius: 10px; font-weight: 500;
+      }
+      a.button:hover { border-color: var(--accent); }
+      footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; }
+      code { color: var(--text); background: var(--panel); padding: 2px 6px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="./icon.png" alt="" />
+        <div>
+          <h1>Leme</h1>
+          <p class="tagline">The cockpit for your coding agents.</p>
+        </div>
+      </header>
+
+      <p>
+        Leme drives the agents you are already signed in to — Claude Code, Codex,
+        Cursor, OpenCode, Grok, Antigravity, Pi and others — from one interface on
+        Linux and from your phone.
+      </p>
+
+      <ul>
+        <li><strong>Your subscriptions.</strong> Leme does not sell tokens and never touches your credentials.</li>
+        <li><strong>Agents keep running.</strong> Work happens on your machine; the phone is the remote control.</li>
+        <li><strong>One place.</strong> Threads, diffs, approvals and worktrees, without switching windows.</li>
+      </ul>
+
+      <section>
+        <img src="./screenshot.png" alt="Leme desktop app with a workspace open" />
+      </section>
+
+      <div class="links">
+        <a class="button" href="https://github.com/bashln/leme">Source</a>
+        <a class="button" href="https://github.com/bashln/leme/releases">Releases</a>
+        <a class="button" href="https://github.com/bashln/leme/blob/main/docs/building.md">Build it</a>
+      </div>
+
+      <footer>
+        <p>
+          Early fork of <a href="https://github.com/hardbeat920/monocode">Monocode</a>, MIT.
+          Unofficial: not affiliated with or endorsed by Monocode or any agent vendor.
+          Download instructions appear here once the first release exists.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

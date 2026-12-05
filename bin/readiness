@@ -1,0 +1,84 @@
+#!/bin/sh
+# readiness - the mechanical definition of "public, professional fork".
+# Exits non-zero and prints what is missing. Network-free on purpose, so CI can
+# run it every push.
+set -eu
+
+cd "$(dirname "$0")/.."
+
+fail=0
+ok() { printf 'ok    %s\n' "$1"; }
+bad() { printf 'FAIL  %s\n' "$1"; fail=1; }
+need() { [ -e "$1" ] && ok "$1" || bad "missing $1"; }
+
+# 1. Files a stranger expects to find.
+for f in README.md LICENSE NOTICE CREDITS.md CONTRIBUTING.md SECURITY.md \
+         CODE_OF_CONDUCT.md CHANGELOG.md AGENTS.md UPSTREAM.md \
+         .github/pull_request_template.md \
+         .github/ISSUE_TEMPLATE/bug_report.yml \
+         .github/ISSUE_TEMPLATE/feature_request.yml; do
+  need "$f"
+done
+
+for f in docs/vocabulary.md docs/provider-policy.md docs/android-build.md \
+         docs/readiness.md; do
+  need "$f"
+done
+
+# 2. One version, in every manifest.
+version_of() { sed -n 's/.*"version": "\([0-9][^"]*\)".*/\1/p' "$1" | head -1; }
+root=$(version_of package.json)
+app=$(version_of src-tauri/tauri.conf.json)
+cargo=$(sed -n 's/^version = "\([0-9][^"]*\)".*/\1/p' Cargo.toml | head -1)
+if [ -n "$root" ] && [ "$root" = "$app" ] && [ "$root" = "$cargo" ]; then
+  ok "version $root in package.json, tauri.conf.json and Cargo.toml"
+else
+  bad "version mismatch: package=$root tauri=$app cargo=$cargo"
+fi
+
+# 3. The changelog must carry the current version, or "what's new" renders empty.
+grep -q "^## \[$root\]" CHANGELOG.md && ok "CHANGELOG has a $root section" ||
+  bad "CHANGELOG has no [$root] section"
+
+# 4. Identity: the shipped name is Leme everywhere it is visible.
+grep -q '"productName": "Leme"' src-tauri/tauri.conf.json &&
+  ok "desktop product name" || bad "desktop product name is not Leme"
+grep -q '"name": "Leme"' mobile/app.json &&
+  ok "mobile product name" || bad "mobile product name is not Leme"
+
+# 5. No upstream repository reference in anything we ship.
+leaks=$(git grep -ln 'hardbeat920' -- src src-tauri/src crates mobile/src mobile/modules scripts .github 2>/dev/null || true)
+if [ -z "$leaks" ]; then
+  ok "no upstream repository reference in shipped code"
+else
+  bad "upstream reference in shipped code: $(echo "$leaks" | tr '\n' ' ')"
+fi
+
+# 6. Workflows: ours only, and they must be the ones we own.
+[ -f .github/workflows/ci.yml ] && ok "ci workflow" || bad "missing ci workflow"
+[ -f .github/workflows/android.yml ] && ok "android workflow" || bad "missing android workflow"
+for w in .github/workflows/*.yml; do
+  case "$w" in
+    *ci.yml | *android.yml | *pages.yml) ;;
+    *) bad "unexpected workflow $w" ;;
+  esac
+done
+
+# 7. No obvious credential in tracked files. Test fixtures carry fake samples on
+# purpose, so they are out of scope for this scan.
+if git grep -nIE '(ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)' \
+     -- . ':!vendor' ':!docs/native' ':!*.test.ts' ':!*_test.rs' ':!*/tests/*' >/dev/null 2>&1; then
+  bad "possible committed credential"
+else
+  ok "no obvious credential in tracked files"
+fi
+
+# 8. The verification gate exists.
+[ -x bin/trust-check ] && ok "trust gate" || bad "missing bin/trust-check"
+[ -f .agents/trust/baseline.json ] && ok "gate baseline" || bad "missing gate baseline"
+
+if [ "$fail" -ne 0 ]; then
+  printf '\nreadiness: FAILED\n' >&2
+  exit 1
+fi
+printf '\nreadiness: ok\n'

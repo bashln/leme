@@ -2,6 +2,8 @@
 
 <p align="center"><strong>The cockpit for your coding agents.</strong></p>
 
+![Leme desktop app](./docs/screenshots/desktop-main.png)
+
 <p align="center">
   <a href="./LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <a href="https://github.com/bashln/leme/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/bashln/leme/actions/workflows/ci.yml/badge.svg"></a>

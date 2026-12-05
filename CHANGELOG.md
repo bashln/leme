@@ -4,9 +4,13 @@ Notable changes to Leme. Format follows [Keep a Changelog](https://keepachangelo
 versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Leme starts from the Monocode 0.16.0 snapshot. The upstream history before the
-fork lives in [docs/UPSTREAM-CHANGELOG.md](./docs/UPSTREAM-CHANGELOG.md).
+fork lives in [docs/UPSTREAM-CHANGELOG.md](./docs/UPSTREAM-CHANGELOG.md). The
+version line was reset to 0.1.0 because this is a new product, not a release of
+the upstream.
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-05
 
 ### Added
 
@@ -17,7 +21,9 @@ fork lives in [docs/UPSTREAM-CHANGELOG.md](./docs/UPSTREAM-CHANGELOG.md).
 - Provider policy: drive the official binary, never intermediate credentials.
 - Trust gate covering types, lint, clippy, the web suite and the Rust suite.
 - Headless host package (`leme-host-<target>.tar.gz`).
-- Android debug APK workflow.
+- Android debug APK workflow and a CI workflow that runs the gate.
+- Public project surface: security policy, contributing guide, code of conduct,
+  issue and pull request templates.
 
 ### Removed
 
