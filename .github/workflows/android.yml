@@ -47,7 +47,9 @@ jobs:
         working-directory: mobile
 
       - name: Generate native project
-        run: npx expo prebuild --platform android --clean --no-install
+        run: |
+          npx expo prebuild --platform android --clean --no-install
+          node scripts/fix-gradle-wrapper.mjs
         working-directory: mobile
 
       # The NDK must be the version the generated project resolves. The version
