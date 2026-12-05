@@ -185,8 +185,7 @@ mod tests {
                 );
             }
         }
-        assert!(source.contains(
-            "not found${how}. Install it, or restart MonoCode if it is already installed."
-        ));
+        assert!(source
+            .contains("not found${how}. Install it, or restart Leme if it is already installed."));
     }
 }

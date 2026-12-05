@@ -272,9 +272,7 @@ fn main() {
         }
     }
     if use_monocode && (fixture || chat_fixture || visual_fixture) {
-        eprintln!(
-            "Fixtures require --dev-data; they cannot be written into your Leme database."
-        );
+        eprintln!("Fixtures require --dev-data; they cannot be written into your Leme database.");
         std::process::exit(2);
     }
     let cwd = cwd
@@ -571,9 +569,8 @@ mod native_tests {
     }
     #[test]
     fn bundle_plist_selects_the_data_mode() {
-        let plist = |mode: &str| {
-            format!("<dict>\n<key>LemeDataMode</key><string>{mode}</string>\n</dict>")
-        };
+        let plist =
+            |mode: &str| format!("<dict>\n<key>LemeDataMode</key><string>{mode}</string>\n</dict>");
         assert_eq!(plist_data_mode(&plist("monocode-data")), Some(true));
         assert_eq!(plist_data_mode(&plist("dev-data")), Some(false));
         assert_eq!(plist_data_mode(&plist("other")), None);
