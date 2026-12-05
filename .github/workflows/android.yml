@@ -32,27 +32,6 @@ jobs:
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android,i686-linux-android
 
-      # The runner image ships the Android SDK and several NDKs. Pick the newest
-      # installed NDK instead of driving sdkmanager, whose "tools" package no
-      # longer exists and makes setup-android fail.
-      - name: Select Android SDK and NDK
-        run: |
-          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
-          test -d "$sdk" || { echo "No Android SDK at $sdk"; exit 1; }
-          ndk="$(ls -1d "$sdk"/ndk/* 2>/dev/null | sort -V | tail -1)"
-          test -n "$ndk" || { echo "No NDK installed in $sdk/ndk"; exit 1; }
-          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
-          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
-          echo "Using NDK $ndk"
-
-      - name: Accept SDK licenses
-        run: |
-          sdk="$ANDROID_HOME"
-          manager="$(ls -1d "$sdk"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -1)"
-          test -n "$manager" || { echo "No sdkmanager in $sdk"; exit 1; }
-          yes | "$manager" --licenses > /dev/null || true
-
       - name: Root dependencies
         run: npm ci --no-audit --no-fund
 
@@ -63,6 +42,25 @@ jobs:
       - name: Generate native project
         run: npx expo prebuild --platform android --clean --no-install
         working-directory: mobile
+
+      # The NDK must be the version the generated project asks for. Using the
+      # newest installed one breaks the CMake configure step of RN modules.
+      - name: Install the NDK and CMake the project declares
+        run: |
+          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          manager="$(ls -1d "$sdk"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -1)"
+          test -n "$manager" || { echo "No sdkmanager in $sdk"; exit 1; }
+
+          ndk="$(sed -n 's/.*ndkVersion[ ="]*\([0-9][0-9.]*\).*/\1/p' mobile/android/build.gradle | head -1)"
+          test -n "$ndk" || { echo "No ndkVersion in mobile/android/build.gradle"; exit 1; }
+          echo "Project declares NDK $ndk"
+
+          yes | "$manager" --licenses > /dev/null || true
+          "$manager" --install "ndk;$ndk" "cmake;3.22.1" > /dev/null
+
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$sdk/ndk/$ndk" >> "$GITHUB_ENV"
 
       - name: Build the Rust link module
         run: npm run native:android
