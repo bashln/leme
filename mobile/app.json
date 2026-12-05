@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "MonoCode",
-    "slug": "monocode-mobile",
+    "name": "Leme",
+    "slug": "leme-mobile",
     "owner": "hardbeat920",
     "version": "1.0.0",
     "runtimeVersion": {
@@ -9,14 +9,14 @@
     },
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "monocode",
+    "scheme": "leme",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/app.icon",
-      "bundleIdentifier": "com.hardbeat920.monocode-mobile",
+      "bundleIdentifier": "dev.leme.mobile",
       "infoPlist": {
-        "CFBundleDisplayName": "Monocode",
-        "NSLocalNetworkUsageDescription": "Connect securely to your paired Monocode desktop.",
+        "CFBundleDisplayName": "Leme",
+        "NSLocalNetworkUsageDescription": "Connect securely to your paired Leme desktop.",
         "ITSAppUsesNonExemptEncryption": false
       }
     },
@@ -73,7 +73,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Scan the pairing code from your Monocode desktop.",
+          "cameraPermission": "Scan the pairing code from your Leme desktop.",
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": true
         }
@@ -82,13 +82,13 @@
         "expo-image-picker",
         {
           "photosPermission": "Choose photos to attach to messages, or as the background of new sessions.",
-          "cameraPermission": "Scan the pairing code from your Monocode desktop."
+          "cameraPermission": "Scan the pairing code from your Leme desktop."
         }
       ],
       [
         "expo-audio",
         {
-          "microphonePermission": "Dictate messages to your Monocode sessions.",
+          "microphonePermission": "Dictate messages to your Leme sessions.",
           "recordAudioAndroid": false,
           "enableBackgroundRecording": false,
           "enableBackgroundPlayback": false

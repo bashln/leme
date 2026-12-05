@@ -32,7 +32,7 @@ export {
   forgetCodexSession,
   bindCodexSession,
   hasLiveCodexSession,
-  migrateMonoCodexSession,
+  migrateLemexSession,
 } from "./providers/codex/codex";
 export {
   sendOpenCodeTurn,
