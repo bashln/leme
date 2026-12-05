@@ -38,6 +38,7 @@ O celular é um projeto Expo separado em [`mobile/`](./mobile/README.md).
 
 ## Documentos
 
+- [Créditos](./CREDITS.md) — tudo importado de outro repo, com licença.
 - [Política de providers](./docs/provider-policy.md) — o app dirige o binário
   oficial, nunca intermedia credencial.
 - [Desenho da marca](./REBRAND.md) — o que é visível e o que fica interno.
