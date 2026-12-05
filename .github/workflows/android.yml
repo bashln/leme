@@ -32,6 +32,13 @@ jobs:
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android,i686-linux-android
 
+      # The runner's default JDK makes Gradle fail with "A restricted method in
+      # java.lang.System has been called" while generating prefab packages.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
       - name: Root dependencies
         run: npm ci --no-audit --no-fund
 
@@ -43,17 +50,22 @@ jobs:
         run: npx expo prebuild --platform android --clean --no-install
         working-directory: mobile
 
-      # The NDK must be the version the generated project asks for. Using the
-      # newest installed one breaks the CMake configure step of RN modules.
-      - name: Install the NDK and CMake the project declares
+      # The NDK must be the version the generated project resolves. The version
+      # comes from the project catalog when it exists, otherwise Expo's root
+      # plugin default. The newest installed NDK breaks RN modules' CMake step.
+      - name: Install NDK and CMake
         run: |
           sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
           manager="$(ls -1d "$sdk"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -1)"
           test -n "$manager" || { echo "No sdkmanager in $sdk"; exit 1; }
 
-          ndk="$(sed -n 's/.*ndkVersion[ ="]*\([0-9][0-9.]*\).*/\1/p' mobile/android/build.gradle | head -1)"
-          test -n "$ndk" || { echo "No ndkVersion in mobile/android/build.gradle"; exit 1; }
-          echo "Project declares NDK $ndk"
+          ndk=""
+          catalog="mobile/android/gradle/libs.versions.toml"
+          if [ -f "$catalog" ]; then
+            ndk="$(sed -n 's/^ndkVersion[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$catalog" | head -1)"
+          fi
+          [ -n "$ndk" ] || ndk="27.1.12297006"
+          echo "Using NDK $ndk"
 
           yes | "$manager" --licenses > /dev/null || true
           "$manager" --install "ndk;$ndk" "cmake;3.22.1" > /dev/null
