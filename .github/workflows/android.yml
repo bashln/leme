@@ -32,6 +32,13 @@ jobs:
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android,i686-linux-android
 
+      # The runner's default JDK makes Gradle fail with "A restricted method in
+      # java.lang.System has been called" while generating prefab packages.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
       - name: Root dependencies
         run: npm ci --no-audit --no-fund
 
