@@ -67,7 +67,7 @@ fi
 [ -f .github/workflows/android.yml ] && ok "android workflow" || bad "missing android workflow"
 for w in .github/workflows/*.yml; do
   case "$w" in
-    *ci.yml | *android.yml | *pages.yml | *release.yml) ;;
+    *ci.yml | *android.yml | *pages.yml | *release.yml | *codeql.yml) ;;
     *) bad "unexpected workflow $w" ;;
   esac
 done
