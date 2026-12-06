@@ -32,7 +32,7 @@ const dark = {
   fill: "rgba(255, 255, 255, 0.08)",
   /** A segmented switch's thumb, inside the glass. */
   thumb: "rgba(255, 255, 255, 0.14)",
-  /** Laid over the Monocode mark, which is drawn white. */
+  /** Laid over the Leme mark, which is drawn white. */
   mark: "#ffffff",
   /** A transcript's fold rails and connectors. */
   rail: "#323232",
@@ -59,7 +59,7 @@ const light: Palette = {
   content: "#2e2e2e",
   muted: "#737373",
   faint: "#a6a6a6",
-  accent: "#1f7ae0",
+  accent: "#1866bd",
   additions: "#047857",
   deletions: "#be123c",
   caution: "#b45309",

@@ -319,7 +319,7 @@ impl Connections {
                 .bytes()
                 .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
         {
-            return Err("Enter the device token issued by monocode-host pair".into());
+            return Err("Enter the device token issued by leme-host pair".into());
         }
         let descriptor = rpc(
             &endpoint,

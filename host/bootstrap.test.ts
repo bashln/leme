@@ -28,7 +28,7 @@ function fixture(badChecksum = false) {
   mkdirSync(source);
   mkdirSync(bin);
   writeFileSync(
-    join(source, "monocode-host"),
+    join(source, "leme-host"),
     `#!/bin/sh\ncase "$1" in\n--version) printf '%s\\n' ${quote(version)} ;;\nservice) printf 'service %s\\n' "$2" >> "$MONOCODE_TEST_EVENTS" ;;\nconnection-info) printf '{"port":3774,"pid":123}\\n' ;;\n*) exit 1 ;;\nesac\n`,
     { mode: 0o755 },
   );
@@ -46,7 +46,7 @@ function fixture(badChecksum = false) {
     { mode: 0o755 },
   );
   const script = readFileSync("src-tauri/src/remote_bootstrap.sh", "utf8")
-    .replace('BASE="$HOME/.monocode-host"', `BASE=${quote(base)}`)
+    .replace('BASE="$HOME/.leme-host"', `BASE=${quote(base)}`)
     .replace("@@VERSION@@", quote(version))
     .replace("@@RELEASE@@", "'https://example.invalid/releases'");
   const run = (forceUpgrade = false) =>
@@ -87,7 +87,7 @@ it.skipIf(process.platform === "win32")(
     expect(first.error).toBe("");
     expect(first.code).toBe(0);
     expect(JSON.parse(first.out).port).toBe(3774);
-    expect(existsSync(join(base, "bin/monocode-host"))).toBe(true);
+    expect(existsSync(join(base, "bin/leme-host"))).toBe(true);
     expect((await run()).code).toBe(0);
     expect(
       readFileSync(join(dir, "downloads"), "utf8").trim().split("\n"),
@@ -119,7 +119,7 @@ it.skipIf(process.platform === "win32")(
     const result = await run();
     expect(result.code).not.toBe(0);
     expect(result.error).toContain("checksum mismatch");
-    expect(existsSync(join(base, "bin/monocode-host"))).toBe(false);
+    expect(existsSync(join(base, "bin/leme-host"))).toBe(false);
     expect(existsSync(join(dir, "events"))).toBe(false);
   },
 );

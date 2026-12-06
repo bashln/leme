@@ -49,7 +49,9 @@ export function NewLayoutNotice({
       ref={panelRef}
       aria-label="Try the Focused layout"
       role="status"
-      style={{ zIndex: LAYER.toast, top: topOffset }}
+      // A coach mark is not a toast: it stays on screen until dismissed, so it
+      // must never cover a dialog or the command palette.
+      style={{ zIndex: LAYER.popover, top: topOffset }}
       className="fixed right-3 isolate w-[min(340px,calc(100vw-24px))] overflow-hidden rounded-xl border border-content/10 text-content shadow-xl"
     >
       <GlassBackdrop />
