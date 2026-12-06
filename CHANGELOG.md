@@ -10,6 +10,22 @@ the upstream.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-07
+
+### Fixed
+
+- The remote host bootstrap asked for `leme-host-<os>-<arch>.tar.gz` and its
+  `.sha256`, an asset the release did not publish. The host package now ships
+  `./leme-host` as its launcher and `LEME-LICENSE`, and the release uploads the
+  checksum next to the tarball.
+- The layout coach mark rendered above dialogs and the command palette, covering
+  the settings search field.
+
+### Changed
+
+- Host tests run as part of the gate.
+- CodeQL analyses JavaScript and TypeScript on push, pull request and weekly.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added
