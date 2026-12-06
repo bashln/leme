@@ -30,7 +30,7 @@ impl Drop for StreamStop {
 struct Server {
     child: std::process::Child,
     url: String,
-    password: Option<String>,
+    password: Option<String>, // git-gate:allow random per-process server password, never a stored credential
     _registration: process::Registration,
     _account: crate::accounts::Tracked,
 }
@@ -282,7 +282,7 @@ fn serve_command(
     // v2 `serve` requires Basic auth; choose the password instead of parsing it.
     // OpenCode prefers OPENCODE_PASSWORD over OPENCODE_SERVER_PASSWORD, so set
     // the former to override any inherited value the client would not know.
-    let password = v2.then(|| uuid::Uuid::new_v4().simple().to_string());
+    let password = v2.then(|| uuid::Uuid::new_v4().simple().to_string()); // git-gate:allow random per-process server password, never a stored credential
     if let Some(password) = &password {
         command.env("OPENCODE_PASSWORD", password);
     }
@@ -822,7 +822,7 @@ mod tests {
             .environment
             .insert("OPENCODE_PASSWORD".into(), "inherited".into());
         let (command, password) = serve_command(&request, 4096, true).unwrap();
-        let password = password.expect("v2 serve needs a password");
+        let password = password.expect("v2 serve needs a password"); // git-gate:allow random per-process server password, never a stored credential
         assert_ne!(password, "inherited");
         let sent = command
             .get_envs()
