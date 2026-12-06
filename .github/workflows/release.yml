@@ -1,0 +1,94 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches the manifest version
+        run: |
+          version="$(sed -n 's/.*"version": "\([0-9][^"]*\)".*/\1/p' src-tauri/tauri.conf.json | head -1)"
+          echo "manifest: $version, tag: ${GITHUB_REF_NAME}"
+          test "v$version" = "${GITHUB_REF_NAME}"
+
+  linux:
+    needs: check-version
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Tauri system dependencies
+        run: bash scripts/install-linux-deps-debian.sh
+      - run: npm ci --no-audit --no-fund
+      - name: Build packages
+        run: npm run build:linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages
+          path: |
+            target/release/bundle/deb/*.deb
+            target/release/bundle/appimage/*.AppImage
+          if-no-files-found: error
+
+  host:
+    needs: check-version
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build the headless host package
+        run: npm run host:package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: host-packages
+          path: build/host-packages/*
+          if-no-files-found: error
+
+  publish:
+    needs: [linux, host]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        run: |
+          cd dist
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
+          body: |
+            Leme ${{ github.ref_name }}.
+
+            Linux: `.deb` and AppImage. The AppImage expects the host WebKitGTK 4.1.
+            Servers: `leme-host-<target>.tar.gz` runs the agents without a window.
+
+            Automatic updates are not configured yet, so this release installs
+            manually.
