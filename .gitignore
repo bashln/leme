@@ -60,3 +60,6 @@ Desktop.ini
 /work/mono-document-preview.html
 
 .agents/trust/*.bak
+
+# agent scratch space, never published
+trash/
