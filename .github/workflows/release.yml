@@ -78,11 +78,11 @@ jobs:
       - name: Checksums
         run: |
           cd dist
-          sha256sum * > SHA256SUMS.txt
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
           cat SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
         with:
-          files: dist/*
+          files: dist/**/*
           generate_release_notes: true
           body: |
             Leme ${{ github.ref_name }}.
