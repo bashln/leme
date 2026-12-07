@@ -22,16 +22,15 @@ jobs:
     name: Analyze JavaScript and TypeScript
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        language: [javascript-typescript]
     steps:
       - uses: actions/checkout@v4
+      # `languages` is the current input name. With the older `language`, the
+      # action autodetected every language in the tree and failed on Swift,
+      # which needs a macOS runner.
       - uses: github/codeql-action/init@v3
         with:
-          language: ${{ matrix.language }}
+          languages: javascript-typescript
           queries: security-and-quality
       - uses: github/codeql-action/analyze@v3
         with:
-          category: /language:${{ matrix.language }}
+          category: /language:javascript-typescript
