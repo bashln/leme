@@ -223,9 +223,9 @@ type Props = {
   onReturnToLatest?: () => void;
   busy?: boolean;
   cwd?: string;
-  /** Who the turns are by, in place of the model: a Mono's name. */
+  /** Who the turns are by, in place of the model: a Sailor's name. */
   agentName?: string;
-  /** A Mono's mascot and color, in place of the provider's mark. */
+  /** A Sailor's mascot and color, in place of the provider's mark. */
   agentMascot?: Pick<MonoLook, "mascot" | "color">;
   /** Keeps short conversations at the bottom and skips prompt-to-top anchoring. */
   bottomAligned?: boolean;
@@ -233,10 +233,10 @@ type Props = {
   inlineWork?: boolean;
   messageDeliveries?: ReadonlyMap<string, MessageDelivery>;
   onRetryMessage?: (blockId: string) => void;
-  /** Inspect a Mono turn in the activity sidebar. */
+  /** Inspect a Sailor turn in the activity sidebar. */
   onShowWork?: (turnId: string, blocks: Block[]) => void;
   activeWorkTurnId?: string;
-  /** Open one of a Mono turn's launched sessions in the sidebar. */
+  /** Open one of a Sailor turn's launched sessions in the sidebar. */
   onOpenSession?: (turnId: string, blocks: Block[], sessionId: string) => void;
   /** Launched sessions' live status by id, where this window tracks it. */
   launchedSessions?: ReadonlyMap<string, LaunchedSessionView>;
@@ -347,7 +347,7 @@ function AgentTranscriptComponent({
 }: Props) {
   const isMonoChat = !!agentMascot;
   const blocks = useMemo(() => {
-    // A Mono's reaction sits on the message it answers, not in a bubble.
+    // A Sailor's reaction sits on the message it answers, not in a bubble.
     const chatBlocks = isMonoChat
       ? monoReactionBlocks(sourceBlocks)
       : sourceBlocks;
@@ -537,7 +537,7 @@ function AgentTranscriptComponent({
     (el: HTMLDivElement | null) => {
       scroller.current = el;
       setScrollerEl(el);
-      // The Mono already has overscroll-none. Prefer native scrolling where
+      // The Sailor already has overscroll-none. Prefer native scrolling where
       // supported so its first wheel event need not wait on a blocking listener.
       const nativeOverscroll =
         bottomAligned && CSS.supports?.("overscroll-behavior", "none");
@@ -1179,7 +1179,7 @@ function AgentTranscriptComponent({
         ) : null}
         {visibleTurns.map((turn, turnIndex) => {
           const isLastTurn = firstVisibleTurn + turnIndex === turns.length - 1;
-          // A Mono's own follow-up replies join the turn they follow; each
+          // A Sailor's own follow-up replies join the turn they follow; each
           // run keeps its prompt, but the turn reads as one message.
           const runs = inlineWork ? monoTurnRuns(turn) : [turn];
           const userBlock = inlineWork
@@ -1190,7 +1190,7 @@ function AgentTranscriptComponent({
               ? monoTurnUserBlock(runs[runs.length - 1], messageDeliveries)
               : userBlock;
           const habit = turn[0].monoHabit;
-          // Older saved reports may have lost their habit tag. A Mono's
+          // Older saved reports may have lost their habit tag. A Sailor's
           // standalone reply still needs its identity and response actions.
           const standaloneReply =
             !userBlock && !!(agentName || habit) && turn.some(isProseBlock);
@@ -1299,7 +1299,7 @@ function AgentTranscriptComponent({
           // the last: the mark, and the clock beside it. It never moves, so a
           // turn settling does not shuffle the layout around the answer.
           const live = visible && !settled && !preparingHandoff;
-          // A Mono's turns are its own, whichever model ran them.
+          // A Sailor's turns are its own, whichever model ran them.
           const turnModelName =
             agentName ??
             turnModel?.name ??
@@ -1325,7 +1325,7 @@ function AgentTranscriptComponent({
                 modelName={turnModelName}
               />
             ) : agentMascot && agentName ? (
-              // A Mono signs its settled turns with just its mascot and name.
+              // A Sailor signs its settled turns with just its mascot and name.
               <span className="font-medium text-content/80">{agentName}</span>
             ) : durationMs != null ? (
               formatWorkingDuration(durationMs, turnModelName, true)
@@ -1334,7 +1334,7 @@ function AgentTranscriptComponent({
             ) : (
               workSummaryLine(summarizedWork)
             );
-          // A Mono that only reacted answered on the message itself.
+          // A Sailor that only reacted answered on the message itself.
           const reactedOnly =
             inlineWork &&
             !live &&
@@ -2360,7 +2360,7 @@ const TranscriptBlock = memo(function TranscriptBlock({
   /** True when the parent surface already provides the horizontal gutter. */
   embedded?: boolean;
   cwd?: string;
-  /** Show local images and videos a reply links to, as Mono chats do. */
+  /** Show local images and videos a reply links to, as Sailor chats do. */
   localMedia?: boolean;
   onApproval?: (requestId: number, decision: ApprovalDecision) => void;
   onSaveNote?: (text: string) => void | Promise<void>;
@@ -2514,7 +2514,7 @@ const TranscriptBlock = memo(function TranscriptBlock({
 });
 
 /**
- * A Mono's emoji answer, on the corner of the message it answers. The top
+ * A Sailor's emoji answer, on the corner of the message it answers. The top
  * left keeps it clear of the hover actions below.
  */
 function MonoReactionBadge({ emoji, live }: { emoji: string; live: boolean }) {
@@ -2587,7 +2587,7 @@ function UserMessageBlock({
     : bubbleTail && (block.sentAt != null || stackedOnPrevious)
       ? "pt-1 pb-5"
       : "pt-1.5 pb-5";
-  // A Mono's chat shows sent images above the bubble, like photos in a
+  // A Sailor's chat shows sent images above the bubble, like photos in a
   // messaging app; only other files stay inside it.
   const photos =
     bubbleTail && chat && !block.draft
@@ -2697,7 +2697,7 @@ function UserMessageBlock({
         ) : null}
       </div>
     ) : null;
-  // In a Mono's chat a few emoji stand alone, like a reaction: no bubble,
+  // In a Sailor's chat a few emoji stand alone, like a reaction: no bubble,
   // time or actions.
   if (
     bubbleTail &&
@@ -3084,7 +3084,7 @@ function WorkFoldLine({
       {title}
     </span>
   );
-  // A settled Mono turn signs off in a pill, like the day separators.
+  // A settled Sailor turn signs off in a pill, like the day separators.
   const content =
     agentMascot && !live ? (
       <MonoSignaturePill>
@@ -3419,7 +3419,7 @@ function MonoTurnHeader({
       {active ? (
         <>
           {agentMascot ? (
-            // The pill holds the Mono's signature from the first token on;
+            // The pill holds the Sailor's signature from the first token on;
             // the ticker runs beside it.
             <>
               <span className="max-w-[45%] shrink-0">
@@ -5252,7 +5252,7 @@ function turnUserBlock(blocks: Block[], managed = false): Block | undefined {
 }
 
 /**
- * Whether a Mono turn that ended in only a reaction stacks into the next
+ * Whether a Sailor turn that ended in only a reaction stacks into the next
  * one: the next turn opens with a message of the user's own, in the same
  * stretch of time.
  */

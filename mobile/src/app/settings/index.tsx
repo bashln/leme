@@ -48,7 +48,7 @@ export default function SettingsScreen() {
   const switchLayout = useChangeLayout();
   // The layouts go about the app differently, so settings closes, and the
   // app starts again from the top in the new one under the loading cover:
-  // the list of Monos, or back where the user last was.
+  // the list of Crew, or back where the user last was.
   // The switch shows the pick at once, as the sheet slides away with it.
   const [picked, setPicked] = useState<boolean | null>(null);
   const changeLayout = (next: boolean) => {
@@ -194,11 +194,11 @@ export default function SettingsScreen() {
           <View style={styles.card}>
             <SettingsRow
               icon="chat"
-              label="Monos only"
+              label="Crew only"
               onPress={() => changeLayout(!(picked ?? monoOnly))}
               accessory={
                 <Switch
-                  accessibilityLabel="Monos only"
+                  accessibilityLabel="Crew only"
                   value={picked ?? monoOnly}
                   onValueChange={changeLayout}
                   trackColor={{ true: colors.accent }}
@@ -207,7 +207,7 @@ export default function SettingsScreen() {
             />
           </View>
           <Text style={styles.note}>
-            A list of your Monos and their chats, with no sidebar or projects.
+            A list of your Crew and their chats, with no sidebar or projects.
           </Text>
         </>
       ) : null}
@@ -216,7 +216,7 @@ export default function SettingsScreen() {
       <View style={styles.card}>
         <SettingsRow
           icon="folder"
-          label={MONOS_ENABLED ? "Projects and monos" : "Projects"}
+          label={MONOS_ENABLED ? "Projects and crew" : "Projects"}
           value={String(
             (selected?.projectIds.length ?? 0) +
               (MONOS_ENABLED ? (selected?.monoIds.length ?? 0) : 0),

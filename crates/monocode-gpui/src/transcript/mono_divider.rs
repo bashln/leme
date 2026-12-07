@@ -1,4 +1,4 @@
-//! Text replies in a combined Mono turn get a small, angular halftone break.
+//! Text replies in a combined Sailor turn get a small, angular halftone break.
 use super::*;
 use crate::visuals::dither::{CELL, Grid, inked};
 

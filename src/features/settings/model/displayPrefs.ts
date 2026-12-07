@@ -20,7 +20,7 @@ export const MASK_EMAILS_CHANGE_EVENT = "monocode:maskemailschange";
 /** Fired on `window` whenever composer autocorrect flips (detail: boolean). */
 export const COMPOSER_AUTOCORRECT_CHANGE_EVENT =
   "monocode:composerautocorrectchange";
-/** Fired on `window` whenever Monos are pinned to or unpinned from the icon rail (detail: boolean). */
+/** Fired on `window` whenever the crew is pinned to or unpinned from the icon rail (detail: boolean). */
 export const RAIL_MONOS_PINNED_CHANGE_EVENT = "monocode:railmonospinnedchange";
 
 function flagStore(key: string, fallback: boolean, event: string) {
@@ -108,7 +108,7 @@ export const saveComposerAutocorrect = composerAutocorrect.save;
 export const subscribeComposerAutocorrect = composerAutocorrect.subscribe;
 export const useComposerAutocorrect = composerAutocorrect.useFlag;
 
-/** Monos sit at the top of the icon rail instead of inside the project picker. */
+/** Crew sit at the top of the icon rail instead of inside the project picker. */
 export const loadRailMonosPinned = railMonosPinned.load;
 export const saveRailMonosPinned = railMonosPinned.save;
 export const subscribeRailMonosPinned = railMonosPinned.subscribe;

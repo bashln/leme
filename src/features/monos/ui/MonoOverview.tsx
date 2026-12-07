@@ -62,7 +62,7 @@ export type MonoOverviewChanges = {
   totals: SessionChangeTotals | null;
   request: MonoChangesRequest;
   textHarness?: HarnessId;
-  /** The projects the Mono works on. */
+  /** The projects the Sailor works on. */
   projects: readonly string[];
 };
 
@@ -101,7 +101,7 @@ type Props = {
 };
 
 /**
- * The Mono's work at a glance: the sessions it started, its habits and the
+ * The Sailor's work at a glance: the sessions it started, its habits and the
  * documents it wrote. Who it is and how it works live in its settings.
  */
 export function MonoOverview({
@@ -146,7 +146,7 @@ export function MonoOverview({
     tab === "activity" ? "sessions" : tab,
   );
   if (tab !== "activity") lastTab.current = tab;
-  // Another Mono starts at its own front page, with all its sessions.
+  // Another Sailor starts at its own front page, with all its sessions.
   useEffect(() => {
     setRoutes([]);
     setQuery("");
@@ -376,7 +376,7 @@ export function MonoOverview({
   );
 }
 
-/** The sidebar's session search and filters, over the Mono's sessions. */
+/** The sidebar's session search and filters, over the Sailor's sessions. */
 function SessionSearchBar({
   query,
   onQueryChange,

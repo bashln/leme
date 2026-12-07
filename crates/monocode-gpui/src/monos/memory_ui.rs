@@ -1,10 +1,10 @@
 use super::*;
 use mono::memory;
 
-impl Monos {
+impl Crew {
     pub(super) fn memory_page(
         &mut self,
-        mono: &Mono,
+        mono: &Sailor,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
@@ -159,7 +159,7 @@ impl Monos {
     }
     fn memory_editor(
         &mut self,
-        mono: &Mono,
+        mono: &Sailor,
         original: Option<&str>,
         window: &mut Window,
         cx: &mut Context<Self>,
@@ -238,7 +238,7 @@ impl Monos {
     }
     pub(super) fn memory_facts(
         &mut self,
-        mono: &Mono,
+        mono: &Sailor,
         text: &str,
         window: &mut Window,
         cx: &mut Context<Self>,

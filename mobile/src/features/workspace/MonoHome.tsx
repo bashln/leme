@@ -26,7 +26,7 @@ import { themedStyles, useColors, useScheme } from "@/ui/theme";
 
 import { markMonoSeen, markMonoUnread, useUnreadMonos } from "./monoSeen";
 import { onMonoCreated } from "./newMono";
-import type { Mono } from "./types";
+import type { Sailor } from "./types";
 import { oneLine, when } from "./WorkspaceDrawer";
 import { useWorkspace } from "./WorkspaceProvider";
 
@@ -36,22 +36,22 @@ const LIST_ID = "mono-list";
 const FOOTER_HEIGHT = 50;
 /** How far past the header and footer the blur keeps fading. */
 const FADE = 16;
-/** A Mono's mascot, as a messaging app's avatar. */
+/** A Sailor's mascot, as a messaging app's avatar. */
 const AVATAR = 44;
 /** The mascot itself, a little smaller, its left edge level with the mark's. */
 const MASCOT = 36;
 /** How long rows take to glide to new places, and a leaving one to fade. */
 const MOVE_MS = 280;
 const FADE_OUT_MS = 180;
-/** A long press's preview of a Mono's latest message: iOS's preferred size. */
+/** A long press's preview of a Sailor's latest message: iOS's preferred size. */
 const PREVIEW_WIDTH = 340;
 const PREVIEW_HEIGHT = 260;
 
 /**
- * The Monos-only layout's first screen, as a messaging app's chat list:
- * the Leme mark and a new Mono in the native header, the Monos heard
+ * The Crew-only layout's first screen, as a messaging app's chat list:
+ * the Leme mark and a new Sailor in the native header, the Crew heard
  * from last first, and settings and search in glass at the foot, level with a chat's
- * composer. A Mono's chat pushes over it.
+ * composer. A Sailor's chat pushes over it.
  */
 export function MonoHome() {
   const insets = useSafeAreaInsets();
@@ -71,7 +71,7 @@ export function MonoHome() {
     const timer = setTimeout(() => hideScrollEdgeEffects(LIST_ID), 500);
     return () => clearTimeout(timer);
   }, [listReady]);
-  // A Mono made in the new-Mono sheet opens once the sheet is gone and the
+  // A Sailor made in the new-Sailor sheet opens once the sheet is gone and the
   // list is in front again, so its push doesn't meet the sheet's dismissal.
   const created = useRef<string | null>(null);
   useEffect(
@@ -100,7 +100,7 @@ export function MonoHome() {
   const covered = coveredByChat && !focused;
   if (coveredByChat && focused) setCovered(false);
 
-  // Monos deleted or hidden here leave the list at once, before the desktop
+  // Crew deleted or hidden here leave the list at once, before the desktop
   // has answered; one it refuses comes back.
   const [gone, setGone] = useState<ReadonlySet<string>>(() => new Set());
   const setGoneId = (id: string, isGone: boolean) =>
@@ -143,7 +143,7 @@ export function MonoHome() {
     }
   };
   // Out of the list now, and back if the desktop refuses.
-  const removeNow = (mono: Mono, run: () => Promise<unknown>) => {
+  const removeNow = (mono: Sailor, run: () => Promise<unknown>) => {
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     setGoneId(mono.id, true);
     run()
@@ -258,18 +258,18 @@ export function MonoHome() {
         {monos.length ? null : (
           <View style={styles.empty}>
             <Text style={styles.emptyText}>
-              {needle ? "Nothing matches." : "No Monos on this phone yet."}
+              {needle ? "Nothing matches." : "No Crew on this phone yet."}
             </Text>
             {needle ? null : (
               <Text style={styles.emptyLink} onPress={() => router.push("/settings/workspace")}>
-                Choose Monos
+                Choose Crew
               </Text>
             )}
           </View>
         )}
       </ScrollView>
 
-      {/* The stack's native header: the Leme mark and a new Mono as
+      {/* The stack's native header: the Leme mark and a new Sailor as
           native items, so they morph into a chat's back and ⋯ as one is
           pushed. */}
       <Stack.Screen options={{ headerTitle: "" }} />
@@ -285,12 +285,12 @@ export function MonoHome() {
           </View>
         </Stack.Toolbar.View>
       </Stack.Toolbar>
-      {/* The older desktop app can't make a Mono from the phone. */}
+      {/* The older desktop app can't make a Sailor from the phone. */}
       {tools ? (
         <Stack.Toolbar placement="right">
           <Stack.Toolbar.Button
             icon="plus"
-            accessibilityLabel="New Mono"
+            accessibilityLabel="New Sailor"
             onPress={() => router.push("/mono-new")}
           />
         </Stack.Toolbar>
@@ -341,20 +341,20 @@ export function MonoHome() {
   );
 }
 
-/** Pushes a Mono's chat over the list. */
+/** Pushes a Sailor's chat over the list. */
 function openMono(id: string) {
   router.push({ pathname: "/mono/[monoId]", params: { monoId: id } });
 }
 
 type RowActions = {
-  toggleRead: (mono: Mono) => void;
-  details?: (mono: Mono) => void;
-  reset?: (mono: Mono) => void;
-  hide?: (mono: Mono) => void;
-  remove?: (mono: Mono) => void;
+  toggleRead: (mono: Sailor) => void;
+  details?: (mono: Sailor) => void;
+  reset?: (mono: Sailor) => void;
+  hide?: (mono: Sailor) => void;
+  remove?: (mono: Sailor) => void;
 };
 
-/** A Mono as a chat in the list: its mascot, its name and when it was last
+/** A Sailor as a chat in the list: its mascot, its name and when it was last
  *  active, and under them what it is doing or its last line. A tap opens its
  *  chat; a long press lifts it into iOS's own preview of its latest message,
  *  with a menu of what can be done to it, as Messages does. */
@@ -365,7 +365,7 @@ const MonoRow = memo(function MonoRow({
   tools,
   actions,
 }: {
-  mono: Mono;
+  mono: Sailor;
   /** A reply it sent that the user hasn't seen. */
   unread: boolean;
   /** Whether the list is in front, for the working shimmer. */
@@ -452,7 +452,7 @@ const MonoRow = memo(function MonoRow({
         </Link.MenuAction>
         {tools ? (
           <Link.MenuAction icon="trash" destructive onPress={() => actions.remove?.(mono)}>
-            Delete Mono
+            Delete Sailor
           </Link.MenuAction>
         ) : null}
       </Link.Menu>
@@ -460,9 +460,9 @@ const MonoRow = memo(function MonoRow({
   );
 });
 
-/** What a long press lifts: the Mono's name over its latest message, in a
+/** What a long press lifts: the Sailor's name over its latest message, in a
  *  bubble as its chat shows it. */
-function MonoPreview({ mono }: { mono: Mono }) {
+function MonoPreview({ mono }: { mono: Sailor }) {
   const styles = useStyles();
   const text =
     mono.status === "working"

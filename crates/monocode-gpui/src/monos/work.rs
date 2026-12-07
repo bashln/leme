@@ -1,4 +1,4 @@
-//! Read selected Mono work metadata in the background, once per source revision.
+//! Read selected Sailor work metadata in the background, once per source revision.
 use super::*;
 type Revision = (u64, u64, u64);
 #[derive(Default)]
@@ -11,13 +11,13 @@ pub(super) struct Cache {
 }
 /// Whether `id` is a document `mono`'s chat projection carries whole, rather
 /// than one read from the shared store.
-pub(super) fn inline_document(mono: &Mono, id: &str) -> bool {
+pub(super) fn inline_document(mono: &Sailor, id: &str) -> bool {
     mono.documents.iter().any(|d| {
         d.id == id
             && (d.kind == "visual" || !mono.desktop_document_ids.iter().any(|source| source == id))
     })
 }
-impl Monos {
+impl Crew {
     /// The shared store no longer has `id`: drop its cached body and readers,
     /// and send any page or remembered view showing it back to the Documents
     /// list. The chat's reference to it can outlive the record.
@@ -113,7 +113,7 @@ impl Monos {
                 let (revision, data) = match result {
                     Ok(value) => value,
                     Err(error) => {
-                        this.error = Some(format!("Could not refresh this Mono’s work: {error}"));
+                        this.error = Some(format!("Could not refresh this Sailor’s work: {error}"));
                         cx.notify();
                         return;
                     }

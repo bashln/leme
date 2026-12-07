@@ -1,7 +1,7 @@
 import { habitSchedule, type HabitSchedule } from "./monoHabits";
 
 /**
- * Cards a Mono puts in its chat beside its words, with the app CLI's
+ * Cards a Sailor puts in its chat beside its words, with the app CLI's
  * `chat.card`. A card names what it is about and the app shows its current
  * state when it is drawn, so a PR card posted while the PR was open says
  * "Merged" the next day.
@@ -12,7 +12,7 @@ export type MonoCard =
       /** owner/name; the project's own repository when left out. */
       repo?: string;
       number: number;
-      /** One line from the Mono on why it matters. */
+      /** One line from the Sailor on why it matters. */
       note?: string;
     }
   | { type: "session"; sessionId: string; note?: string }
@@ -22,7 +22,7 @@ export type MonoCard =
       options: string[];
     }
   | {
-      /** A habit the Mono suggests; nothing runs until the user starts it. */
+      /** A habit the Sailor suggests; nothing runs until the user starts it. */
       type: "habit";
       name: string;
       instructions: string;

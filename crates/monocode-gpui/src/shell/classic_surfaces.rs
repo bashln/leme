@@ -62,7 +62,7 @@ impl Shell {
     }
 
     pub(super) fn classic_mono_header(&self, cx: &mut Context<Self>) -> AnyElement {
-        let monos = self.monos.as_ref().expect("a Mono is open").clone();
+        let monos = self.monos.as_ref().expect("a Sailor is open").clone();
         let open = self.workspace.right_panel_open;
         let compact = !self.workspace.project_rail_open;
         let title = monos
@@ -116,7 +116,7 @@ impl Shell {
                             })),
                     )
                     .child(
-                        icon_button("classic-mono-settings", "Mono settings", "settings")
+                        icon_button("classic-mono-settings", "Sailor settings", "settings")
                             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
                             .on_click(cx.listener(move |_, _, window, cx| {
                                 monos

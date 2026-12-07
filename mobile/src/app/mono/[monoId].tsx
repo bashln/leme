@@ -26,7 +26,7 @@ import { useMonoAccent } from "@/features/workspace/monoAccent";
 import { AccentOverride, ACCENTS, mix, themedStyles, useAccent, useScheme } from "@/ui/theme";
 import { LiquidView } from "@/ui/LiquidView";
 import { useNativeHeaderHeight } from "@/ui/useNativeHeaderHeight";
-import type { Mono } from "@/features/workspace/types";
+import type { Sailor } from "@/features/workspace/types";
 import { QuestionCard } from "@/features/sessions/QuestionCard";
 import { EmptySession } from "@/features/sessions/EmptySession";
 import {
@@ -47,7 +47,7 @@ import {
 } from "@/features/workspace/WorkspaceProvider";
 
 // A mono has one long-lived conversation, so its screen is that conversation.
-// Monos only, it is pushed over the list as a session is over its project:
+// Crew only, it is pushed over the list as a session is over its project:
 // under the stack's native header, with back on the left and its ⋯ on the
 // right as native items, and a frame of its own for its composer, so the
 // whole screen slides in and out with the push.
@@ -74,7 +74,7 @@ function MonoScreen({ monoOnly }: { monoOnly: boolean }) {
   const conversation = useConversation(conversationId);
   // Where the app opens next time.
   const { command, refresh } = useConnection();
-  // The older desktop app has no profile, reset or delete for a Mono.
+  // The older desktop app has no profile, reset or delete for a Sailor.
   const tools = useMonoTools();
   const desktop = useConnection().pairing?.desktop.fingerprint;
   const placeId = mono?.id;
@@ -89,7 +89,7 @@ function MonoScreen({ monoOnly }: { monoOnly: boolean }) {
     if (!focused) keptUnread.current = false;
     else if (mono && !keptUnread.current) markMonoSeen(desktop, mono);
   }, [focused, desktop, mono]);
-  // A Mono's message being replied to, quoted over the next one sent.
+  // A Sailor's message being replied to, quoted over the next one sent.
   const [reply, setReply] = useState<string | null>(null);
   const drawer = useDrawerActions();
   const messageActions = useMemo(
@@ -100,7 +100,7 @@ function MonoScreen({ monoOnly }: { monoOnly: boolean }) {
         if (!mono) return;
         keptUnread.current = true;
         markMonoUnread(desktop, mono);
-        // Monos only, the list is the one back.
+        // Crew only, the list is the one back.
         if (monoOnly) router.back();
         else drawer.open();
       },
@@ -113,11 +113,11 @@ function MonoScreen({ monoOnly }: { monoOnly: boolean }) {
   const color = mono?.color ?? "";
   const agent = useMemo(() => ({ name, mascot, color }), [name, mascot, color]);
   const { model, harness, effort } = useMonoModel(mono);
-  // The colour picked for this Mono's chat, over the app's accent.
+  // The colour picked for this Sailor's chat, over the app's accent.
   const monoAccent = useMonoAccent(mono?.id);
   const scheme = useScheme();
-  // Monos only, a chat with no colour picked, here or for the app, is drawn
-  // in the Mono's own: as is in the dark, deepened in the light to hold its
+  // Crew only, a chat with no colour picked, here or for the app, is drawn
+  // in the Sailor's own: as is in the dark, deepened in the light to hold its
   // contrast on the pale background.
   const appAccent = useAccent();
   const ownAccent =
@@ -131,7 +131,7 @@ function MonoScreen({ monoOnly }: { monoOnly: boolean }) {
     (text: string) => (conversationId ? sendMessage(conversationId, text) : Promise.resolve()),
     [conversationId, sendMessage],
   );
-  // A reset or delete, then the catalog read again: a deleted Mono's screen
+  // A reset or delete, then the catalog read again: a deleted Sailor's screen
   // leaves for the start once it's gone from there.
   const act = async (run: () => Promise<unknown>) => {
     try {
@@ -214,7 +214,7 @@ function MonoScreen({ monoOnly }: { monoOnly: boolean }) {
           ) : null}
           <Composer
             key={mono.id}
-            // One line: the header names the Mono, and its model lives in settings.
+            // One line: the header names the Sailor, and its model lives in settings.
             active={focused}
             compact
             context=""
@@ -234,7 +234,7 @@ function MonoScreen({ monoOnly }: { monoOnly: boolean }) {
             onClearReply={() => setReply(null)}
             onSend={(text, attachments) => {
               // A reply opens with the message it answers, quoted on one line,
-              // so the Mono reads it in context and the chat shows it above.
+              // so the Sailor reads it in context and the chat shows it above.
               const quoted = reply?.replace(/\s+/g, " ").trim();
               setReply(null);
               return sendMessage(
@@ -250,7 +250,7 @@ function MonoScreen({ monoOnly }: { monoOnly: boolean }) {
       <ConnectionNotice error={conversation.error} />
       {monoOnly ? (
         <>
-          {/* The stack's native header: back from the stack, the Mono's
+          {/* The stack's native header: back from the stack, the Sailor's
               pill for a title, and its ⋯ as a native menu. */}
           <Stack.Screen
             options={{
@@ -269,7 +269,7 @@ function MonoScreen({ monoOnly }: { monoOnly: boolean }) {
                   Reset conversation
                 </Stack.Toolbar.MenuAction>
                 <Stack.Toolbar.MenuAction icon="trash" destructive onPress={confirmDelete}>
-                  Delete Mono
+                  Delete Sailor
                 </Stack.Toolbar.MenuAction>
               </Stack.Toolbar.Menu>
             ) : (
@@ -291,15 +291,15 @@ function MonoScreen({ monoOnly }: { monoOnly: boolean }) {
   );
 }
 
-/** A Mono's header mascot holds still while it works: its chat shows that,
+/** A Sailor's header mascot holds still while it works: its chat shows that,
  *  beside the "Thinking…" line. The bulb still asks for you. */
-function headerStatus(mono: Mono) {
+function headerStatus(mono: Sailor) {
   return mono.status === "working" ? "idle" : mono.status;
 }
 
-/** A pushed Mono's title: its mascot and name in a glass pill, which opens
+/** A pushed Sailor's title: its mascot and name in a glass pill, which opens
  *  its profile. */
-function MonoTitle({ mono, onPress }: { mono: Mono; onPress?: () => void }) {
+function MonoTitle({ mono, onPress }: { mono: Sailor; onPress?: () => void }) {
   const styles = useTitleStyles();
   return (
     <LiquidView

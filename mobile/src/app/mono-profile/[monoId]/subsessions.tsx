@@ -12,7 +12,7 @@ import { useWorkspace } from "@/features/workspace/WorkspaceProvider";
 import { Icon } from "@/ui/Icon";
 import { radii, themedStyles, useColors } from "@/ui/theme";
 
-// The model and effort for sessions a Mono starts without naming one, kept on
+// The model and effort for sessions a Sailor starts without naming one, kept on
 // the desktop: its own, or any provider's model, searched from the header.
 export default function MonoSubsessionsScreen() {
   const { monoId } = useLocalSearchParams<{ monoId: string }>();

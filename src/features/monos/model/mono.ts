@@ -20,18 +20,18 @@ import {
 } from "../../projects/model/projectMascots";
 import { removeMonoBackground } from "./monoBackground";
 
-/** The project palette's colors, plus indigo for a Mono's ninth preset. */
+/** The project palette's colors, plus indigo for a Sailor's ninth preset. */
 export const MONO_COLORS = [
   ...TAB_GROUP_COLORS.slice(1),
   "hsl(245 75% 65%)",
 ] as const;
 
 /**
- * A Mono is a long-lived agent of its own: a name, a mascot and a color, one
+ * A Sailor is a long-lived agent of its own: a name, a mascot and a color, one
  * conversation, and the projects it works on. It is not tied to any one of
  * them; it lives on the rail beside the projects and can be given more.
  */
-export type Mono = {
+export type Sailor = {
   id: string;
   /** Its conversation; absent until it is first opened. */
   sessionId?: string;
@@ -48,7 +48,7 @@ export type Mono = {
   /** Superseded by SOUL.md; only read once, to seed it. */
   instructions?: string;
   /**
-   * From when each project had its own Mono: the project whose agent folder
+   * From when each project had its own Sailor: the project whose agent folder
    * it inherits. The folder moves under its id the first time it is read.
    */
   legacyProject?: string;
@@ -58,10 +58,10 @@ const ROSTER_KEY = "monocode:mono-roster";
 const MONOS_CHANGED = "monocode:monos-changed";
 export const HANDED_KEY = "monocode:mono-handed";
 
-/** Storage from when each project had one Mono, keyed by project. */
+/** Storage from when each project had one Sailor, keyed by project. */
 const LEGACY_AGENTS_KEY = "monocode:monos";
 const LEGACY_PROFILES_KEY = "monocode:mono-profiles";
-/** And from before Monos had their name. */
+/** And from before Crew had their name. */
 const LEGACY_KEYS: [string, string][] = [
   ["monocode:project-agents", LEGACY_AGENTS_KEY],
   ["monocode:project-agent-profiles", LEGACY_PROFILES_KEY],
@@ -86,7 +86,7 @@ function record(value: unknown): Record<string, unknown> {
 let migrated = false;
 
 /**
- * Turns each project's Mono into one of its own that works on that project,
+ * Turns each project's Sailor into one of its own that works on that project,
  * keeping its conversation, name and look. One never claimed is dropped.
  */
 export function migrateLegacyMonoStorage(): void {
@@ -105,7 +105,7 @@ export function migrateLegacyMonoStorage(): void {
     const mascots = loadTabGroupMascots();
     const colors = loadTabGroupColors();
     const customColors = loadTabGroupCustomColors();
-    const roster: Mono[] = [];
+    const roster: Sailor[] = [];
     for (const project of new Set([
       ...Object.keys(agents),
       ...Object.keys(profiles),
@@ -146,7 +146,7 @@ function newMonoId(): string {
     : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-function parseMono(value: unknown): Mono | undefined {
+function parseMono(value: unknown): Sailor | undefined {
   const entry = record(value);
   if (typeof entry.id !== "string" || !/^[A-Za-z0-9-]+$/.test(entry.id))
     return undefined;
@@ -176,15 +176,15 @@ function parseMono(value: unknown): Mono | undefined {
   };
 }
 
-/** Every Mono, in the order the rail shows them. */
-export function listMonos(): Mono[] {
+/** Every Sailor, in the order the rail shows them. */
+export function listMonos(): Sailor[] {
   migrateLegacyMonoStorage();
   const parsed = readJson(ROSTER_KEY);
   if (!Array.isArray(parsed)) return [];
   return parsed.flatMap((entry) => parseMono(entry) ?? []);
 }
 
-function saveRoster(roster: readonly Mono[]): void {
+function saveRoster(roster: readonly Sailor[]): void {
   try {
     localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
   } catch {
@@ -193,12 +193,12 @@ function saveRoster(roster: readonly Mono[]): void {
   window.dispatchEvent(new CustomEvent(MONOS_CHANGED));
 }
 
-export function findMono(id: string): Mono | undefined {
+export function findMono(id: string): Sailor | undefined {
   return listMonos().find((mono) => mono.id === id);
 }
 
-/** The Mono whose conversation this is. */
-export function monoForSession(sessionId: string): Mono | undefined {
+/** The Sailor whose conversation this is. */
+export function monoForSession(sessionId: string): Sailor | undefined {
   return listMonos().find((mono) => mono.sessionId === sessionId);
 }
 
@@ -207,11 +207,11 @@ export function isMonoSession(sessionId: string): boolean {
 }
 
 /**
- * The mascot and color the next Mono gets: ones the others are not using yet,
+ * The mascot and color the next Sailor gets: ones the others are not using yet,
  * where any are left.
  */
 export function nextMonoLook(
-  roster: readonly Pick<Mono, "mascot" | "color">[] = listMonos(),
+  roster: readonly Pick<Sailor, "mascot" | "color">[] = listMonos(),
 ): { mascot: string; color: string } {
   const mascots = new Set(roster.map((mono) => mono.mascot));
   const colors = new Set(roster.map((mono) => mono.color));
@@ -227,10 +227,10 @@ export function nextMonoLook(
   };
 }
 
-/** A new Mono with the next look, starting with the projects given, if any. */
-export function createMono(projects: readonly string[] = []): Mono {
+/** A new Sailor with the next look, starting with the projects given, if any. */
+export function createMono(projects: readonly string[] = []): Sailor {
   const roster = listMonos();
-  const mono: Mono = {
+  const mono: Sailor = {
     id: newMonoId(),
     ...nextMonoLook(roster),
     projects: uniqueProjects(projects),
@@ -241,7 +241,7 @@ export function createMono(projects: readonly string[] = []): Mono {
 
 const OPEN_MONO_KEY = "monocode:open-mono";
 
-/** The Mono whose conversation was open, so the next launch reopens it. */
+/** The Sailor whose conversation was open, so the next launch reopens it. */
 export function loadOpenMono(): string | undefined {
   try {
     return localStorage.getItem(OPEN_MONO_KEY) ?? undefined;
@@ -271,8 +271,8 @@ function uniqueProjects(paths: readonly string[]): string[] {
 
 export function updateMono(
   id: string,
-  change: (mono: Mono) => Mono,
-): Mono | undefined {
+  change: (mono: Sailor) => Sailor,
+): Sailor | undefined {
   const roster = listMonos();
   const index = roster.findIndex((mono) => mono.id === id);
   if (index < 0) return undefined;
@@ -285,14 +285,14 @@ export function updateMono(
   return next;
 }
 
-/** Forgets the Mono and its background. Its folder of files stays on disk. */
+/** Forgets the Sailor and its background. Its folder of files stays on disk. */
 export function removeMono(id: string): void {
   removeMonoBackground(id);
   saveRoster(listMonos().filter((mono) => mono.id !== id));
 }
 
 /**
- * Puts the given Monos in this order. Given only some, as a project's list
+ * Puts the given Crew in this order. Given only some, as a project's list
  * is, they swap among their own places and the rest stay where they are.
  */
 export function reorderMonos(ids: readonly string[]): void {
@@ -333,8 +333,8 @@ export function removeMonoProject(monoId: string, path: string): void {
   }));
 }
 
-/** Whether the Mono has been given this project. */
-export function monoWorksOn(mono: Pick<Mono, "projects">, path: string) {
+/** Whether the Sailor has been given this project. */
+export function monoWorksOn(mono: Pick<Sailor, "projects">, path: string) {
   const key = projectKey(path);
   return mono.projects.some((project) => projectKey(project) === key);
 }
@@ -346,7 +346,7 @@ export function subscribeMonos(onChange: () => void): () => void {
 
 /**
  * Snapshot for `useSyncExternalStore`; stable while storage is unchanged.
- * Project labels are part of it, since a Mono's look names its projects.
+ * Project labels are part of it, since a Sailor's look names its projects.
  */
 export function monosSnapshot(): string {
   migrateLegacyMonoStorage();
@@ -359,15 +359,15 @@ export function monosSnapshot(): string {
   }
 }
 
-/** Mascots whose Mono name is shorter than the mascot's. */
+/** Mascots whose Sailor name is shorter than the mascot's. */
 const MONO_NAME: Record<string, string> = { mushroom: "Shroom" };
 
-/** The name a Mono goes by until the user names it: "MonoCrab", "MonoShroom". */
+/** The name a Sailor goes by until the user names it: "MonoCrab", "MonoShroom". */
 export function defaultMonoName(mascot: string): string {
-  return `Mono${MONO_NAME[mascot] ?? mascot.charAt(0).toUpperCase() + mascot.slice(1)}`;
+  return `Sailor${MONO_NAME[mascot] ?? mascot.charAt(0).toUpperCase() + mascot.slice(1)}`;
 }
 
-/** One project a Mono works on, as the rail labels it. */
+/** One project a Sailor works on, as the rail labels it. */
 export type MonoProject = { path: string; name: string };
 
 export type MonoLook = {
@@ -378,8 +378,8 @@ export type MonoLook = {
   projects: MonoProject[];
 };
 
-/** How a Mono looks, and the projects it works on by their rail labels. */
-export function monoLook(mono: Mono): MonoLook {
+/** How a Sailor looks, and the projects it works on by their rail labels. */
+export function monoLook(mono: Sailor): MonoLook {
   const labels = loadTabGroupLabels();
   return {
     name: mono.name?.trim() || defaultMonoName(mono.mascot),
@@ -399,7 +399,7 @@ export function monoProjectsPhrase(projects: readonly MonoProject[]): string {
   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
-/** Plain one-line take on a step's title, for the Mono's status. */
+/** Plain one-line take on a step's title, for the Sailor's status. */
 function plainLine(text: string): string {
   return text
     .replace(/```[\s\S]*?```/g, " ")
@@ -411,7 +411,7 @@ function plainLine(text: string): string {
     .trim();
 }
 
-/** What the agent is doing right now, as the Monos roster shows it. */
+/** What the agent is doing right now, as the Crew roster shows it. */
 export type MonoStatus = "working" | "needs-you" | "idle";
 
 export type MonoState = {

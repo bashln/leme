@@ -9,7 +9,7 @@ import { LiquidView } from "@/ui/LiquidView";
 const SIZE = 44;
 
 /**
- * The round ⋯ button at the right of a Mono's header: a native menu to see
+ * The round ⋯ button at the right of a Sailor's header: a native menu to see
  * its details, start its conversation afresh, or delete it. The screen asks
  * before anything that can't be undone.
  */
@@ -27,7 +27,7 @@ export function MonoMenu({
     <ChoiceMenu label="More" actions={[
       { label: "View details", icon: "info", onPress: onDetails },
       { label: "Reset conversation", icon: "refresh", onPress: onReset },
-      { label: "Delete Mono", icon: "trash", destructive: true, onPress: onDelete },
+      { label: "Delete Sailor", icon: "trash", destructive: true, onPress: onDelete },
     ]}>
       <LiquidView borderRadius={SIZE / 2} innerStyle={styles.round}>
         <Icon name="more" size={20} />
@@ -52,7 +52,7 @@ export function MonoMenu({
         >
           <Button label="View details" systemImage="info.circle" onPress={onDetails} />
           <Button label="Reset conversation" systemImage="arrow.counterclockwise" onPress={onReset} />
-          <Button label="Delete Mono" systemImage="trash" role="destructive" onPress={onDelete} />
+          <Button label="Delete Sailor" systemImage="trash" role="destructive" onPress={onDelete} />
         </Menu>
       </Host>
     </View>

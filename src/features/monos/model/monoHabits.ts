@@ -15,8 +15,8 @@ import {
 } from "./monoFiles";
 
 /**
- * What a Mono does on its own, on a schedule. Each run happens in a hidden
- * session of its own, so the work never piles up in the Mono's conversation;
+ * What a Sailor does on its own, on a schedule. Each run happens in a hidden
+ * session of its own, so the work never piles up in the Sailor's conversation;
  * only what it decides to tell the user is posted to the chat, and a run with
  * nothing worth saying posts nothing at all.
  */
@@ -224,11 +224,11 @@ export function newHabit(draft: HabitDraft, now: number): Habit {
   };
 }
 
-/** Adds a habit to the Mono's list, up to HABITS_MAX. */
+/** Adds a habit to the Sailor's list, up to HABITS_MAX. */
 export function addHabit(monoId: string, draft: HabitDraft): Promise<Habit> {
   return updateHabits(monoId, (list) => {
     if (list.length >= HABITS_MAX)
-      throw new Error(`A Mono can have at most ${HABITS_MAX} habits`);
+      throw new Error(`A Sailor can have at most ${HABITS_MAX} habits`);
     const created = newHabit(draft, Date.now());
     return { habits: [...list, created], result: created };
   });
@@ -372,7 +372,7 @@ export function habitReport(text: string): string | undefined {
   return trimmed.replace(new RegExp(`\\s*${QUIET_MARKER}\\s*$`), "").trim();
 }
 
-/** The habit posts that the Mono's own session has not seen yet. */
+/** The habit posts that the Sailor's own session has not seen yet. */
 export function unseenHabitPosts(blocks: readonly Block[]): Block[] {
   const posts: Block[] = [];
   for (let i = blocks.length - 1; i >= 0; i--) {
@@ -383,7 +383,7 @@ export function unseenHabitPosts(blocks: readonly Block[]): Block[] {
   return posts;
 }
 
-/** Tells the Mono's session what its habits posted since the user last wrote. */
+/** Tells the Sailor's session what its habits posted since the user last wrote. */
 export function habitPostsContext(posts: readonly Block[]): string {
   if (!posts.length) return "";
   const lines = posts.map((post) => {
@@ -395,7 +395,7 @@ export function habitPostsContext(posts: readonly Block[]): string {
   return `<while_you_were_away>\nYour habits posted these to this chat on their own since the user's last message. The user has seen them; build on them rather than repeating them.\n${lines.join("\n")}\n</while_you_were_away>`;
 }
 
-/** The Mono's habits from its folder. */
+/** The Sailor's habits from its folder. */
 export async function loadHabits(monoId: string): Promise<Habit[]> {
   return parseHabits((await readAgentFile(monoId, "habits.json")).text);
 }
@@ -449,13 +449,13 @@ export async function updateHabits<T>(
 }
 
 /**
- * Habit runs in flight, to the Mono each belongs to. Their sessions are
+ * Habit runs in flight, to the Sailor each belongs to. Their sessions are
  * ephemeral, so this is all there is.
  */
 const runs = new Map<string, string>();
 
 /**
- * Sessions a habit run started, to go on its report in the Mono's chat. The
+ * Sessions a habit run started, to go on its report in the Sailor's chat. The
  * run itself is thrown away, and without this they would be listed nowhere.
  */
 const launches = new Map<string, MonoSpawnedSession[]>();
@@ -468,7 +468,7 @@ export function isHabitRun(sessionId: string): boolean {
   return runs.has(sessionId);
 }
 
-/** The Mono a habit run works for. */
+/** The Sailor a habit run works for. */
 export function habitRunMono(sessionId: string): string | undefined {
   return runs.get(sessionId);
 }
@@ -493,9 +493,9 @@ export function habitRunLaunches(sessionId: string): MonoSpawnedSession[] {
 }
 
 /**
- * An approval a hidden run asked for, put to the user in the Mono's chat
+ * An approval a hidden run asked for, put to the user in the Sailor's chat
  * under an id of its own: the run's request ids would collide with the
- * Mono's. In memory only; a relay outlives neither its run nor the app.
+ * Sailor's. In memory only; a relay outlives neither its run nor the app.
  */
 export type ApprovalRelay = {
   monoId: string;
@@ -513,7 +513,7 @@ export function relayApproval(relay: ApprovalRelay): number {
   return id;
 }
 
-/** The relay behind a request in the Mono's chat, removed once answered. */
+/** The relay behind a request in the Sailor's chat, removed once answered. */
 export function takeRelayedApproval(
   monoId: string,
   requestId: number,

@@ -73,7 +73,7 @@ type Props = {
 };
 
 /**
- * A messaging app's input for the Mono: attach, type, send, whether or not
+ * A messaging app's input for the Sailor: attach, type, send, whether or not
  * it is mid-reply; Escape stops a reply. Files dropped anywhere on the chat
  * attach here. Attach sits under the input, with any `controls` (the model
  * and its effort) across from it, or beside the field when there are none;

@@ -65,7 +65,7 @@ export function HabitPage({
   onRemove,
 }: {
   habit: Habit;
-  /** The Mono's color, for runs that reached the user. */
+  /** The Sailor's color, for runs that reached the user. */
   color: string;
   cwd: string;
   onBack: () => void;

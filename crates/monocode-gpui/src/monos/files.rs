@@ -1,7 +1,7 @@
 use super::*;
 use monocode_core::mono::files;
 
-impl Monos {
+impl Crew {
     pub(crate) fn reset_defaults(
         &mut self,
         id: &str,
@@ -25,7 +25,7 @@ impl Monos {
         cx.spawn(async move |this, cx| {
             let files = work.await?;
             this.update(cx, |this, cx| {
-                let mono = this.roster.get_mut(&id).ok_or("Mono no longer exists")?;
+                let mono = this.roster.get_mut(&id).ok_or("Sailor no longer exists")?;
                 mono.name.clear();
                 let key = format!("{id}:SOUL.md");
                 this.fields.remove(&format!("file:{key}"));
@@ -66,7 +66,7 @@ impl Monos {
             .or_insert((text.clone(), hash));
         self.field(&field_key, "Markdown", text, true, cx)
     }
-    pub(super) fn soul_page(&mut self, mono: &Mono, cx: &mut Context<Self>) -> AnyElement {
+    pub(super) fn soul_page(&mut self, mono: &Sailor, cx: &mut Context<Self>) -> AnyElement {
         let body = if let Some(files) = self.files.clone() {
             let editor = self.file_editor(
                 "SOUL.md",
@@ -235,7 +235,7 @@ impl Monos {
         })
         .detach();
     }
-    /// Starts the Mono's chat afresh, once confirmed here or on the phone.
+    /// Starts the Sailor's chat afresh, once confirmed here or on the phone.
     pub(super) fn clear_conversation(&mut self, id: &str, cx: &mut Context<Self>) {
         if let Some(view) = self.chats.remove(id) {
             view.update(cx, |v, cx| v.mono_stop(cx));
@@ -266,7 +266,7 @@ impl Monos {
         })
         .detach();
     }
-    /// Takes the Mono off the roster, once confirmed here or on the phone.
+    /// Takes the Sailor off the roster, once confirmed here or on the phone.
     pub(super) fn remove_mono(&mut self, id: &str, cx: &mut Context<Self>) {
         if let Some(view) = self.chats.remove(id) {
             view.update(cx, |v, cx| v.mono_stop(cx));

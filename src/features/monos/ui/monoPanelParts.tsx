@@ -28,7 +28,7 @@ import {
 } from "../model/monoFiles";
 
 /**
- * The top of a page in the Mono's panel: back, a title, and its actions.
+ * The top of a page in the Sailor's panel: back, a title, and its actions.
  * Without `onBack` it heads a section of the settings dialog instead.
  */
 export function PageHeader({

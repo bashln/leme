@@ -19,7 +19,7 @@ export function ago(ms: number) {
 }
 
 /**
- * The documents a Mono wrote, newest first, as rows of a settings card: each
+ * The documents a Sailor wrote, newest first, as rows of a settings card: each
  * opens beside the profile, inside its sheet. With `limit`, only that many,
  * and a row under them to see all of them on a page of their own.
  */

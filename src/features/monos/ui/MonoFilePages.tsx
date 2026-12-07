@@ -87,7 +87,7 @@ export function SoulPage({
   );
 }
 
-/** What the Mono remembers, one fact per row; click a fact to reword it. */
+/** What the Sailor remembers, one fact per row; click a fact to reword it. */
 export function MemoryPage({
   monoId,
   files,
@@ -409,7 +409,7 @@ export function useMonoFiles(
           if (live) setFiles(next);
         })
         .catch((error) =>
-          console.warn("Could not load the Mono's files", error),
+          console.warn("Could not load the Sailor's files", error),
         );
     };
     refresh();

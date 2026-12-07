@@ -1,6 +1,6 @@
 use super::*;
 
-impl Monos {
+impl Crew {
     pub(crate) fn search_conversations(&self) -> Vec<Entity<Conversation>> {
         self.chats
             .values()

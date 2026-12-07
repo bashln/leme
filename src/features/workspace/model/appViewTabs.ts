@@ -19,7 +19,7 @@ export function appViewForTab(id: string): AppView | undefined {
     : undefined;
 }
 
-/** A Mono open as a title tab in the inset layout. */
+/** A Sailor open as a title tab in the inset layout. */
 export function monoTabId(monoId: string): string {
   return `mono:${monoId}`;
 }

@@ -474,7 +474,7 @@ enum DragSource {
     Review(i64),
     Tab(i64),
     Session(i64),
-    /// A Mono tab pulled down out of the strip; it has no pane yet.
+    /// A Sailor tab pulled down out of the strip; it has no pane yet.
     MonoTab,
     /// A dock terminal pulled off the dock's strip; it has no pane yet.
     DockTerminal(usize),
@@ -559,8 +559,8 @@ enum PaneMark {
     Session(String, Option<i64>),
     /// A file's name, or `None` for changes and commits.
     File(Option<String>),
-    /// A Mono's mascot and colour.
-    Mono(String, u32),
+    /// A Sailor's mascot and colour.
+    Sailor(String, u32),
     /// A terminal pulled out of its dock.
     Terminal,
 }
@@ -609,7 +609,7 @@ struct SessionPreview {
 }
 
 pub(crate) struct Shell {
-    monos: Option<Entity<crate::monos::Monos>>,
+    monos: Option<Entity<crate::monos::Crew>>,
     quick_open: Option<quick_open::Open>,
     image_lightbox: Option<(Entity<crate::image_lightbox::ImageLightbox>, Subscription)>,
     app_bridge: Option<monocode_core::mono::bridge::Server>,
@@ -807,7 +807,7 @@ pub(crate) struct Shell {
     review_drag: bool,
     split_bounds: HashMap<i64, AnchorSlot>,
     pane_bounds: AnchorSlot,
-    /// The visible Mono's view, a drop target for tabs and panes.
+    /// The visible Sailor's view, a drop target for tabs and panes.
     mono_bounds: AnchorSlot,
     pane_drag: Option<PaneDrag>,
     pane_sash: Option<SashDrag>,
@@ -1222,11 +1222,11 @@ impl Shell {
                 .scope_focus
                 .get(&this.tab_scope())
                 .and_then(|tab| match tab {
-                    TitleTab::Mono { id, .. } => Some(id.clone()),
+                    TitleTab::Sailor { id, .. } => Some(id.clone()),
                     _ => None,
                 });
         let monos = cx.new(|cx| {
-            crate::monos::Monos::new(
+            crate::monos::Crew::new(
                 this.store.clone(),
                 mono_owner,
                 this.workspace.preferences.clone(),
@@ -1347,7 +1347,7 @@ impl Shell {
             }
             _ => HashSet::new(),
         };
-        // A session opened in the Mono details panel is on screen too. Left
+        // A session opened in the Sailor details panel is on screen too. Left
         // out, it was trimmed as inactive and the panel showed it empty.
         if self.mono_active(cx)
             && self.workspace.right_panel_open
@@ -2397,7 +2397,7 @@ impl Shell {
                             this.review_focused = false;
                             this.focus_pane(id, window, cx);
                             // A terminal splits off a fresh shell; a chat or a
-                            // Mono, a new session with its provider.
+                            // Sailor, a new session with its provider.
                             if this.workspace.terminal_panes.contains_key(&id) {
                                 this.split_title_terminal_toward(dir, window, cx);
                             } else {
@@ -3566,7 +3566,7 @@ impl Shell {
         self.navigation_revision += 1;
         self.begin_pane_motion(before, cx);
         self.fit_sidebar(cx);
-        // A Mono left alone becomes its tab again, and shows when focused.
+        // A Sailor left alone becomes its tab again, and shows when focused.
         self.settle_mono_panes(window, cx);
         if self.mono_active(cx) {
             return;
@@ -3731,7 +3731,7 @@ impl Shell {
         if self.app_view_open() {
             return None;
         }
-        // The visible Mono hides the tab's panes and stands in for them.
+        // The visible Sailor hides the tab's panes and stands in for them.
         if self.mono_active(cx) {
             return self.mono_view_hit(position, cx);
         }
@@ -3930,7 +3930,7 @@ impl Shell {
         self.history
             .prune(&self.workspace.open_sessions(), self.workspace.active);
         self.fit_sidebar(cx);
-        // A Mono pulled out of its split onto the strip is its tab again.
+        // A Sailor pulled out of its split onto the strip is its tab again.
         self.settle_mono_panes(window, cx);
         if let (Some(mono), Some(to)) = (mono, drag.insert)
             && self.workspace.title_order.contains(&mono)
@@ -4475,8 +4475,8 @@ impl Shell {
             }
         }
         self.workspace.collapsed.remove(&path);
-        // Original-layout project buttons leave the standalone Mono/app view.
-        // The new layout restores each project's selected tab, including Monos.
+        // Original-layout project buttons leave the standalone Sailor/app view.
+        // The new layout restores each project's selected tab, including Crew.
         let remembered_session = self
             .workspace
             .scope_focus
@@ -4908,7 +4908,7 @@ impl Shell {
                 }
             }))
     }
-    /// Mono detail layers occlude the shell's ordinary mouse handlers. An
+    /// Sailor detail layers occlude the shell's ordinary mouse handlers. An
     /// active resize must keep receiving moves and release over those layers.
     fn right_panel_resize_watch(&self, cx: &Context<Self>) -> AnyElement {
         let shell = cx.entity().downgrade();
@@ -4958,7 +4958,7 @@ impl Shell {
     /// Client-decorated Linux: the bar ends left of the window controls.
     /// The panel's width as drawn: the user's width, widened while Windows'
     /// controls need room beside the corner's tools. The stored width stays
-    /// as the user set it, so closing a Mono gives it back.
+    /// as the user set it, so closing a Sailor gives it back.
     pub(super) fn right_panel_width(&self) -> f32 {
         self.workspace.right_panel_width.max(self.right_panel_min)
     }
@@ -5537,7 +5537,7 @@ impl Shell {
                             TitleTab::Session(id) => title(id),
                             TitleTab::Search => "Search".into(),
                             TitleTab::App(view) => view.label().into(),
-                            TitleTab::Mono { id, .. } => self
+                            TitleTab::Sailor { id, .. } => self
                                 .monos
                                 .as_ref()
                                 .and_then(|m| m.read(cx).roster.get(id))
@@ -5645,7 +5645,7 @@ impl Shell {
                             ProjectPicked::Project(path) => {
                                 this.select_project(path.clone(), window, cx)
                             }
-                            ProjectPicked::Mono(id) => {
+                            ProjectPicked::Sailor(id) => {
                                 if let Some(monos) = this.monos.clone() {
                                     monos.update(cx, |m, cx| m.open(id, window, cx));
                                 }
@@ -5685,7 +5685,7 @@ impl Shell {
                             ProjectPicked::Project(path) if *path != this.workspace.project => {
                                 this.select_project(path.clone(), window, cx)
                             }
-                            ProjectPicked::Project(_) | ProjectPicked::Mono(_) => {}
+                            ProjectPicked::Project(_) | ProjectPicked::Sailor(_) => {}
                             ProjectPicked::New => this.open_project(cx),
                             ProjectPicked::Remote => {
                                 this.open_remote_project(window, cx);
@@ -7362,7 +7362,7 @@ impl Shell {
             }
             PaneMark::File(None) => icon("git-compare", 14.).text_color(ink).into_any_element(),
             PaneMark::Terminal => icon("terminal", 14.).text_color(ink).into_any_element(),
-            PaneMark::Mono(mascot, color) => div()
+            PaneMark::Sailor(mascot, color) => div()
                 .opacity(if active { 1. } else { 0.55 })
                 .child(crate::monos::avatar::avatar(
                     mascot, *color, "idle", 14., true,
@@ -7521,7 +7521,7 @@ impl Shell {
     }
     /// A pane's tile: a session on its provider's colour with a white mark,
     /// or, while it works or waits to be seen, its live mark on a neutral
-    /// tile; files and Monos neutral.
+    /// tile; files and Crew neutral.
     fn pane_tile(&self, mark: &PaneMark, live: bool) -> (Face, AnyElement) {
         match mark {
             PaneMark::Session(provider, lit) => {
@@ -7551,7 +7551,7 @@ impl Shell {
                     .text_color(crate::tab_tile::tile_ink())
                     .into_any_element(),
             ),
-            // A Mono keeps its mascot's own colours.
+            // A Sailor keeps its mascot's own colours.
             mark => (Face::Neutral, self.pane_mark(mark, true)),
         }
     }
@@ -7721,7 +7721,7 @@ impl Shell {
         let own = self.active_title_tab(cx).as_ref() == Some(&id);
         let source = match &id {
             TitleTab::Session(tab) => Some(DragSource::Tab(*tab)),
-            TitleTab::Mono { .. } => Some(DragSource::MonoTab),
+            TitleTab::Sailor { .. } => Some(DragSource::MonoTab),
             TitleTab::Search | TitleTab::App(_) => None,
         };
         let was = self.pane_drag.is_some();
@@ -7748,13 +7748,13 @@ impl Shell {
                 d.over.is_some()
                     && match d.source {
                         DragSource::Tab(tab) => drag.id.session() == Some(tab),
-                        DragSource::MonoTab => matches!(drag.id, TitleTab::Mono { .. }),
+                        DragSource::MonoTab => matches!(drag.id, TitleTab::Sailor { .. }),
                         _ => false,
                     }
             });
             if onto_pane {
                 self.skip_tab_click = true;
-                if matches!(drag.id, TitleTab::Mono { .. }) {
+                if matches!(drag.id, TitleTab::Sailor { .. }) {
                     self.drop_mono_tab(drag.id, window, cx);
                 } else {
                     self.finish_pane_drag(window, cx);
@@ -8291,7 +8291,7 @@ impl Shell {
                         element.into_any_element()
                     })
                 }
-                TitleTab::Mono { id, .. } => {
+                TitleTab::Sailor { id, .. } => {
                     let manager = self.monos.clone()?;
                     let w = tab_width(tab);
                     let element = manager.update(cx, |m, cx| m.title_tab(id, w, cx))?;
@@ -8600,7 +8600,7 @@ impl Render for Shell {
         self.fullscreen = window.is_fullscreen();
         self.window_controls = corner_controls_width(window);
         // The corner's tools share the panel's header with client-drawn
-        // window controls, so the panel keeps room for both. A Mono's icon
+        // window controls, so the panel keeps room for both. A Sailor's icon
         // tabs need 252px (`corner_room`).
         let tools = if self.window_controls > 0. && self.mono_active(cx) {
             252.
@@ -8863,9 +8863,9 @@ impl Render for Shell {
                     let cwd = this.git.read(cx).project().to_owned();
                     let (path, location) = crate::file_editor::file_location(&event.0, &cwd);
                     this.open_review(crate::review::ReviewTab::File { cwd, path }, window, cx);
-                    // Monos render above the session pane tree. Give its file
+                    // Crew render above the session pane tree. Give its file
                     // an independent visible tab using the normal navigation
-                    // path, which retains the Mono tab and live conversation.
+                    // path, which retains the Sailor tab and live conversation.
                     if this.mono_active(cx)
                         && let Some(owner) = this.workspace.active
                         && let Some(pane) = this.independent_file_pane(owner, cx)
@@ -8968,7 +8968,7 @@ impl Render for Shell {
                     this.close_app_search(window, cx);
                     return;
                 }
-                if let Some(TitleTab::Mono { id, .. }) = this.active_title_tab(cx) {
+                if let Some(TitleTab::Sailor { id, .. }) = this.active_title_tab(cx) {
                     this.close_mono_tab(&id, window, cx);
                     return;
                 }

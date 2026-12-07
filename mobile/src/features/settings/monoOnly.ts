@@ -21,7 +21,7 @@ const subscribe = (listener: () => void) => {
 };
 
 /**
- * Whether the phone shows only Monos, as a messaging app: a list of them,
+ * Whether the phone shows only Crew, as a messaging app: a list of them,
  * and a chat pushed over it, with no drawer and no projects. Off until
  * turned on.
  */
@@ -65,7 +65,7 @@ export function useLayoutChanging() {
  * slides the settings sheet away over the loading cover, which comes up
  * under it; once it is gone, `reset` takes the app back to its first screen
  * and the layout changes, all beneath the cover; and the cover plays its way
- * out once the new first screen (the Mono list, or the last Mono or project)
+ * out once the new first screen (the Sailor list, or the last Sailor or project)
  * has had a moment to draw. The two lay the app out too differently to carry
  * over what was open.
  */

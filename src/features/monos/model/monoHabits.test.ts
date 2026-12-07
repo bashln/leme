@@ -111,7 +111,7 @@ it("stays silent when the run has nothing to say", () => {
   );
 });
 
-it("hands the Mono what its habits posted since the user last wrote", () => {
+it("hands the Sailor what its habits posted since the user last wrote", () => {
   const post = (id: string, text: string): Block => ({
     id,
     role: "assistant",
@@ -133,14 +133,14 @@ it("hands the Mono what its habits posted since the user last wrote", () => {
   expect(habitPostsContext([])).toBe("");
 });
 
-it("routes an answer in the Mono's chat back to the run that asked", () => {
+it("routes an answer in the Sailor's chat back to the run that asked", () => {
   const id = relayApproval({
     monoId: "mono",
     runId: "run",
     requestId: 7,
     blockId: "b",
   });
-  // Its own id, so it cannot collide with the Mono's own requests.
+  // Its own id, so it cannot collide with the Sailor's own requests.
   expect(id).not.toBe(7);
   expect(isRelayed("run", 7)).toBe(true);
   expect(takeRelayedApproval("other-mono", id)).toBeUndefined();

@@ -106,7 +106,7 @@ impl Shell {
     pub(super) fn tab_menu_target(&self, tab: &TitleTab) -> MenuTarget {
         match tab {
             TitleTab::Session(id) => MenuTarget::Tab(*id),
-            TitleTab::Mono { id, .. } => MenuTarget::MonoTab(id.clone()),
+            TitleTab::Sailor { id, .. } => MenuTarget::MonoTab(id.clone()),
             TitleTab::Search => MenuTarget::SearchTab,
             TitleTab::App(view) => MenuTarget::AppTab(*view),
         }
@@ -137,7 +137,7 @@ impl Shell {
                 };
                 (face, mark, copy.headline.clone().into())
             }
-            TitleTab::Mono { id, .. } => {
+            TitleTab::Sailor { id, .. } => {
                 let mono = self
                     .monos
                     .as_ref()
@@ -149,7 +149,7 @@ impl Shell {
                             .into_any_element(),
                         mono.label().into(),
                     ),
-                    None => (Face::Neutral, div().into_any_element(), "Mono".into()),
+                    None => (Face::Neutral, div().into_any_element(), "Sailor".into()),
                 }
             }
             TitleTab::Search => (Face::Neutral, neutral("search"), "Search".into()),

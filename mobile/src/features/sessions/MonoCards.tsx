@@ -9,10 +9,10 @@ import { themedStyles, useColors, withAlpha } from "@/ui/theme";
 
 type DocumentItem = Extract<TurnItem, { type: "document" }>;
 
-/** Sends a suggested reply as the user's message; set by a Mono's chat. */
+/** Sends a suggested reply as the user's message; set by a Sailor's chat. */
 export const MonoChoose = createContext<((text: string) => Promise<void>) | null>(null);
 
-/** What a long-pressed message in a Mono's chat can do beyond copying. */
+/** What a long-pressed message in a Sailor's chat can do beyond copying. */
 export const MonoMessageActions = createContext<{
   reply: (text: string) => void;
   markUnread: () => void;
@@ -33,7 +33,7 @@ export function useMonoChoose() {
   };
 }
 
-/** A document a Mono wrote opens in a sheet, as a file does. */
+/** A document a Sailor wrote opens in a sheet, as a file does. */
 export function openDocument(documentId: string, title?: string) {
   router.push({
     pathname: "/document",
@@ -42,7 +42,7 @@ export function openDocument(documentId: string, title?: string) {
 }
 
 /**
- * A Mono's suggested replies, as the desktop's: a card each with a ring. A tap
+ * A Sailor's suggested replies, as the desktop's: a card each with a ring. A tap
  * sends it; once a reply follows, the one sent is checked and the rest step
  * back.
  */
