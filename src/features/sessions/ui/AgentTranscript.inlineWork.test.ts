@@ -215,7 +215,7 @@ it("shows launched sessions as cards with live status, only in their turn", () =
   ).toBe("true");
 });
 
-it("keeps launched sessions under the reply that started them when the Mono reports back", () => {
+it("keeps launched sessions under the reply that started them when the Sailor reports back", () => {
   const launch = {
     sessionId: "app-mono-article",
     cwd: "/repo",
@@ -234,7 +234,7 @@ it("keeps launched sessions under the reply that started them when the Mono repo
     },
     tool("start"),
     { id: "started", role: "assistant", text: "Both are running." },
-    // The app's hidden prompt when the session finishes; the Mono's report
+    // The app's hidden prompt when the session finishes; the Sailor's report
     // back joins the same message.
     {
       id: "completion",
@@ -263,7 +263,7 @@ it("keeps launched sessions under the reply that started them when the Mono repo
   ).toBeTruthy();
 });
 
-it("keeps launched session cards in place while the Mono's report back arrives", () => {
+it("keeps launched session cards in place while the Sailor's report back arrives", () => {
   const launch = {
     sessionId: "app-mono-article",
     cwd: "/repo",
@@ -305,7 +305,7 @@ it("keeps launched session cards in place while the Mono's report back arrives",
   expect(shown).not.toBeNull();
 
   // The session finishing reopens the same message: the cards stay put
-  // through the hidden prompt, the Mono's work and its report.
+  // through the hidden prompt, the Sailor's work and its report.
   const reopened = [{ ...user, durationMs: 2000 }, tool("start"), started];
   render([...reopened, completion], { ...props, busy: true });
   expect(cards()).toBe(shown);
@@ -331,7 +331,7 @@ it("keeps launched session cards in place while the Mono's report back arrives",
   ).toBeTruthy();
 });
 
-it("shows reused sessions in the requesting Mono after its handoff reply, before its completion report", () => {
+it("shows reused sessions in the requesting Sailor after its handoff reply, before its completion report", () => {
   const launches = [
     {
       id: "app-other-mono-one",
@@ -854,7 +854,7 @@ it("marks the compact group for search without expanding its commands or narrati
   expect(container.querySelector("[data-mono-work] button")).toBeNull();
 });
 
-it("keeps interrupted Mono messages together above one working indicator", () => {
+it("keeps interrupted Sailor messages together above one working indicator", () => {
   const blocks: Block[] = [
     {
       id: "first-message",
@@ -907,7 +907,7 @@ it("keeps interrupted Mono messages together above one working indicator", () =>
   expect(container.querySelectorAll(".transcript-turn")).toHaveLength(2);
 });
 
-it("stacks the next message onto one the Mono only reacted to", () => {
+it("stacks the next message onto one the Sailor only reacted to", () => {
   const props = {
     agentName: "Captain",
     agentMascot: { mascot: "cat" as const, color: "#6ba" },

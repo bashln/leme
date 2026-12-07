@@ -44,7 +44,7 @@ export type ShownMonoSession = {
 };
 
 /**
- * Saved sessions already looked up, kept across lists. Switching Monos
+ * Saved sessions already looked up, kept across lists. Switching Crew
  * remounts the overview, and its cards should come back as they were rather
  * than reload from blank.
  */

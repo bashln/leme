@@ -55,7 +55,7 @@ const FileEditor = lazySurface(async () => {
 export type MonoChangesRequest = { path?: string };
 
 /**
- * A Mono's session changes, one tab per project they landed in, each with
+ * A Sailor's session changes, one tab per project they landed in, each with
  * its commit and push.
  */
 export function MonoChangesView({
@@ -70,9 +70,9 @@ export function MonoChangesView({
   cwd: string;
   request: MonoChangesRequest;
   textHarness?: HarnessId;
-  /** The Mono, named in the empty state. */
+  /** The Sailor, named in the empty state. */
   agentName: string;
-  /** Projects given to the Mono; each has a tab even before it has changes. */
+  /** Projects given to the Sailor; each has a tab even before it has changes. */
   attachedProjects: readonly string[];
 }) {
   const { projects, outside, loaded, error } = useSessionProjects(
@@ -396,7 +396,7 @@ function CheckoutPicker({
 
 /**
  * A checkout with changes, and the project folder it is a worktree of. A
- * project attached to the Mono is listed too, as a placeholder, while the
+ * project attached to the Sailor is listed too, as a placeholder, while the
  * work hasn't touched it.
  */
 type SessionProject = {
@@ -427,7 +427,7 @@ function mainCheckout(root: string): Promise<string> {
 
 type SessionProjects = { projects: SessionProject[]; outside: string[] };
 
-/** The last grouping per session, so switching back to a Mono opens on it. */
+/** The last grouping per session, so switching back to a Sailor opens on it. */
 const sessionProjectsCache = new Map<string, SessionProjects>();
 
 /**

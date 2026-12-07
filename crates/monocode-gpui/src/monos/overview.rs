@@ -1,9 +1,9 @@
-//! Mono details content inside the shell's shared right sidebar.
+//! Sailor details content inside the shell's shared right sidebar.
 use super::panel_stack::{PanelStack, Pose};
 use super::*;
 use std::time::Instant;
 
-impl Monos {
+impl Crew {
     pub(crate) fn native_detail_content(&self, cx: &App) -> bool {
         self.details.read(cx).native_content()
             || matches!(&self.route, Some(Route::Document(id))
@@ -12,7 +12,7 @@ impl Monos {
 }
 
 pub(crate) struct Overview {
-    manager: WeakEntity<Monos>,
+    manager: WeakEntity<Crew>,
     focus: gpui::FocusHandle,
     top_inset: f32,
     original_chrome: bool,
@@ -22,7 +22,7 @@ pub(crate) struct Overview {
 }
 
 impl Overview {
-    pub(super) fn new(manager: Entity<Monos>, cx: &mut Context<Self>) -> Self {
+    pub(super) fn new(manager: Entity<Crew>, cx: &mut Context<Self>) -> Self {
         Self {
             manager: manager.downgrade(),
             focus: cx.focus_handle(),
@@ -149,7 +149,7 @@ impl Render for Overview {
             .id("mono-overview-panel")
             .debug_selector(|| "mono-overview-panel".into())
             .role(Role::Complementary)
-            .aria_label("Mono details")
+            .aria_label("Sailor details")
             .track_focus(&self.focus)
             .size_full()
             .min_w_0()

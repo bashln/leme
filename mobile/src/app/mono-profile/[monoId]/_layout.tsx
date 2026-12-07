@@ -21,7 +21,7 @@ const SHEET_HEADER: NativeStackNavigationOptions =
 const SHEET_ROOT: NativeStackNavigationOptions =
   Platform.OS === "android" ? { headerTitleAlign: "center", headerBackVisible: false } : {};
 
-// A Mono's profile: a modal sheet with its own stack, as Settings, so editing
+// A Sailor's profile: a modal sheet with its own stack, as Settings, so editing
 // its look pushes inside the sheet and the close button dismisses the lot.
 export default function MonoProfileLayout() {
   const colors = useColors();
@@ -42,7 +42,7 @@ export default function MonoProfileLayout() {
             ),
           }}
         />
-        {/* Opened on its own for a new Mono, Edit is the sheet's first page. */}
+        {/* Opened on its own for a new Sailor, Edit is the sheet's first page. */}
         <Stack.Screen
           name="edit"
           options={({ navigation }) => ({

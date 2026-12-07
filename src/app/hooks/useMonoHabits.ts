@@ -55,7 +55,7 @@ export type MonoHabitHost = {
   run(sessionId: string, prompt: string): Promise<ControlOutcome>;
   /** Stops a session if it is busy, then deletes it. */
   remove(sessionId: string): Promise<void>;
-  /** Adds a message to the Mono's chat and lets the user know. */
+  /** Adds a message to the Sailor's chat and lets the user know. */
   post(
     monoSessionId: string,
     habit: Habit,
@@ -64,7 +64,7 @@ export type MonoHabitHost = {
     artifacts?: ArtifactCard[],
     launches?: MonoSpawnedSession[],
   ): void;
-  /** Puts an approval the run is waiting on to the user, in the Mono's chat. */
+  /** Puts an approval the run is waiting on to the user, in the Sailor's chat. */
   askApproval(
     monoSessionId: string,
     habit: Habit,
@@ -91,7 +91,7 @@ function finalReply(session: Session | undefined): string {
 
 /**
  * Sends the run's turn and waits for it, relaying any approval it asks for to
- * the Mono's chat. Only time spent working counts toward the timeout; time
+ * the Sailor's chat. Only time spent working counts toward the timeout; time
  * waiting on the user has its own, much longer limit.
  */
 async function watchRun(
@@ -141,9 +141,9 @@ async function watchRun(
 }
 
 /**
- * Runs each Mono's habits on schedule while the app is open: in a hidden
- * session of its own, posting to the Mono's chat only when the run has
- * something to say. One run at a time across all Monos keeps a wake from
+ * Runs each Sailor's habits on schedule while the app is open: in a hidden
+ * session of its own, posting to the Sailor's chat only when the run has
+ * something to say. One run at a time across all Crew keeps a wake from
  * sleep from starting several agents at once.
  */
 export function useMonoHabits(host: MonoHabitHost, enabled = true) {
@@ -194,7 +194,7 @@ export function useMonoHabits(host: MonoHabitHost, enabled = true) {
       host.add(run);
       let outcome: ControlOutcome;
       try {
-        // /operator gives the run the same app access the Mono has.
+        // /operator gives the run the same app access the Sailor has.
         const prompt = `/operator ${habitRunPrompt(look, files, habit, now)}`;
         outcome = await watchRun(host, mono.id, habit, run.id, () =>
           host.run(run.id, prompt),
@@ -220,7 +220,7 @@ export function useMonoHabits(host: MonoHabitHost, enabled = true) {
 
       const report =
         outcome.status === "completed" ? habitReport(reply) : undefined;
-      // Sessions it started are listed only through the Mono's chat, so a
+      // Sessions it started are listed only through the Sailor's chat, so a
       // run that started one posts even when it has nothing else to say.
       if (report || launches.length)
         host.post(
@@ -294,7 +294,7 @@ export function useMonoHabits(host: MonoHabitHost, enabled = true) {
           }
         }
       } catch (error) {
-        console.warn("Could not check Mono habits", error);
+        console.warn("Could not check Sailor habits", error);
       } finally {
         running = false;
         if (checkAgain && !stopped) void tick();

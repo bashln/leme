@@ -2039,13 +2039,13 @@ mod tests {
     #[gpui::test]
     fn sidebar_header_controls_share_the_trailing_alignment(cx: &mut TestAppContext) {
         let (window, _, _) = setup(cx);
-        // The header's plus appears once this project has a Mono. The empty
+        // The header's plus appears once this project has a Sailor. The empty
         // state uses a full-width creation row instead.
         window
             .update(cx, |shell, _, cx| {
                 if let Some(monos) = &shell.monos {
                     monos.update(cx, |monos, cx| {
-                        monos.roster.monos.push(monocode_core::mono::Mono {
+                        monos.roster.monos.push(monocode_core::mono::Sailor {
                             projects: vec![shell.workspace.project.clone()],
                             ..Default::default()
                         });

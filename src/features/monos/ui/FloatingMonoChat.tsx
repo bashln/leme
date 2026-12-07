@@ -150,7 +150,7 @@ export function FloatingMonoChat({ onShown }: { onShown: () => void }) {
   const loading = !mono || !view.session;
 
   // The rail and header stay mounted while switching; only the conversation
-  // waits for its Mono, so moving between them never redraws the window.
+  // waits for its Sailor, so moving between them never redraws the window.
   return (
     <div
       data-floating-mono
@@ -288,7 +288,7 @@ export function FloatingMonoChat({ onShown }: { onShown: () => void }) {
 }
 
 /**
- * Every Mono beside the conversation, so one floating frame can move between
+ * Every Sailor beside the conversation, so one floating frame can move between
  * them. Picking another shows its chat in this one's place.
  */
 function MonoRail({
@@ -305,7 +305,7 @@ function MonoRail({
   const [creating, setCreating] = useState(false);
   return (
     <nav
-      aria-label="Monos"
+      aria-label="Crew"
       data-floating-mono-rail
       data-tauri-drag-region
       // 17px puts the first mascot's center level with the header's: the

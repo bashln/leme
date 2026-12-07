@@ -167,7 +167,7 @@ export type HarnessSessionInput = {
   runtimeMode: RuntimeMode;
   /** Keep provider context in memory; Leme owns the saved transcript. */
   ephemeral?: boolean;
-  /** Persist Codex context in Leme's private Mono store. */
+  /** Persist Codex context in Leme's private Sailor store. */
   codexStore?: "mono";
   intent?: TurnIntent;
   /**

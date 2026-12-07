@@ -26,10 +26,10 @@ impl Roster {
             return Ok(());
         };
         let roster: Value = serde_json::from_str(raw)
-            .map_err(|e| format!("Cannot read desktop Mono roster: {e}"))?;
+            .map_err(|e| format!("Cannot read desktop Sailor roster: {e}"))?;
         let entries = roster
             .as_array()
-            .ok_or("Desktop Mono roster is not an array")?;
+            .ok_or("Desktop Sailor roster is not an array")?;
         let backgrounds = preferences.json("monocode:project-chat-backgrounds");
         let source = entries
             .iter()
@@ -38,7 +38,7 @@ impl Roster {
         self.merge_desktop(source)
     }
 
-    fn merge_desktop(&mut self, source: Vec<Mono>) -> Result<(), String> {
+    fn merge_desktop(&mut self, source: Vec<Sailor>) -> Result<(), String> {
         let previous = self.desktop_source.take().unwrap_or_default();
         let previous_order: Vec<_> = previous
             .iter()
@@ -116,7 +116,7 @@ impl Roster {
     }
 }
 
-fn desktop_mono(store: &Store, value: &Value, backgrounds: Option<&Value>) -> Option<Mono> {
+fn desktop_mono(store: &Store, value: &Value, backgrounds: Option<&Value>) -> Option<Sailor> {
     let id = value.get("id")?.as_str()?;
     if id.is_empty() || !id.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'-') {
         return None;
@@ -136,7 +136,7 @@ fn desktop_mono(store: &Store, value: &Value, backgrounds: Option<&Value>) -> Op
             effect: crate::project_appearance::Effect::GradientBlur,
             ..Default::default()
         });
-    let mut mono = Mono {
+    let mut mono = Sailor {
         id: id.into(),
         session_id,
         unavailable_session: session.filter(|_| session_id.is_none()).map(str::to_owned),
@@ -216,12 +216,12 @@ fn css_color(raw: &str) -> Option<u32> {
 }
 
 /// Reuse the provider-owned rollout directory prepared by the desktop app.
-/// Nothing is created or copied when the native UI opens a Mono.
+/// Nothing is created or copied when the native UI opens a Sailor.
 pub(crate) fn codex_home(root: &Path, account: &str) -> Result<Option<PathBuf>, String> {
     crate::accounts::validate_id(account)?;
     let home = root
         .parent()
-        .ok_or("Mono storage has no data directory")?
+        .ok_or("Sailor storage has no data directory")?
         .join("codex-monos")
         .join(account);
     Ok(home.is_dir().then_some(home))
@@ -278,12 +278,12 @@ mod tests {
     #[test]
     fn source_updates_merge_with_native_edits_runtime_and_deletions_across_restarts() {
         let mut roster = Roster::default();
-        let mut first = Mono {
+        let mut first = Sailor {
             id: "existing".into(),
             name: "Original".into(),
             ..Default::default()
         };
-        let removed = Mono {
+        let removed = Sailor {
             id: "removed".into(),
             ..Default::default()
         };
@@ -323,7 +323,7 @@ mod tests {
 
     #[test]
     fn native_rail_order_survives_source_refresh_and_new_desktop_identity() {
-        let mono = |id: &str| Mono {
+        let mono = |id: &str| Sailor {
             id: id.into(),
             ..Default::default()
         };

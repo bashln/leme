@@ -7,7 +7,7 @@ use std::cell::{Cell, RefCell};
 #[derive(Clone, Debug, PartialEq, Eq)]
 enum Row {
     Navigation,
-    Monos,
+    Crew,
     Pinned,
     Folders,
     Group(Entry),
@@ -117,7 +117,7 @@ impl SidebarList {
             );
         }
         self.rows = rows;
-        // Navigation and the Mono overview can change height independently.
+        // Navigation and the Sailor overview can change height independently.
         self.state.remeasure_items(0..self.rows.len().min(2));
     }
 }
@@ -286,7 +286,7 @@ impl Shell {
         }
         let groups = self.project_groups();
         let now = monocode_core::time::now_ms();
-        let mut rows = vec![Row::Navigation, Row::Monos];
+        let mut rows = vec![Row::Navigation, Row::Crew];
         let mut folders = false;
         for entry in entries {
             let (members, collapsed) = match entry {
@@ -374,7 +374,7 @@ impl Shell {
     fn prepare_classic_sidebar_list(&mut self, entries: &[Entry]) {
         let groups = self.project_groups();
         // Original Sidebar.tsx: the list has p-1.5, gap-0.5 and pb-10.
-        // Its project navigation and Mono roster belong to the first rail.
+        // Its project navigation and Sailor roster belong to the first rail.
         let mut rows = vec![Row::ClassicGap(6)];
         for (ix, entry) in entries.iter().enumerate() {
             if ix > 0 {
@@ -480,7 +480,7 @@ impl Shell {
         self.sidebar_list.visible_rows.borrow_mut().push(ix);
         let content = match row {
             Row::Navigation => return self.sidebar_navigation(cx),
-            Row::Monos => {
+            Row::Crew => {
                 return self
                     .monos
                     .clone()
@@ -580,7 +580,7 @@ impl Shell {
                 .icon("inbox")
                 .toggle(self.workspace.sidebar_inbox_visible)
                 .into(),
-            MenuAction::new("sidebar-monos", "Monos")
+            MenuAction::new("sidebar-monos", "Crew")
                 .icon("ghost")
                 .toggle(self.workspace.preferences.monos)
                 .into(),
@@ -1191,7 +1191,7 @@ mod tests {
         visual.run_until_parked();
         window
             .update(visual, |shell, w, cx| {
-                shell.open_settings(crate::settings::Section::Monos, w, cx)
+                shell.open_settings(crate::settings::Section::Crew, w, cx)
             })
             .unwrap();
         visual.run_until_parked();

@@ -17,10 +17,10 @@ import {
 import { RunningFor, useHabitRunning } from "./HabitPage";
 import { Empty, Section } from "./monoPanelParts";
 
-/** Each Mono's habits as last loaded, so switching back shows them at once. */
+/** Each Sailor's habits as last loaded, so switching back shows them at once. */
 const loadedHabits = new Map<string, Habit[]>();
 
-/** The Mono's habits, reloaded whenever its folder changes or a run ends. */
+/** The Sailor's habits, reloaded whenever its folder changes or a run ends. */
 export function useHabits(
   monoId: string,
   status: MonoState["status"],
@@ -60,7 +60,7 @@ export type HabitActions = {
   remove(id: string): void;
 };
 
-/** Edits to the Mono's habits from the panel, saved over what was read. */
+/** Edits to the Sailor's habits from the panel, saved over what was read. */
 export function habitActions(monoId: string): HabitActions {
   const change = (
     id: string,
@@ -286,7 +286,7 @@ function useTodayTick(): number {
 
 /**
  * Today's habits on the panel's front: what is still to come, then what has
- * already run. A Mono without habits shows the empty clock instead.
+ * already run. A Sailor without habits shows the empty clock instead.
  */
 export function TodayHabits({
   habits,
@@ -363,7 +363,7 @@ const CLOCK_GLOW = [
 const CLOCK_PATH = mascotPath(CLOCK);
 const CLOCK_GLOW_PATH = mascotPath(CLOCK_GLOW);
 
-/** Empty state for a Mono with no habits yet. */
+/** Empty state for a Sailor with no habits yet. */
 export function HabitsEmpty() {
   return (
     <div className="flex flex-col items-center justify-center gap-4 border-t border-stroke px-6 py-10 text-center">

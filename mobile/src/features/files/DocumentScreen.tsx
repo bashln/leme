@@ -22,7 +22,7 @@ type MonoDocument = {
 };
 
 /**
- * A document a Mono wrote, read from the desktop as it opens and rendered as
+ * A document a Sailor wrote, read from the desktop as it opens and rendered as
  * the file sheet renders Markdown. A visual needs the desktop's renderer, so
  * it says so rather than show its source.
  */
@@ -33,7 +33,7 @@ export function DocumentScreen({
 }: {
   documentId: string;
   title?: string;
-  /** Pushed inside another sheet, as a Mono's profile: it goes back, not closes. */
+  /** Pushed inside another sheet, as a Sailor's profile: it goes back, not closes. */
   stacked?: boolean;
 }) {
   const styles = useStyles();

@@ -87,7 +87,7 @@ import { usePushedIn, usePushStarted } from "@/ui/usePushedIn";
  * right has its changes and a menu of its actions instead. A session, or
  * one just started, is pushed over it as a screen of its own: its chat under
  * the stack's native header (see the session route). With `sheet`, a session
- * is presented over a Mono's chat instead, and closes rather than goes back.
+ * is presented over a Sailor's chat instead, and closes rather than goes back.
  */
 export function ProjectScreen({
   project,
@@ -285,7 +285,7 @@ export function ProjectScreen({
   );
   const menuButton = (
     <ProjectHeaderButton
-      label={unread ? "Projects and monos, new replies" : "Projects and monos"}
+      label={unread ? "Projects and crew, new replies" : "Projects and crew"}
       onPress={drawer.open}
     >
       {/* The drawer's button, as on every screen it opens from. */}

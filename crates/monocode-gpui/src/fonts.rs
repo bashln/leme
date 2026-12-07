@@ -9,20 +9,20 @@ pub(crate) const UI: &str = ".SystemUIFont";
 /// proportional sans. Mirror the web build's terminal stack instead.
 const MONO_CANDIDATES: &[&str] = &[
     "JetBrainsMono NFM",
-    "JetBrainsMono Nerd Font Mono",
+    "JetBrainsMono Nerd Font Sailor",
     "JetBrainsMono NF",
     "MesloLGS NF",
-    "MesloLGS Nerd Font Mono",
-    "FiraCode Nerd Font Mono",
-    "Hack Nerd Font Mono",
-    "CaskaydiaCove Nerd Font Mono",
-    "JetBrains Mono",
-    "Cascadia Mono",
+    "MesloLGS Nerd Font Sailor",
+    "FiraCode Nerd Font Sailor",
+    "Hack Nerd Font Sailor",
+    "CaskaydiaCove Nerd Font Sailor",
+    "JetBrains Sailor",
+    "Cascadia Sailor",
     "Consolas",
-    "DejaVu Sans Mono",
-    "Ubuntu Mono",
-    "Noto Sans Mono",
-    "Liberation Mono",
+    "DejaVu Sans Sailor",
+    "Ubuntu Sailor",
+    "Noto Sans Sailor",
+    "Liberation Sailor",
     "Courier New",
 ];
 
@@ -41,22 +41,22 @@ pub(crate) fn mono() -> &'static str {
 }
 
 /// The terminal's lead faces, as the web build's `--font-terminal`: a Nerd
-/// Font patched JetBrains Mono keeps prompt text and icons in one face.
+/// Font patched JetBrains Sailor keeps prompt text and icons in one face.
 const TERMINAL_PRIMARY: &[&str] = &[
     "JetBrainsMono NFM",
-    "JetBrainsMono Nerd Font Mono",
+    "JetBrainsMono Nerd Font Sailor",
     "JetBrainsMono NF",
 ];
 /// Fill the Private Use Area glyphs (powerline arrows, git and folder icons)
 /// a plain monospace lacks; the system cascade never reaches them.
 const TERMINAL_ICONS: &[&str] = &[
-    "Symbols Nerd Font Mono",
+    "Symbols Nerd Font Sailor",
     "Symbols Nerd Font",
     "MesloLGS NF",
-    "MesloLGS Nerd Font Mono",
-    "FiraCode Nerd Font Mono",
-    "Hack Nerd Font Mono",
-    "CaskaydiaCove Nerd Font Mono",
+    "MesloLGS Nerd Font Sailor",
+    "FiraCode Nerd Font Sailor",
+    "Hack Nerd Font Sailor",
+    "CaskaydiaCove Nerd Font Sailor",
 ];
 
 static TERMINAL: OnceLock<Font> = OnceLock::new();
@@ -130,10 +130,10 @@ mod tests {
 
     #[test]
     fn prefers_the_web_stack_order() {
-        let installed = names(&["Ubuntu", "DejaVu Sans Mono", "JetBrainsMono Nerd Font Mono"]);
+        let installed = names(&["Ubuntu", "DejaVu Sans Sailor", "JetBrainsMono Nerd Font Sailor"]);
         assert_eq!(
             pick_mono(&installed, || None).as_deref(),
-            Some("JetBrainsMono Nerd Font Mono")
+            Some("JetBrainsMono Nerd Font Sailor")
         );
     }
 
@@ -149,20 +149,20 @@ mod tests {
 
     #[test]
     fn terminal_leads_with_a_nerd_font_and_falls_back_for_icons() {
-        let installed = names(&["Menlo", "JetBrainsMono NFM", "Symbols Nerd Font Mono"]);
+        let installed = names(&["Menlo", "JetBrainsMono NFM", "Symbols Nerd Font Sailor"]);
         let font = terminal_font(&installed, "Menlo");
         assert_eq!(font.family.as_ref(), "JetBrainsMono NFM");
         assert_eq!(
             font.fallbacks.unwrap().fallback_list(),
-            ["Symbols Nerd Font Mono"]
+            ["Symbols Nerd Font Sailor"]
         );
 
-        let installed = names(&["Menlo", "MesloLGS NF", "Hack Nerd Font Mono"]);
+        let installed = names(&["Menlo", "MesloLGS NF", "Hack Nerd Font Sailor"]);
         let font = terminal_font(&installed, "Menlo");
         assert_eq!(font.family.as_ref(), "Menlo");
         assert_eq!(
             font.fallbacks.unwrap().fallback_list(),
-            ["MesloLGS NF", "Hack Nerd Font Mono"]
+            ["MesloLGS NF", "Hack Nerd Font Sailor"]
         );
 
         let font = terminal_font(&names(&["Menlo"]), "Menlo");

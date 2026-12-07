@@ -1,4 +1,4 @@
-//! Capability-checked app actions used by Mono provider subprocesses.
+//! Capability-checked app actions used by Sailor provider subprocesses.
 use super::*;
 use monocode_core::mono::{Document, Launch, bridge::Call, files, memory};
 use monocode_core::{app_access as app, session_groups::Groups, time::now_ms};
@@ -35,8 +35,8 @@ fn flag(v: &Value, key: &str, default: bool) -> bool {
 fn fingerprint(call: &Call) -> String {
     files::content_hash(&format!("{}:{}", call.action, call.input))
 }
-impl Monos {
-    fn app_caller(&self, call: &Call) -> Result<Mono, String> {
+impl Crew {
+    fn app_caller(&self, call: &Call) -> Result<Sailor, String> {
         let mono = self
             .roster
             .of_session(call.session)
@@ -46,7 +46,7 @@ impl Monos {
                     .and_then(|r| self.roster.get(&r.mono))
             })
             .cloned()
-            .ok_or("This Mono no longer owns an active app capability")?;
+            .ok_or("This Sailor no longer owns an active app capability")?;
         if call.action.starts_with("habits.")
             && call.action != "habits.list"
             && self.running.contains_key(&call.session)
@@ -144,7 +144,7 @@ impl Monos {
                             });
                             this.save(cx);
                             this.group_launch(&mono_id, id, cx);
-                            // Like Tauri, Mono launches stay in the background
+                            // Like Tauri, Sailor launches stay in the background
                             // even if the agent asks to reveal a tab. Only an
                             // explicit split places a new session in the workspace.
                             if placement.is_some() {
@@ -243,7 +243,7 @@ impl Monos {
     fn app_call_ready(
         &mut self,
         call: Call,
-        mono: Mono,
+        mono: Sailor,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {

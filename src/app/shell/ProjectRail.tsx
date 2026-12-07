@@ -143,7 +143,7 @@ type Props = {
   updateNotice?: InstalledUpdate | null;
   onOpenWhatsNew?: (version: string) => void;
   onDismissUpdate?: () => void;
-  /** The Monos section above the projects; absent while Monos are off. */
+  /** The Crew section above the projects; absent while the crew is off. */
   monos?: MonoRailProps;
 };
 

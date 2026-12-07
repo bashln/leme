@@ -94,7 +94,7 @@ export class TranscriptTurnCache {
       blocks.filter(
         (block) => !block.orchestration && (managed || !block.internal),
       );
-    // Each run in a merged Mono turn folds on its own: an earlier answer is
+    // Each run in a merged Sailor turn folds on its own: an earlier answer is
     // not narration for the work that the next run went on to do.
     const items = inlineWork
       ? monoTurnRuns(turn).flatMap((run, index, runs) =>

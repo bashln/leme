@@ -1,4 +1,4 @@
-//! Mono workspaces: one runtime per identity, shared by the rail, title tabs,
+//! Sailor workspaces: one runtime per identity, shared by the rail, title tabs,
 //! overview, settings and floating windows.
 pub(crate) mod avatar;
 pub(crate) mod cards;
@@ -38,7 +38,7 @@ use gpui::{
 use monocode_core::{
     agent::{AccessMode, Settings},
     mono::{
-        self, Message, Mono, Roster,
+        self, Message, Sailor, Roster,
         files::AgentFiles,
         habits::{self, Habit},
     },
@@ -73,7 +73,7 @@ struct RunningHabit {
     cards: Vec<serde_json::Value>,
     mailbox: Vec<String>,
 }
-pub(crate) struct Monos {
+pub(crate) struct Crew {
     #[cfg(all(target_os = "macos", not(test)))]
     status: Option<status::Status>,
     parent_window: Option<gpui::AnyWindowHandle>,
@@ -97,14 +97,14 @@ pub(crate) struct Monos {
     original_chrome: bool,
     overview_tab: OverviewTab,
     overview_previous: OverviewTab,
-    /// When the Overview tab last appeared for a Mono, so its graph draws in.
+    /// When the Overview tab last appeared for a Sailor, so its graph draws in.
     dashboard_shown: Option<(String, std::time::Instant)>,
-    /// Each Mono's contributions as last loaded, and those loading now.
+    /// Each Sailor's contributions as last loaded, and those loading now.
     contributions: HashMap<String, dashboard::Loaded>,
     contributions_loading: HashSet<String>,
     overview_reveal: Option<crate::project_tabs::TabReveal<OverviewTab>>,
     route: Option<Route>,
-    /// Each Mono's details-panel tab and open page, restored when it is
+    /// Each Sailor's details-panel tab and open page, restored when it is
     /// opened again.
     panel_views: HashMap<String, PanelView>,
     /// Drops a restored session page once it proves archived or deleted;
@@ -134,7 +134,7 @@ pub(crate) struct Monos {
     menu_anchor: Anchor,
     documents: HashMap<String, Entity<crate::transcript::TranscriptView>>,
     html_documents: HashMap<String, Entity<html::Html>>,
-    /// Native visuals the Mono published in its chat, opened as documents.
+    /// Native visuals the Sailor published in its chat, opened as documents.
     visual_documents: HashMap<String, Entity<crate::visuals::VisualView>>,
     project_changes: changes::ProjectChanges,
     review: Option<Entity<crate::review::ReviewPane>>,
@@ -165,10 +165,10 @@ pub(crate) struct Monos {
     app_results: HashMap<(i64, String), (String, Result<serde_json::Value, String>)>,
     app_pending: HashSet<(i64, String)>,
 }
-impl EventEmitter<Changed> for Monos {}
-impl EventEmitter<TabOpened> for Monos {}
-impl EventEmitter<ShowDetails> for Monos {}
-impl Monos {
+impl EventEmitter<Changed> for Crew {}
+impl EventEmitter<TabOpened> for Crew {}
+impl EventEmitter<ShowDetails> for Crew {}
+impl Crew {
     pub(crate) fn resource_sessions(
         &self,
         cx: &App,
@@ -233,7 +233,7 @@ impl Monos {
                         }
                     } else if this.roster.get(id).is_some() {
                         // Only the floating chat opens; the workspace keeps
-                        // whichever Mono or session it was showing.
+                        // whichever Sailor or session it was showing.
                         this.open_floating(id.into(), cx);
                     }
                 });
@@ -493,7 +493,7 @@ impl Monos {
             cx.emit(ShowDetails(id));
         }
     }
-    /// TitleBar.tsx's MonoTitle, used by the original full-width Mono view.
+    /// TitleBar.tsx's MonoTitle, used by the original full-width Sailor view.
     pub(crate) fn original_title(&self, inset: f32, cx: &App) -> AnyElement {
         let Some(mono) = self.current() else {
             return div().flex_1().min_w_0().into_any_element();
@@ -560,7 +560,7 @@ impl Monos {
         self.reload_files(&id, cx);
         cx.notify();
     }
-    pub(crate) fn current(&self) -> Option<&Mono> {
+    pub(crate) fn current(&self) -> Option<&Sailor> {
         self.active.as_deref().and_then(|id| self.roster.get(id))
     }
     pub(crate) fn chat(&self) -> Option<Entity<Conversation>> {
@@ -569,11 +569,11 @@ impl Monos {
             .and_then(|id| self.chats.get(id))
             .cloned()
     }
-    /// A Mono's chat when it is open, without opening it.
+    /// A Sailor's chat when it is open, without opening it.
     pub(crate) fn open_chat(&self, id: &str) -> Option<Entity<Conversation>> {
         self.chats.get(id).cloned()
     }
-    /// A Mono's chat for a paired phone, opening it in the background when
+    /// A Sailor's chat for a paired phone, opening it in the background when
     /// it is not open yet.
     pub(crate) fn mobile_chat(
         &mut self,
@@ -582,7 +582,7 @@ impl Monos {
     ) -> Option<Entity<Conversation>> {
         self.pane_chat(id, cx)
     }
-    /// A Mono's chat for a split pane, loading it when it is not open yet.
+    /// A Sailor's chat for a split pane, loading it when it is not open yet.
     pub(crate) fn pane_chat(
         &mut self,
         id: &str,
@@ -591,7 +591,7 @@ impl Monos {
         self.ensure_chat(id, cx);
         self.chats.get(id).cloned()
     }
-    /// A phone's message to a Mono, queued as one typed in its chat.
+    /// A phone's message to a Sailor, queued as one typed in its chat.
     pub(crate) fn mobile_send(
         &mut self,
         id: &str,
@@ -600,7 +600,7 @@ impl Monos {
         cx: &mut Context<Self>,
     ) -> Result<(), String> {
         if self.roster.get(id).is_none() {
-            return Err("Mono is no longer available".into());
+            return Err("Sailor is no longer available".into());
         }
         self.ensure_chat(id, cx);
         self.enqueue(id, text, attachments, false, cx);
@@ -683,11 +683,11 @@ impl Monos {
         let work = cx.background_executor().spawn(async move {
             let db = locked(&store)?;
             if let Some(missing) = &mono.unavailable_session {
-                return Err(format!("This Mono's saved conversation ({missing}) is unavailable. Its identity and history have been preserved."));
+                return Err(format!("This Sailor's saved conversation ({missing}) is unavailable. Its identity and history have been preserved."));
             }
             if let Some(session) = mono.session_id {
                 let summary = db.mono_session(session)?
-                    .ok_or("This Mono's saved conversation is unavailable. Reset its conversation explicitly to start a new one.")?;
+                    .ok_or("This Sailor's saved conversation is unavailable. Reset its conversation explicitly to start a new one.")?;
                 let delivered = mono
                     .outbox
                     .iter()
@@ -712,9 +712,9 @@ impl Monos {
             let mut summary = db.create(provider.id(), &home)?;
             summary.title = mono.label();
             db.title(summary.id, &summary.title)?;
-            // A Mono's chat is conversation: it answers quickly at low effort
+            // A Sailor's chat is conversation: it answers quickly at low effort
             // and hands heavy work to background sessions. Only new chats get
-            // this; existing Monos keep whatever effort they already have.
+            // this; existing Crew keep whatever effort they already have.
             let settings = Settings {
                 access: AccessMode::Auto,
                 model: prefs.default_models.get(provider.id()).cloned(),
@@ -1092,8 +1092,8 @@ impl Monos {
         }
         self.save(cx);
     }
-    /// Makes `id` the active Mono: on a switch, saves the previous Mono's
-    /// state, restores `id`'s panel view, and drops the previous Mono's files
+    /// Makes `id` the active Sailor: on a switch, saves the previous Sailor's
+    /// state, restores `id`'s panel view, and drops the previous Sailor's files
     /// and habits so nothing acts on them while `id`'s reload.
     pub(super) fn make_active(&mut self, id: &str, cx: &mut Context<Self>) {
         let switched = self.active.as_deref() != Some(id);
@@ -1207,8 +1207,8 @@ impl Monos {
     pub(crate) fn rail(&mut self, project: Option<String>, cx: &mut Context<Self>) -> AnyElement {
         self.rail_impl(project, false, false, cx)
     }
-    /// Original navigation lists every Mono, before the projects; the inset
-    /// layout continues to list only the current project's Monos.
+    /// Original navigation lists every Sailor, before the projects; the inset
+    /// layout continues to list only the current project's Crew.
     pub(crate) fn project_navigation_rail(
         &mut self,
         compact: bool,
@@ -1263,11 +1263,11 @@ impl Monos {
                             .text_size(px(12.))
                             .line_height(px(20.))
                             .text_color(content(0.5))
-                            .child("Monos"),
+                            .child("Crew"),
                     )
                 })
         } else {
-            section_label("Monos")
+            section_label("Crew")
         }
         .when(has, |d| {
             d.child(
@@ -1336,7 +1336,7 @@ impl Monos {
                             .count()
                     })
                     .unwrap_or(0);
-                // Like MonoRailSection, an open Mono has already been seen.
+                // Like MonoRailSection, an open Sailor has already been seen.
                 // Activity belongs on the mascot, rather than an idle dot at
                 // the end of every row.
                 let unread = if active { 0 } else { unread };
@@ -1463,7 +1463,7 @@ impl Monos {
                                 .invisible()
                                 .group_hover("mono-rail-row", |s| s.visible())
                                 .child(
-                                    icon_button("mono-options", "Mono options", "more-horizontal")
+                                    icon_button("mono-options", "Sailor options", "more-horizontal")
                                         .debug_selector({
                                             let id = mono.id.clone();
                                             move || format!("mono-rail-options-{id}")
@@ -1499,7 +1499,7 @@ impl Monos {
                         }),
                     )
             }))
-            // MonoRailSection owns its menu and background dialog; the Mono
+            // MonoRailSection owns its menu and background dialog; the Sailor
             // view paints them instead while it is open.
             .when(self.current().is_none(), |d| {
                 d.children(self.options_surface(cx))
@@ -1557,7 +1557,7 @@ impl Monos {
                         .id("close-mono-tab")
                         .debug_selector(|| "close-mono-tab-button".into())
                         .role(Role::Button)
-                        .aria_label("Close Mono tab")
+                        .aria_label("Close Sailor tab")
                         .absolute()
                         .right_1()
                         .top(px(10.))
@@ -1608,7 +1608,7 @@ impl Monos {
         })
     }
 }
-impl gpui::Render for Monos {
+impl gpui::Render for Crew {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         self.hide_html(cx);
         let Some(mono) = self.current().cloned() else {

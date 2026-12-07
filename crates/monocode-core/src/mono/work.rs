@@ -1,5 +1,5 @@
-//! Desktop work references belong to conversation blocks, not the Mono roster.
-//! Keep projection separate from persistence so opening a Mono never rewrites it.
+//! Desktop work references belong to conversation blocks, not the Sailor roster.
+//! Keep projection separate from persistence so opening a Sailor never rewrites it.
 use serde_json::{json, Value};
 use std::collections::HashMap;
 
@@ -241,7 +241,7 @@ pub(crate) fn block_launches(blocks: &[Value]) -> Vec<Vec<Value>> {
     result
 }
 
-impl super::Mono {
+impl super::Sailor {
     /// Refresh references without discarding native-created documents or launch
     /// monitoring state. Removed desktop references disappear on the next read.
     pub fn refresh_work(&mut self, store: &crate::store::Store) -> Result<bool, String> {
@@ -299,7 +299,7 @@ mod tests {
             "monocode-gpui app sessions.start --json '{}'",
             r#"'/Applications/Monocode Native.app/Contents/MacOS/monocode-gpui' app sessions.start --json '{}'"#,
             r#"/bin/zsh -lc 'monocode-gpui app sessions.start --json "{}"'"#,
-            "C:/Mono/monocode-gpui.exe app sessions.start --json '{}'",
+            "C:/Sailor/monocode-gpui.exe app sessions.start --json '{}'",
         ] {
             assert_eq!(
                 command_action(command).as_deref(),
@@ -358,7 +358,7 @@ mod tests {
     }
     #[test]
     fn reconcile_work_retains_native_documents_monitoring_and_desktop_removals() {
-        let mut mono = super::super::Mono::default();
+        let mut mono = super::super::Sailor::default();
         let document = super::super::Document {
             id: "desktop".into(),
             kind: "html".into(),

@@ -5,7 +5,7 @@ import {
 import { getMonoTranscriptPage } from "../../sessions/data/sessionStore";
 import type { Session } from "../../sessions/model/session";
 
-/** The Mono's CLI reads saved pages independently of the writable live window. */
+/** The Sailor's CLI reads saved pages independently of the writable live window. */
 export async function readMonoConversation(
   session: Session,
   options: SessionReadOptions,

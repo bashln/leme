@@ -345,7 +345,7 @@ describe("AgentTranscript collapsed work", () => {
     expect(markup).not.toContain("Claude Opus 5 worked for 9s");
   });
 
-  it("credits a Mono's turns to the Mono, whichever model ran them", () => {
+  it("credits a Sailor's turns to the Sailor, whichever model ran them", () => {
     const blocks: Block[] = [
       {
         id: "user",
@@ -373,7 +373,7 @@ describe("AgentTranscript collapsed work", () => {
     expect(markup).not.toContain("Claude Sonnet 5 worked for 9s");
   });
 
-  it("marks when a Mono's messages were sent, and keeps its footer to copy, note and time", () => {
+  it("marks when a Sailor's messages were sent, and keeps its footer to copy, note and time", () => {
     const now = new Date(2026, 9, 5, 12).getTime();
     vi.setSystemTime(now);
     const turn = (id: string, startedAt: number): Block[] => [
@@ -854,7 +854,7 @@ describe("AgentTranscript collapsed work", () => {
   });
 });
 
-describe("Mono inline work", () => {
+describe("Sailor inline work", () => {
   function renderMono(blocks: Block[], busy = false) {
     return renderToStaticMarkup(
       createElement(AgentTranscript, {

@@ -57,7 +57,7 @@ impl Status {
                 image.setTemplate(true);
                 button.setImage(Some(&image));
             } else {
-                button.setTitle(&NSString::from_str("Mono"));
+                button.setTitle(&NSString::from_str("Sailor"));
             }
             button.setToolTip(Some(&NSString::from_str("Leme")));
         }

@@ -194,7 +194,7 @@ export class MonoSessionCompletionBatches {
     );
   }
 
-  /** The calling Mono already knows the outcome of its own lifecycle command. */
+  /** The calling Sailor already knows the outcome of its own lifecycle command. */
   dismissSession(monoId: string, sessionId: string) {
     const groups = new Set([
       ...this.batches.values(),

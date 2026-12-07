@@ -17,7 +17,7 @@ import { radii, themedStyles, useColors } from "@/ui/theme";
 /** Documents shown on the profile before "See all". */
 const DOCUMENTS_SHOWN = 5;
 
-// A Mono's profile, as the desktop's details sidebar has it without its
+// A Sailor's profile, as the desktop's details sidebar has it without its
 // Changes: who it is and the model it runs on, with Edit under, then its day,
 // its contributions, what it does next, the documents it wrote and the
 // projects it works in.

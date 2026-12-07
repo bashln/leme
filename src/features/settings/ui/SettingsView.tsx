@@ -332,7 +332,7 @@ import {
   monosSnapshot,
   subscribeMonos,
   updateMono,
-  type Mono,
+  type Sailor,
 } from "../../monos/model/mono";
 import { resetMonoDefaults } from "../../monos/model/monoFiles";
 import { ConfirmReset } from "../../monos/ui/ConfirmReset";
@@ -4240,7 +4240,7 @@ function formatDate(value: number): string {
   }
 }
 
-/** Monos on or off, and each Mono the user has. */
+/** Crew on or off, and each Sailor the user has. */
 function MonosPage() {
   const enabled = useSyncExternalStore(
     subscribeMonosEnabled,
@@ -4258,7 +4258,7 @@ function MonosPage() {
 
   return (
     <>
-      <Group title="Monos">
+      <Group title="Crew">
         <Row
           id="monos-enabled"
           label="Show monos"
@@ -4269,7 +4269,7 @@ function MonosPage() {
         <Row
           id="rail-monos-pinned"
           label="Pin monos to the icon rail"
-          description="When the project rail is collapsed to icons, show each Mono at the top of the rail, above a divider, instead of inside the project picker."
+          description="When the project rail is collapsed to icons, show each Sailor at the top of the rail, above a divider, instead of inside the project picker."
         >
           <Toggle
             label="Pin monos to the icon rail"
@@ -4282,7 +4282,7 @@ function MonosPage() {
           <Row
             id="mono-menu-bar-icon"
             label="Menu bar icon"
-            description="Chat with a Mono or open the quick composer from the macOS menu bar. Turn this off to hide the icon."
+            description="Chat with a Sailor or open the quick composer from the macOS menu bar. Turn this off to hide the icon."
           >
             <Toggle
               label="Menu bar icon"
@@ -4295,7 +4295,7 @@ function MonosPage() {
       <Group
         id="mono-list"
         title="Your monos"
-        description="Choose whether new sessions started by each Mono appear in the sidebar. Hidden sessions remain saved and can be opened from the Mono's chat. Add a Mono with the plus on the rail and choose its projects from its details."
+        description="Choose whether new sessions started by each Sailor appear in the sidebar. Hidden sessions remain saved and can be opened from the Sailor's chat. Add a Sailor with the plus on the rail and choose its projects from its details."
       >
         {monos.length ? (
           monos.map((mono) => <MonoRow key={mono.id} mono={mono} />)
@@ -4309,7 +4309,7 @@ function MonosPage() {
   );
 }
 
-function MonoRow({ mono }: { mono: Mono }) {
+function MonoRow({ mono }: { mono: Sailor }) {
   const look = monoLook(mono);
   return (
     <Row
@@ -4331,7 +4331,7 @@ function MonoRow({ mono }: { mono: Mono }) {
       }
     >
       <span className="text-[12px] leading-5 text-content/50">
-        Show Mono spawned session on the sidebar
+        Show Sailor spawned session on the sidebar
       </span>
       <Toggle
         label={`Show sessions started by ${look.name} in sidebar`}
@@ -4344,11 +4344,11 @@ function MonoRow({ mono }: { mono: Mono }) {
         }
       />
       <ConfirmReset
-        label="Reset Mono"
+        label="Reset Sailor"
         title={`Reset ${look.name} to its defaults?`}
         body={`Its soul goes back to the default and its name to ${defaultMonoName(look.mascot)}. Changes to its soul can't be recovered.`}
         kept="Its conversation, projects, memory and habits will be kept."
-        failure="Could not reset the Mono."
+        failure="Could not reset the Sailor."
         onConfirm={() => resetMonoDefaults(mono.id)}
       >
         {(open, ref) => (

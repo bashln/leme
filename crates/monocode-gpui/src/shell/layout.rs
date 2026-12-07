@@ -905,11 +905,11 @@ impl Shell {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{monos::Monos, shell::tests::window};
+    use crate::{monos::Crew, shell::tests::window};
     use gpui::{TestAppContext, WindowHandle};
     use std::time::{Duration, Instant};
 
-    fn mixed_window(cx: &mut TestAppContext) -> (WindowHandle<Shell>, Entity<Monos>, String, i64) {
+    fn mixed_window(cx: &mut TestAppContext) -> (WindowHandle<Shell>, Entity<Crew>, String, i64) {
         let (window, _, session) = window(cx);
         let (manager, id) = window
             .update(cx, |shell, w, cx| {
@@ -1024,7 +1024,7 @@ mod tests {
                     shell.workspace.classic_layout = classic;
                     assert!(
                         !shell.workspace.right_panel_open,
-                        "opening a Mono respects the session's closed sidebar"
+                        "opening a Sailor respects the session's closed sidebar"
                     );
                     cx.notify();
                 })
@@ -1069,7 +1069,7 @@ mod tests {
             let end = handle + gpui::point(px(30.), px(0.));
             visual.simulate_mouse_down(handle, MouseButton::Left, Default::default());
             visual.simulate_mouse_move(end, MouseButton::Left, Default::default());
-            // The pointer is now over a Mono detail layer that occludes mouse
+            // The pointer is now over a Sailor detail layer that occludes mouse
             // events. Shrinking and releasing must still reach the shell.
             window
                 .update(visual, |shell, _, _| {

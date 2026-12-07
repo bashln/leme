@@ -2,7 +2,7 @@ import { isSingleEmoji } from "../../sessions/model/emojiMessage";
 import type { Block } from "../../sessions/model/session";
 
 /**
- * A Mono can answer with only an emoji on the user's message, as a friend
+ * A Sailor can answer with only an emoji on the user's message, as a friend
  * would to "cool, thanks". It says so by making its whole reply this tag; the
  * chat hides that reply and pins the emoji to the message it answers.
  */

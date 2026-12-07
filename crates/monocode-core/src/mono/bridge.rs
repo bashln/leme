@@ -1,5 +1,5 @@
 //! Session-scoped local app access. Provider children inherit only their own
-//! capability; all requests are checked again against the Mono's project list.
+//! capability; all requests are checked again against the Sailor's project list.
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
@@ -35,10 +35,10 @@ soul.read {}; soul.update {text,expectedHash}
 memory.read {topic?}; memory.search {query,since?}; memory.add {fact,topic?,until?}; memory.replace {find,fact,topic?,until?}; memory.remove {find,topic?}
 habits.list {}; habits.add {name,instructions,schedule:{kind,time?,minute?,dayOfWeek?}}; habits.update {id,name?,instructions?,schedule?,enabled?}; habits.run {id}; habits.remove {id}
 chat.card {type:"pr",repo?,number,note?} / {type:"session",sessionId,note?} / {type:"choices",options:[text]} / {type:"habit",name,instructions,schedule}
-Ordinary Operator sessions are visible in project history. Mono launches follow its Show started sessions preference. reveal defaults to false and controls navigation, not history visibility. placement right/down explicitly opens a split beside besideSessionId (or the caller).
+Ordinary Operator sessions are visible in project history. Sailor launches follow its Show started sessions preference. reveal defaults to false and controls navigation, not history visibility. placement right/down explicitly opens a split beside besideSessionId (or the caller).
 sessions.read returns up to three prose exchanges and nextBefore for older turns; pass that turn ID as before. maxChars (200-6000) caps each message; a longer one has nextCharOffset, so read on by repeating the call with that value as charOffset (without limit, charOffset reads only the latest exchange).
 notes.write requires body for a new note; existing notes accept title, body or tags independently.
-Artifacts, memory, soul, habits, cards and notifyOnComplete:true require a Mono.
+Artifacts, memory, soul, habits, cards and notifyOnComplete:true require a Sailor.
 The CLI returns {ok,result,requestId}. Retry uncertain mutations with the same request ID and identical input.
 Assigned projects alone may be addressed. Credentials are provided in the environment; never print them.
 "#;
@@ -228,7 +228,7 @@ pub fn client(args: &[String]) -> Result<Value, String> {
 /// provider process inherited.
 fn call(action: String, input: Value, request_id: String) -> Result<Value, String> {
     let endpoint: SocketAddr = std::env::var("MONOCODE_APP_ENDPOINT")
-        .map_err(|_| "App access is unavailable outside a Mono's provider process")?
+        .map_err(|_| "App access is unavailable outside a Sailor's provider process")?
         .parse()
         .map_err(|_| "Invalid app endpoint")?;
     if !endpoint.ip().is_loopback() {
@@ -270,11 +270,11 @@ fn call(action: String, input: Value, request_id: String) -> Result<Value, Strin
     serde_json::from_str(&line).map_err(|e| e.to_string())
 }
 
-/// The MCP server a Mono's provider reaches the app through: one long-lived
+/// The MCP server a Sailor's provider reaches the app through: one long-lived
 /// stdio child per provider process, instead of a shell and a fresh app
 /// executable for every call.
 pub const MCP_SERVER: &str = "monocode_app";
-/// Claude's allowlist entry: the app checks every call against the Mono's own
+/// Claude's allowlist entry: the app checks every call against the Sailor's own
 /// capability and projects, so it needs no second permission check.
 pub const CLAUDE_ALLOWED_TOOLS: &str = "mcp__monocode_app";
 const ENV_KEYS: [&str; 3] = [
@@ -287,7 +287,7 @@ fn configured(environment: &HashMap<String, String>) -> bool {
     ENV_KEYS.iter().all(|key| environment.contains_key(*key))
 }
 
-/// Claude's stdio server entry for a Mono, or None without app access.
+/// Claude's stdio server entry for a Sailor, or None without app access.
 pub fn mcp_server(
     mono: Option<&crate::agent::MonoContext>,
     environment: &HashMap<String, String>,
@@ -324,7 +324,7 @@ pub fn configure_codex(
         ("command", server["command"].clone()),
         ("args", server["args"].clone()),
         ("env_vars", json!(ENV_KEYS)),
-        // The app checks every call against the Mono's own capability and
+        // The app checks every call against the Sailor's own capability and
         // projects. Without this, Codex's auto-review spends a model call
         // (~3s) approving each one.
         ("default_tools_approval_mode", json!("approve")),

@@ -141,7 +141,7 @@ fn skills_document_has_its_own_full_height_pane_and_compact_actions(cx: &mut Tes
 
 #[gpui::test]
 fn mono_mascot_is_beside_name_and_sidebar_switch_stays_visible(cx: &mut TestAppContext) {
-    let window = window(Section::Monos, cx);
+    let window = window(Section::Crew, cx);
     window
         .update(cx, |view, _, cx| {
             view.ctx.monos = vec![MonoSetting {

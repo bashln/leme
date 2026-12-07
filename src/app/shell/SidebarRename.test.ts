@@ -389,11 +389,11 @@ it("leaves the resident agent and its description out of the session list", () =
   expect(container.textContent).not.toContain("Resident agent description");
 });
 
-it("omits hidden Mono launches from history, open sessions and folders", () => {
+it("omits hidden Sailor launches from history, open sessions and folders", () => {
   const hidden = {
     ...props.sessions[0],
     id: "hidden-launch",
-    title: "Mono background work",
+    title: "Sailor background work",
     sidebarHidden: true,
   };
   props.sessions = [...props.sessions, hidden];
@@ -486,13 +486,13 @@ describe("worktree explorer visibility", () => {
   });
 });
 
-describe.each([false, true])("Mono rail selection (compact: %s)", (compact) => {
+describe.each([false, true])("Sailor rail selection (compact: %s)", (compact) => {
   it.each([
     ["Inbox", "inboxActive", "onOpenInbox"],
     ["Notes", "notesActive", "onOpenNotes"],
     ["Automations", "automationsActive", "onOpenAutomations"],
     ["Search", "searchActive", "onSearch"],
-  ] as const)("selects only %s while it covers a Mono", async (label, active, open) => {
+  ] as const)("selects only %s while it covers a Sailor", async (label, active, open) => {
     const mono = createMono();
     props = {
       ...props,

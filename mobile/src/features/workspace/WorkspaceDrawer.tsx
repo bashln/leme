@@ -35,7 +35,7 @@ import { useUnreadMonos } from "./monoSeen";
 import { onMonoCreated } from "./newMono";
 import { pickProject } from "./projectPick";
 import { projectForRoute } from "./routing";
-import type { Mono, Project } from "./types";
+import type { Sailor, Project } from "./types";
 import { useWorkspace } from "./WorkspaceProvider";
 
 /** As the composer's pill, so the drawer's foot lines up with a chat's. */
@@ -44,9 +44,9 @@ const FOOTER_HEIGHT = 50;
 const FADE = 16;
 /** The Leme mark in the header. */
 const MARK = 38;
-/** A Mono row's mascot, as a chat list's avatar. */
+/** A Sailor row's mascot, as a chat list's avatar. */
 const AVATAR = 40;
-/** The rows' inset and their own padding, so a Mono's figure lines up with
+/** The rows' inset and their own padding, so a Sailor's figure lines up with
  *  the header's buttons. */
 const LIST_INSET = 6;
 const ROW_INSET = 10;
@@ -58,8 +58,8 @@ type Show = "both" | "monos" | "projects";
 
 /**
  * The phone's counterpart of the desktop's rail, laid out as a messaging
- * app's chat list: the Leme mark, the filter and a new Mono up top, level
- * with a screen's header; the Monos with their latest line and when; and at
+ * app's chat list: the Leme mark, the filter and a new Sailor up top, level
+ * with a screen's header; the Crew with their latest line and when; and at
  * Projects under their own label, and at the foot settings and search, level
  * with a screen's composer. Picking one switches the screen under it as the
  * drawer shuts.
@@ -123,7 +123,7 @@ export function WorkspaceDrawer() {
   };
   const openMono = (id: string) => {
     if (id === activeMono) return drawer.close();
-    // Mono to Mono only swaps the conversation in the same screen, which is
+    // Sailor to Sailor only swaps the conversation in the same screen, which is
     // light enough to switch as the drawer shuts.
     if (onMono) {
       drawer.close();
@@ -137,7 +137,7 @@ export function WorkspaceDrawer() {
   const openSettings = () => {
     if (!isModalRoute(pathname)) router.push("/settings");
   };
-  // A new Mono from its own sheet, which rises over the open drawer as
+  // A new Sailor from its own sheet, which rises over the open drawer as
   // settings does; once made, the drawer shuts onto its chat.
   const createMono = () => {
     if (!isModalRoute(pathname)) router.push("/mono-new");
@@ -173,7 +173,7 @@ export function WorkspaceDrawer() {
         >
           {listedMonos.length ? (
             <View style={styles.list}>
-              <Text style={styles.sectionLabel}>Monos</Text>
+              <Text style={styles.sectionLabel}>Crew</Text>
               {listedMonos.map((mono) => (
                 <MonoRow
                   key={mono.id}
@@ -202,7 +202,7 @@ export function WorkspaceDrawer() {
             <Text style={styles.empty}>
               {needle || filter !== "all" || show !== "both"
                 ? "Nothing matches."
-                : "No Monos or projects on this phone yet."}
+                : "No Crew or projects on this phone yet."}
             </Text>
           ) : null}
         </ScrollView>
@@ -218,8 +218,8 @@ export function WorkspaceDrawer() {
           />
           <View style={styles.headerActions}>
             <FilterMenu filter={filter} onFilter={setFilter} show={show} onShow={setShow} />
-            {/* The older desktop app can't make a Mono from the phone. */}
-            {tools ? <CircleButton icon="add" label="New Mono" onPress={createMono} /> : null}
+            {/* The older desktop app can't make a Sailor from the phone. */}
+            {tools ? <CircleButton icon="add" label="New Sailor" onPress={createMono} /> : null}
           </View>
         </View>
 
@@ -265,12 +265,12 @@ const SHOWS: {
   symbol: "square.stack" | "person.2" | "folder";
   icon: IconName;
 }[] = [
-  { value: "both", label: "Monos and projects", symbol: "square.stack", icon: "layers" },
-  { value: "monos", label: "Monos", symbol: "person.2", icon: "people" },
+  { value: "both", label: "Crew and projects", symbol: "square.stack", icon: "layers" },
+  { value: "monos", label: "Crew", symbol: "person.2", icon: "people" },
   { value: "projects", label: "Projects", symbol: "folder", icon: "folder" },
 ];
 
-/** The round button beside a new Mono: a native menu of which kinds to show
+/** The round button beside a new Sailor: a native menu of which kinds to show
  *  and which of them. Lit while either narrows the list. */
 function FilterMenu({
   filter,
@@ -353,7 +353,7 @@ const filterStyles = StyleSheet.create({
   },
 });
 
-/** A Mono as a chat in a messaging app's list: its mascot, its name and when
+/** A Sailor as a chat in a messaging app's list: its mascot, its name and when
  *  it was last active, and under them what it is doing or its last line. */
 const MonoRow = memo(function MonoRow({
   mono,
@@ -361,7 +361,7 @@ const MonoRow = memo(function MonoRow({
   active,
   onPress,
 }: {
-  mono: Mono;
+  mono: Sailor;
   /** A reply it sent that the user hasn't seen. */
   unread: boolean;
   active: boolean;
@@ -412,7 +412,7 @@ const MonoRow = memo(function MonoRow({
   );
 });
 
-/** When a Mono was last active, as a chat list dates its rows: the time
+/** When a Sailor was last active, as a chat list dates its rows: the time
  *  today, Yesterday, else the day. */
 export function when(at: number) {
   const date = new Date(at);
@@ -435,7 +435,7 @@ export function oneLine(text: string) {
   return plainText(text.slice(0, 600));
 }
 
-/** A project as a row of the list, under the Monos: its mascot and name. */
+/** A project as a row of the list, under the Crew: its mascot and name. */
 const ProjectRow = memo(function ProjectRow({
   project,
   active,
@@ -541,7 +541,7 @@ const useStyles = themedStyles((colors) => ({
     borderRadius: radii.row,
     borderCurve: "continuous",
   },
-  // The width of a Mono's figure, so the logo above centres on it either way.
+  // The width of a Sailor's figure, so the logo above centres on it either way.
   projectIcon: {
     width: AVATAR,
     alignItems: "center",

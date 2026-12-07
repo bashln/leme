@@ -80,7 +80,7 @@ describe("mobile transcript", () => {
     expect(turn.footer).toBeUndefined();
   });
 
-  it("signs a Mono's turn, hides its work and stamps the day", () => {
+  it("signs a Sailor's turn, hides its work and stamps the day", () => {
     const [turn] = mobileTranscript(
       session([
         prompt("u", "Check the build"),
@@ -98,7 +98,7 @@ describe("mobile transcript", () => {
     expect(turn.items[1]).toMatchObject({ label: "Pip", entries: [] });
   });
 
-  it("pins a Mono's reaction to the message it answers", () => {
+  it("pins a Sailor's reaction to the message it answers", () => {
     const [turn] = mobileTranscript(
       session([prompt("u", "thanks!"), reply("a", "<reaction>👍</reaction>")]),
       { busy: false, mono: { name: "Pip" } },
@@ -109,7 +109,7 @@ describe("mobile transcript", () => {
     expect(turn.footer).toBeUndefined();
   });
 
-  it("puts a session the Mono started on a card after the reply that follows it", () => {
+  it("puts a session the Sailor started on a card after the reply that follows it", () => {
     const launch = {
       sessionId: "app-1",
       cwd: "/repo",

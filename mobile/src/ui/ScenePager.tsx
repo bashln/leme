@@ -380,7 +380,7 @@ export function ScenePagerHost({
   }, [open, animateTo]);
 
   const hasDrawer = !!drawer;
-  // The drawer going away (the Monos-only layout) takes its state with it:
+  // The drawer going away (the Crew-only layout) takes its state with it:
   // shut at once, with no motion, as the app is reset under a cover, so the
   // scene isn't left aside with nothing beside it.
   if (!hasDrawer && open) setOpen(false);

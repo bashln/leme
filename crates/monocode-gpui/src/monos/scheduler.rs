@@ -8,15 +8,15 @@ enum Claimed {
     Habit(Box<Habit>),
     Heartbeat(String),
 }
-/// What a worker needs to decide whether a Mono's heartbeat is due.
+/// What a worker needs to decide whether a Sailor's heartbeat is due.
 struct HeartbeatCandidate {
-    mono: Mono,
-    /// The Mono's own chat, habit runs and other app-hidden sessions.
+    mono: Sailor,
+    /// The Sailor's own chat, habit runs and other app-hidden sessions.
     skip: HashSet<i64>,
 }
-/// The user's inbox across the Mono's projects. Fetched without holding the
+/// The user's inbox across the Sailor's projects. Fetched without holding the
 /// database: providers are network calls.
-fn fetch_inbox(store: &Database, mono: &Mono) -> Vec<monocode_core::inbox::Item> {
+fn fetch_inbox(store: &Database, mono: &Sailor) -> Vec<monocode_core::inbox::Item> {
     let Some(cwd) = mono.projects.first() else {
         return Vec::new();
     };
@@ -36,13 +36,13 @@ fn fetch_inbox(store: &Database, mono: &Mono) -> Vec<monocode_core::inbox::Item>
     service.list(&projects, &state).items
 }
 /// Runs on a worker. Advances the cursor whenever a heartbeat is due, even when
-/// nothing changed, so a quiet Mono costs no model call.
+/// nothing changed, so a quiet Sailor costs no model call.
 fn prepare_heartbeat(
     store: &Database,
     root: &std::path::Path,
     beat: &HeartbeatCandidate,
     now: u64,
-    inbox: fn(&Database, &Mono) -> Vec<monocode_core::inbox::Item>,
+    inbox: fn(&Database, &Sailor) -> Vec<monocode_core::inbox::Item>,
 ) -> Result<Option<String>, String> {
     let mono = &beat.mono;
     let state = heartbeat::load(root, &mono.id)?;
@@ -275,7 +275,7 @@ fn habit_icon_button(
         .hover(|s| s.bg(content(0.08)).text_color(content(1.)))
         .child(icon(glyph, 14.))
 }
-impl Monos {
+impl Crew {
     pub(super) fn attention_views(&self, id: &str, cx: &App) -> Vec<Entity<Conversation>> {
         let mut views = Vec::new();
         for (&session, run) in self.running.iter().filter(|(_, r)| r.mono == id) {
@@ -317,7 +317,7 @@ impl Monos {
             || habit.run_requested
             || habit.enabled && habit.next_run_at <= now_ms()
     }
-    pub(super) fn habits_list(&mut self, mono: &Mono, cx: &mut Context<Self>) -> AnyElement {
+    pub(super) fn habits_list(&mut self, mono: &Sailor, cx: &mut Context<Self>) -> AnyElement {
         let filter = self.field(
             "mono-habit-search",
             "Search habits…",
@@ -362,7 +362,7 @@ impl Monos {
             .child(list)
             .into_any_element()
     }
-    fn habit_row(&self, h: &Habit, mono: &Mono, cx: &mut Context<Self>) -> AnyElement {
+    fn habit_row(&self, h: &Habit, mono: &Sailor, cx: &mut Context<Self>) -> AnyElement {
         let id = h.id.clone();
         let since = self.habit_running_since(h);
         let subtitle = if let Some(since) = since {
@@ -551,7 +551,7 @@ impl Monos {
     }
     pub(super) fn habit_page(
         &mut self,
-        mono: &Mono,
+        mono: &Sailor,
         id: Option<&str>,
         window: &mut Window,
         cx: &mut Context<Self>,
@@ -577,7 +577,7 @@ impl Monos {
         }
         self.new_habit_page(window, cx)
     }
-    fn habit_detail(&self, mono: &Mono, h: Habit, cx: &mut Context<Self>) -> AnyElement {
+    fn habit_detail(&self, mono: &Sailor, h: Habit, cx: &mut Context<Self>) -> AnyElement {
         let since = self.habit_running_since(&h);
         let mut info = div()
             .w_full()
@@ -687,7 +687,7 @@ impl Monos {
     }
     fn habit_run_row(
         &self,
-        mono: &Mono,
+        mono: &Sailor,
         h: &Habit,
         run: &Run,
         cx: &mut Context<Self>,
@@ -1322,7 +1322,7 @@ impl Monos {
         })
         .detach();
     }
-    /// Monos whose chat is idle with nothing queued; habits run first.
+    /// Crew whose chat is idle with nothing queued; habits run first.
     fn heartbeat_candidates(&self, cx: &App) -> Vec<HeartbeatCandidate> {
         let mut skip: HashSet<i64> = self.roster.hidden_sessions.iter().copied().collect();
         for m in &self.roster.monos {
@@ -1502,7 +1502,7 @@ impl Monos {
         );
     }
     /// Habits and heartbeats run alike: a hidden side session that reports
-    /// back into the Mono's chat only when it has something to say.
+    /// back into the Sailor's chat only when it has something to say.
     fn start_run(
         &mut self,
         id: &str,
@@ -1537,7 +1537,7 @@ impl Monos {
             db.title(s.id, &s.title)?;
             drop(db);
             if triage && inherited.usage_limit.is_none() {
-                // The catalog is cached for a few minutes; a miss keeps the Mono's model.
+                // The catalog is cached for a few minutes; a miss keeps the Sailor's model.
                 let models = Kind::parse(&provider)
                     .and_then(|kind| {
                         monocode_core::catalog::models_for(kind, &inherited.account).ok()
@@ -1791,14 +1791,14 @@ mod tests {
             (chat.id, left.id)
         };
         let beat = HeartbeatCandidate {
-            mono: Mono {
+            mono: Sailor {
                 session_id: Some(chat),
                 projects: vec![project.clone()],
                 ..Default::default()
             },
             skip: HashSet::from([chat]),
         };
-        let no_inbox: fn(&Database, &Mono) -> Vec<monocode_core::inbox::Item> = |_, _| Vec::new();
+        let no_inbox: fn(&Database, &Sailor) -> Vec<monocode_core::inbox::Item> = |_, _| Vec::new();
         let t = now_ms();
         let min = 60_000;
         let prepare = |at| prepare_heartbeat(&store, &root, &beat, at, no_inbox).unwrap();

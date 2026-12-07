@@ -1,4 +1,4 @@
-//! Persistent Mono identities and app-owned context, shared by native views,
+//! Persistent Sailor identities and app-owned context, shared by native views,
 //! scheduled runs and the local app CLI. React's monos/model is the reference.
 pub mod api;
 pub mod bridge;
@@ -35,7 +35,7 @@ pub fn new_id() -> String {
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
-pub struct Mono {
+pub struct Sailor {
     pub id: String,
     pub session_id: Option<i64>,
     /// Keep a missing desktop association visible instead of silently starting
@@ -67,8 +67,8 @@ pub struct Mono {
     pub subsessions: Option<Subsessions>,
 }
 
-/// What a Mono's sessions start with when it names no provider, model or
-/// effort itself. Each part left unset is inherited from the Mono, as before.
+/// What a Sailor's sessions start with when it names no provider, model or
+/// effort itself. Each part left unset is inherited from the Sailor, as before.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Subsessions {
@@ -111,7 +111,7 @@ impl Subsessions {
         }
     }
 }
-impl Default for Mono {
+impl Default for Sailor {
     fn default() -> Self {
         Self {
             id: new_id(),
@@ -137,7 +137,7 @@ impl Default for Mono {
         }
     }
 }
-impl Mono {
+impl Sailor {
     pub fn label(&self) -> String {
         if !self.name.trim().is_empty() {
             return self.name.clone();
@@ -151,7 +151,7 @@ impl Mono {
                 .map(|first| first.to_uppercase().chain(chars).collect::<String>())
                 .unwrap_or_default()
         };
-        format!("Mono{name}")
+        format!("Sailor{name}")
     }
     pub fn works_on(&self, project: &str) -> bool {
         self.projects
@@ -179,12 +179,12 @@ impl Mono {
             if named.len() == 1 {
                 return Ok(named[0].clone());
             }
-            return Err("Choose one of this Mono's assigned projects by full path".into());
+            return Err("Choose one of this Sailor's assigned projects by full path".into());
         }
         match self.projects.as_slice() {
             [project] => Ok(project.clone()),
-            [] => Err("Add a project in this Mono's settings first".into()),
-            _ => Err("This Mono has several projects; include project with its path".into()),
+            [] => Err("Add a project in this Sailor's settings first".into()),
+            _ => Err("This Sailor has several projects; include project with its path".into()),
         }
     }
     /// The `project` that lets `sessions.read` see a session in `cwd`: it
@@ -251,19 +251,19 @@ pub struct Message {
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Roster {
-    pub monos: Vec<Mono>,
+    pub monos: Vec<Sailor>,
     pub hidden_sessions: Vec<i64>,
     /// Last observed desktop identities, for reconciling later desktop edits
     /// without discarding deliberate native edits or resurrecting deletions.
     #[serde(skip_serializing_if = "Option::is_none")]
-    desktop_source: Option<Vec<Mono>>,
+    desktop_source: Option<Vec<Sailor>>,
 }
 impl Roster {
     pub fn load(store: &Store) -> Result<Self, String> {
         let mut roster: Self = store
             .setting("mono-roster")?
             .map(|text| {
-                serde_json::from_str(&text).map_err(|e| format!("Cannot read Mono roster: {e}"))
+                serde_json::from_str(&text).map_err(|e| format!("Cannot read Sailor roster: {e}"))
             })
             .transpose()?
             .unwrap_or_default();
@@ -289,8 +289,8 @@ impl Roster {
             &serde_json::to_string(self).map_err(|e| e.to_string())?,
         )
     }
-    pub fn create(&mut self, projects: Vec<String>) -> &Mono {
-        let mut mono = Mono {
+    pub fn create(&mut self, projects: Vec<String>) -> &Sailor {
+        let mut mono = Sailor {
             mascot: MASCOTS
                 .iter()
                 .find(|name| !self.monos.iter().any(|m| &m.mascot == *name))
@@ -307,13 +307,13 @@ impl Roster {
         self.monos.push(mono);
         self.monos.last().unwrap()
     }
-    pub fn get(&self, id: &str) -> Option<&Mono> {
+    pub fn get(&self, id: &str) -> Option<&Sailor> {
         self.monos.iter().find(|m| m.id == id)
     }
-    pub fn get_mut(&mut self, id: &str) -> Option<&mut Mono> {
+    pub fn get_mut(&mut self, id: &str) -> Option<&mut Sailor> {
         self.monos.iter_mut().find(|m| m.id == id)
     }
-    pub fn of_session(&self, id: i64) -> Option<&Mono> {
+    pub fn of_session(&self, id: i64) -> Option<&Sailor> {
         self.monos.iter().find(|m| m.session_id == Some(id))
     }
     pub fn reorder(&mut self, ids: &[String]) {
@@ -339,7 +339,7 @@ pub fn root(store: &Store) -> PathBuf {
         .unwrap_or_else(|| std::env::temp_dir().join(format!("monocode-test-{}", new_id())))
         .join("monos")
 }
-pub fn load_files(root: &Path, mono: &Mono) -> Result<files::AgentFiles, String> {
+pub fn load_files(root: &Path, mono: &Sailor) -> Result<files::AgentFiles, String> {
     let mut files = files::load(root, &mono.id, None)?;
     if files.soul.is_none() {
         let soul = DEFAULT_SOUL;
@@ -362,10 +362,10 @@ pub fn load_files(root: &Path, mono: &Mono) -> Result<files::AgentFiles, String>
     Ok(files)
 }
 
-/// A Mono's standing rules: who it is, how it talks, and how it reaches the
+/// A Sailor's standing rules: who it is, how it talks, and how it reaches the
 /// app. They change only with its projects or the app's location, so
 /// providers that take system instructions get them there, once per process.
-pub fn instructions(mono: &Mono, executable: &Path) -> String {
+pub fn instructions(mono: &Sailor, executable: &Path) -> String {
     let cli = format!(
         "{} app",
         shlex::try_quote(&executable.to_string_lossy()).unwrap_or_default()
@@ -380,7 +380,7 @@ pub fn instructions(mono: &Mono, executable: &Path) -> String {
             .join("\n")
     };
     format!(
-        "You are {}, a persistent Mono in Leme: an agent the user chats with like a person in a messaging app. Work only on the projects assigned to you:\n{projects}\n\n\
+        "You are {}, a persistent Sailor in Leme: an agent the user chats with like a person in a messaging app. Work only on the projects assigned to you:\n{projects}\n\n\
 ## Be quick\n\
 This is a live chat, so speed matters more than thoroughness. Think only as much as the message needs:\n\
 - Greetings, thanks, small talk and simple questions: answer straight away in a sentence or two, with no deliberation and no tools.\n\
@@ -400,7 +400,7 @@ Save substantial written reports with artifacts.write, kind document, title, sum
     )
 }
 
-/// Whether this provider takes a Mono's rules as system instructions:
+/// Whether this provider takes a Sailor's rules as system instructions:
 /// Claude's appended system prompt and Codex's developer instructions.
 pub fn system_instructions_supported(kind: crate::provider::Kind) -> bool {
     matches!(
@@ -409,7 +409,7 @@ pub fn system_instructions_supported(kind: crate::provider::Kind) -> bool {
     )
 }
 
-/// Whether this turn can leave a Mono's rules to the system instructions.
+/// Whether this turn can leave a Sailor's rules to the system instructions.
 /// Claude's are sent with every process, but Codex keeps the developer
 /// instructions a thread started with and ignores new ones on resume. A
 /// resumed Codex thread that last saw other rules, such as an app CLI path
@@ -424,11 +424,11 @@ pub fn rules_in_system(
         && (!resuming || kind != crate::provider::Kind::Codex || held_rules == Some(rules))
 }
 
-/// The context a Mono's turn carries in the user's message: its soul and
+/// The context a Sailor's turn carries in the user's message: its soul and
 /// memory, which change between turns, and its standing rules too when the
 /// provider has no system instructions to hold them.
 pub fn context(
-    mono: &Mono,
+    mono: &Sailor,
     files: &files::AgentFiles,
     executable: &Path,
     rules_in_system: bool,

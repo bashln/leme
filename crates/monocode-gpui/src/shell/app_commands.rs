@@ -1,4 +1,4 @@
-//! Operator's project actions. Monos share the launch/request helpers but keep
+//! Operator's project actions. Crew share the launch/request helpers but keep
 //! their own project grants, visibility preference and completion bookkeeping.
 use super::*;
 use monocode_core::{

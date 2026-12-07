@@ -100,7 +100,7 @@ impl Store {
         if window {
             return Ok(true);
         }
-        // Long Mono conversations keep older history block by block.
+        // Long Sailor conversations keep older history block by block.
         let paged: bool = self
             .conn
             .query_row(
