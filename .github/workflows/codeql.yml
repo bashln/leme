@@ -27,10 +27,10 @@ jobs:
       # `languages` is the current input name. With the older `language`, the
       # action autodetected every language in the tree and failed on Swift,
       # which needs a macOS runner.
-      - uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v4
         with:
           languages: javascript-typescript
           queries: security-and-quality
-      - uses: github/codeql-action/analyze@v3
+      - uses: github/codeql-action/analyze@v4
         with:
           category: /language:javascript-typescript
