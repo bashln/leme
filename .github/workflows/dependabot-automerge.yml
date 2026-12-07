@@ -19,7 +19,12 @@ jobs:
 
       - name: Enable auto-merge for non-major updates
         if: steps.metadata.outputs.update-type != 'version-update:semver-major'
-        run: gh pr merge --auto --squash "$PR_URL"
+        run: |
+          # Auto-merge does not update the branch, and branch protection wants it
+          # current. The update fails when there is nothing to do, so ignore the
+          # exit status.
+          gh pr update-branch "$PR_URL" || true
+          gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
