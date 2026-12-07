@@ -38,11 +38,13 @@ Open defects, highest impact first. A fixed defect leaves a test behind.
 |---|---|---|---|
 | 1 | Layout coach mark rendered above dialogs and the command palette | medium | fixed, `NewLayoutNotice.test.ts` |
 | 2 | Host package shipped an upstream-named launcher and licence file | medium | fixed |
-| 3 | Remote bootstrap looked for a host asset name the release no longer publishes | high | fixed |
+| 3 | Remote bootstrap looked for a host asset name the release never published | high | fixed and verified on the published v0.1.1 asset |
 | 4 | Upstream release tags pointed at pre-fork code | high | fixed, only `vendor-*` kept |
 | 5 | "Monos" feature name still upstream vocabulary | low | open |
 | 6 | Automatic updates disabled until a signing key exists | low | open, needs a key in the vault |
 | 7 | Host tests ran outside the gate | medium | fixed, `host-tests` check |
+| 8 | Release published the unpacked host tree and no checksum | high | fixed |
+| 9 | Secret scanner blocked a push on a generated server password | low | fixed, inline allow with the reason |
 
 ## Known limits
 

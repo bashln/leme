@@ -1,4 +1,8 @@
 {
+  "host-tests": {
+    "hash": "e3b0c44298fc",
+    "status": 0
+  },
   "mobile-lint": {
     "hash": "7e6b045b957d",
     "status": 0
@@ -8,7 +12,7 @@
     "status": 0
   },
   "readiness": {
-    "hash": "c10e9e20903e",
+    "hash": "fe4b6bf21599",
     "status": 0
   },
   "runtime": {
