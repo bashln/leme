@@ -42,3 +42,8 @@ lines on failure. Success keeps a stable hash; failure arrives with a trail.
 `FilePaneNavigation` tests time out inside `vi.waitFor` on a loaded machine while
 passing in isolation. The cap is an environment fix, not a retry: a real failure
 still fails, and the suite stays deterministic enough for a baseline.
+
+`host-tests` clears `GIT_*` and `core.hooksPath`. The host tests create temporary
+repositories and run `git commit` inside them; a developer's global hooks (this
+machine runs a gate on every commit) would otherwise fire in the fixture and fail
+the commit. The isolation is the test's business, not the machine's.
