@@ -488,7 +488,7 @@ mod tests {
         let git = |args: &[&str]| crate::git::git(&repo, args).unwrap();
         git(&["init", "-q"]);
         git(&["config", "user.email", "mono@example.com"]);
-        git(&["config", "user.name", "Mono"]);
+        git(&["config", "user.name", "Sailor"]);
         git(&["config", "commit.gpgsign", "false"]);
         std::fs::write(repo.join("a.txt"), "one\ntwo\n").unwrap();
         git(&["add", "a.txt"]);
@@ -530,7 +530,7 @@ mod tests {
             let git = |args: &[&str]| crate::git::git(&repo, args).unwrap();
             git(&["init", "-q"]);
             git(&["config", "user.email", "mono@example.com"]);
-            git(&["config", "user.name", "Mono"]);
+            git(&["config", "user.name", "Sailor"]);
             git(&["config", "commit.gpgsign", "false"]);
             std::fs::write(repo.join("a.txt"), "line\n".repeat(lines)).unwrap();
             git(&["add", "a.txt"]);
@@ -557,7 +557,7 @@ mod tests {
         let git = |args: &[&str]| crate::git::git(dir.path(), args).unwrap();
         git(&["init", "-q"]);
         git(&["config", "user.email", "mono@example.com"]);
-        git(&["config", "user.name", "Mono"]);
+        git(&["config", "user.name", "Sailor"]);
         std::fs::write(dir.path().join("a.txt"), "one\ntwo\n").unwrap();
         git(&["add", "a.txt"]);
         git(&["commit", "-q", "-m", "Add a"]);

@@ -577,7 +577,7 @@ mod tests {
         };
         let regular = key(&request);
         request.settings.mono = Some(crate::agent::MonoContext {
-            mono: crate::mono::Mono {
+            mono: crate::mono::Sailor {
                 id: "first-mono".into(),
                 ..Default::default()
             },

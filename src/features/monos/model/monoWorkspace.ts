@@ -19,7 +19,7 @@ import { forgetMonoRotation } from "./monoRotation";
 const openingMonos = new Map<string, Promise<Session | undefined>>();
 
 /**
- * Load the Mono's conversation without opening or replacing a workspace tab.
+ * Load the Sailor's conversation without opening or replacing a workspace tab.
  * A new one starts with Auto permissions in the home folder: no single
  * project is its own.
  */
@@ -60,7 +60,7 @@ async function loadMonoSession(
   return session;
 }
 
-/** Reset only the Mono's chat, keeping its identity, habits and memory. */
+/** Reset only the Sailor's chat, keeping its identity, habits and memory. */
 export async function resetMonoSession(
   current: Session,
   host: {

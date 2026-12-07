@@ -83,7 +83,7 @@ pub(super) struct PanelStack {
     route: Option<Route>,
     base: Motion,
     layers: Vec<Layer>,
-    /// Whether the next Mono's remembered page appears in place.
+    /// Whether the next Sailor's remembered page appears in place.
     restoring: bool,
 }
 impl Default for PanelStack {
@@ -98,7 +98,7 @@ impl Default for PanelStack {
     }
 }
 impl PanelStack {
-    /// An empty stack whose first Mono shows its page without sliding.
+    /// An empty stack whose first Sailor shows its page without sliding.
     pub fn restoring() -> Self {
         Self {
             restoring: true,
@@ -120,7 +120,7 @@ impl PanelStack {
         } else {
             Pose::SHOWN
         };
-        // A Mono opened again shows its remembered page in place, not sliding in.
+        // A Sailor opened again shows its remembered page in place, not sliding in.
         if still {
             self.base = Motion::still(base);
             self.layers = route

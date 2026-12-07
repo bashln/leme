@@ -1,6 +1,6 @@
 use super::*;
 use gpui::{App, EntityInputHandler};
-use monocode_core::mono::{Message, Mono};
+use monocode_core::mono::{Message, Sailor};
 use std::path::PathBuf;
 #[derive(Default)]
 pub(super) struct ChatState {
@@ -147,7 +147,7 @@ impl Conversation {
     }
     pub(crate) fn configure_mono(
         &mut self,
-        mono: Mono,
+        mono: Sailor,
         root: PathBuf,
         environment: std::collections::HashMap<String, String>,
         cx: &mut Context<Self>,
@@ -331,7 +331,7 @@ impl Conversation {
             // A posted report is its own completed run. Its boundary keeps a
             // later report from hiding the previous notification's final reply.
             posted.begin("mono-system");
-            posted.append("[Scheduled Mono report]");
+            posted.append("[Scheduled Sailor report]");
         }
         posted.begin(role);
         if role == "mono-card" {
@@ -1347,7 +1347,7 @@ impl Conversation {
                     .items_center()
                     .gap_1()
                     .child(
-                        // A Mono is one long conversation; this is how full its
+                        // A Sailor is one long conversation; this is how full its
                         // current thread is. It rotates threads itself.
                         div()
                             .id("mono-context-meter")

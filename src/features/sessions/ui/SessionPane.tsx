@@ -142,18 +142,18 @@ export type SessionPaneProps = {
     blocks: Block[],
   ) => void;
   monoActivityTurnId?: string;
-  /** Open a session a Mono's turn launched, in the Mono's sidebar. */
+  /** Open a session a Sailor's turn launched, in the Sailor's sidebar. */
   onOpenMonoSession?: (
     sessionId: string,
     turnId: string,
     blocks: Block[],
     launchedId: string,
   ) => void;
-  /** Live status of the sessions this Mono launched, by id. */
+  /** Live status of the sessions this Sailor launched, by id. */
   monoLaunchedSessions?: ReadonlyMap<string, LaunchedSessionView>;
-  /** The launched session open in the Mono's sidebar. */
+  /** The launched session open in the Sailor's sidebar. */
   openMonoSessionId?: string;
-  /** Shows plan usage by a Mono's composer; off where a footer shows it. */
+  /** Shows plan usage by a Sailor's composer; off where a footer shows it. */
   monoComposerUsage?: boolean;
   recents: RecentProject[];
   hideProjectPicker?: boolean;
@@ -399,7 +399,7 @@ const LocalSessionPane = memo(function LocalSessionPane({
   );
   const recallLastTurnRef = useRef<(() => void) | null>(null);
   const remote = remoteSession;
-  // A Mono's chat is a running conversation; what was said stays said.
+  // A Sailor's chat is a running conversation; what was said stays said.
   const editLastTurnSupported =
     !remote && !monoForSession(session.id) && canEditLastTurn(session);
   const turnRecall = editLastTurnSupported ? lastTurnRecall(session) : null;
@@ -423,7 +423,7 @@ const LocalSessionPane = memo(function LocalSessionPane({
   useSyncExternalStore(subscribeMonos, monosSnapshot);
   const mono = monoForSession(session.id);
   const agent = mono ? monoLook(mono) : undefined;
-  // A Mono shows only its own background, never the project's or the app's.
+  // A Sailor shows only its own background, never the project's or the app's.
   const projectBackground = mono
     ? monoChatBackground(mono.id)
     : loadProjectChatBackgroundSettings(projectKey(session.cwd));
@@ -1004,7 +1004,7 @@ const LocalSessionPane = memo(function LocalSessionPane({
                     }
                     launchedSessions={monoLaunchedSessions}
                     openSessionId={openMonoSessionId}
-                    // A Mono's turn keeps copy, save as note and the time.
+                    // A Sailor's turn keeps copy, save as note and the time.
                     daySeparators={!!agent}
                     hideTurnMetrics={!!agent}
                     harness={session.harness}
@@ -1119,7 +1119,7 @@ const LocalSessionPane = memo(function LocalSessionPane({
                     }
                   />
                 ) : null}
-                {/* One mark per message would crowd a Mono's endless chat. */}
+                {/* One mark per message would crowd a Sailor's endless chat. */}
                 {agent ? null : (
                   <PromptOutline
                     blocks={session.blocks}
@@ -1207,7 +1207,7 @@ const LocalSessionPane = memo(function LocalSessionPane({
                       onSubmit(session.id, text, attachments)
                     }
                     // The plan's usage, as the session footer shows it,
-                    // which a Mono in full view covers. Its account moves
+                    // which a Sailor in full view covers. Its account moves
                     // with the usage-limit notice, not here. A narrow chat
                     // drops it first, then shows the model controls as icons.
                     tools={
@@ -1257,7 +1257,7 @@ const LocalSessionPane = memo(function LocalSessionPane({
                             onModelSettingsChange(session.id, settings)
                           }
                         />
-                        {/* A Mono is one long conversation; this is how full
+                        {/* A Sailor is one long conversation; this is how full
                             its current thread is. It rotates threads itself,
                             so there is nothing to compact here. */}
                         <div className="grid size-6.5 place-items-center rounded-md transition-colors hover:bg-content/8">
@@ -1294,7 +1294,7 @@ const LocalSessionPane = memo(function LocalSessionPane({
   );
 });
 
-/** The providers whose plan usage a Mono on `harness` shows by its composer. */
+/** The providers whose plan usage a Sailor on `harness` shows by its composer. */
 function monoUsageProviders(harness: HarnessId): RateLimitProvider[] {
   return harness === "claude" ||
     harness === "codex" ||

@@ -37,7 +37,7 @@ pub(super) struct Action {
     destructive: bool,
 }
 
-/// The actions below the Monos, each in its own group. Each gets a circle
+/// The actions below the Crew, each in its own group. Each gets a circle
 /// like a portrait's so every title in the menu shares one column.
 pub(super) const ACTIONS: [Action; 2] = [
     Action {
@@ -107,7 +107,7 @@ pub(super) fn decorate(tray: &tauri::tray::TrayIcon) -> tauri::Result<()> {
                 }
             }
         }))
-        .map_err(|exception| format!("Could not style the Mono menu: {exception:?}"))
+        .map_err(|exception| format!("Could not style the Sailor menu: {exception:?}"))
     })?
     .map_err(|error| std::io::Error::other(error).into())
 }
@@ -121,7 +121,7 @@ fn show_image(item: &NSMenuItem) {
     }
 }
 
-/// An SF Symbol in a faint circle the size of a Mono portrait. As a template
+/// An SF Symbol in a faint circle the size of a Sailor portrait. As a template
 /// image it follows the menu's text color, including when highlighted; a
 /// destructive action keeps its red instead.
 fn action_icon(action: &Action) -> Option<Retained<NSImage>> {
@@ -256,7 +256,7 @@ fn style_menu(menu: &NSMenu, mtm: MainThreadMarker) {
         NSView::alloc(mtm),
         NSRect::new(NSPoint::ZERO, NSSize::new(WIDTH, 30.0)),
     );
-    let title = NSTextField::labelWithString(&NSString::from_str("Monos"), mtm);
+    let title = NSTextField::labelWithString(&NSString::from_str("Crew"), mtm);
     title.setFont(Some(&NSFont::systemFontOfSize_weight(13.0, unsafe {
         NSFontWeightSemibold
     })));

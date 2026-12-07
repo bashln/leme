@@ -1,18 +1,18 @@
 //! FloatingMonoChat.tsx: the menu bar's chat panel. It floats over other
-//! apps without activating Leme, and its rail moves between Monos without
+//! apps without activating Leme, and its rail moves between Crew without
 //! touching the workspace window's selection.
 use super::*;
 use gpui::{Bounds, WindowBounds, WindowKind, WindowOptions, point, size};
-/// A 384pt conversation plus the 56pt Mono rail beside it.
+/// A 384pt conversation plus the 56pt Sailor rail beside it.
 const WIDTH: f32 = 440.;
 const HEIGHT: f32 = 560.;
 const MARGIN: f32 = 12.;
 struct Floating {
-    owner: Entity<Monos>,
+    owner: Entity<Crew>,
     selected: String,
     /// Hidden panels are kept for reuse; only a shown one owns its chat.
     shown: bool,
-    /// The Mono whose composer last received focus here.
+    /// The Sailor whose composer last received focus here.
     focused: Option<String>,
     _observe: Subscription,
 }
@@ -46,7 +46,7 @@ fn status_label(state: &str) -> &'static str {
         _ => "Idle",
     }
 }
-/// MonoStatusDot and MonoStatus's dot: accent when it needs you, the Mono's
+/// MonoStatusDot and MonoStatus's dot: accent when it needs you, the Sailor's
 /// color while it works, grey at rest.
 fn status_fill(state: &str, color: u32) -> gpui::Hsla {
     match state {
@@ -82,7 +82,7 @@ impl Floating {
         hide(window);
         self.owner.update(cx, |_, cx| cx.notify());
     }
-    fn rail(&self, roster: Vec<Mono>, cx: &mut Context<Self>) -> impl IntoElement {
+    fn rail(&self, roster: Vec<Sailor>, cx: &mut Context<Self>) -> impl IntoElement {
         let owner = self.owner.read(cx);
         let states: HashMap<String, String> = roster
             .iter()
@@ -98,7 +98,7 @@ impl Floating {
         div()
             .id("floating-mono-rail")
             .role(Role::Navigation)
-            .aria_label("Monos")
+            .aria_label("Crew")
             .w(px(56.))
             .h_full()
             .flex_shrink_0()
@@ -214,7 +214,7 @@ impl Floating {
     }
     fn header(
         &self,
-        mono: &Mono,
+        mono: &Sailor,
         state: &str,
         busy: bool,
         cx: &mut Context<Self>,
@@ -404,7 +404,7 @@ impl gpui::Render for Floating {
             )
     }
 }
-impl Monos {
+impl Crew {
     pub(crate) fn visible_idle_sessions(&self, cx: &App) -> Vec<i64> {
         let mut ids = self
             .chat()
@@ -422,7 +422,7 @@ impl Monos {
         }
         ids
     }
-    /// A shown floating panel owns this Mono's chat. A conversation measures
+    /// A shown floating panel owns this Sailor's chat. A conversation measures
     /// one viewport, so drawing it in two windows at once makes both relayout
     /// against each other every frame.
     pub(super) fn floating_shows(&self, id: &str, cx: &App) -> bool {
@@ -434,7 +434,7 @@ impl Monos {
         })
     }
     /// Stands in for a chat that a floating panel is showing.
-    pub(super) fn floating_placeholder(&self, mono: &Mono, cx: &mut Context<Self>) -> AnyElement {
+    pub(super) fn floating_placeholder(&self, mono: &Sailor, cx: &mut Context<Self>) -> AnyElement {
         let id = mono.id.clone();
         div()
             .flex_1()
@@ -468,7 +468,7 @@ impl Monos {
             )
             .into_any_element()
     }
-    /// Hide every panel showing this Mono, so the workspace can draw it.
+    /// Hide every panel showing this Sailor, so the workspace can draw it.
     pub(super) fn hide_floating(&mut self, id: &str, cx: &mut Context<Self>) {
         for window in self.floating.clone() {
             if let Some(window) = window.downcast::<Floating>() {
@@ -483,7 +483,7 @@ impl Monos {
         }
         cx.notify();
     }
-    /// Tauri's floating `create`: add a Mono without opening it in the
+    /// Tauri's floating `create`: add a Sailor without opening it in the
     /// workspace, so the panel that asked can show it.
     pub(super) fn create_floating(
         &mut self,
@@ -501,7 +501,7 @@ impl Monos {
             return;
         }
         self.ensure_chat(&id, cx);
-        // Bring back the panel already on this Mono, else reuse a hidden one.
+        // Bring back the panel already on this Sailor, else reuse a hidden one.
         let mut hidden = None;
         let mut shown = 0;
         for existing in &self.floating {

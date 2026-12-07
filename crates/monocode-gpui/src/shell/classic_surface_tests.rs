@@ -9,7 +9,7 @@ enum Surface {
     Notes,
     Automations,
     Search,
-    Mono,
+    Sailor,
 }
 
 impl Surface {
@@ -27,13 +27,13 @@ impl Surface {
                 shell.open_automations(window, cx);
             }
             Self::Search => shell.open_app_search(window, cx),
-            Self::Mono => {
+            Self::Sailor => {
                 let project = shell.workspace.project.clone();
                 let session = shell.workspace.active;
                 shell.mono_manager().update(cx, |monos, cx| {
                     let id = monos.roster.create(vec![project]).id.clone();
                     let mono = monos.roster.get_mut(&id).unwrap();
-                    mono.name = "Parity Mono".into();
+                    mono.name = "Parity Sailor".into();
                     mono.session_id = session;
                     monos.open(&id, window, cx);
                 });
@@ -46,15 +46,15 @@ impl Surface {
             Self::Inbox | Self::Notes | Self::Automations => shell.close_app_view(window, cx),
             Self::Search => shell.close_app_search(window, cx),
             // Returning to a conversation is the same route used by the
-            // original project rail and by opening a Mono's launched session.
-            Self::Mono => shell.open(session, window, cx),
+            // original project rail and by opening a Sailor's launched session.
+            Self::Sailor => shell.open(session, window, cx),
         }
     }
 
     fn header(self) -> &'static str {
         match self {
             Self::Search => "app-search-header",
-            Self::Mono => "classic-mono-title",
+            Self::Sailor => "classic-mono-title",
             _ => "classic-app-surface-header",
         }
     }
@@ -62,7 +62,7 @@ impl Surface {
     fn icon_left(self, visual: &mut VisualTestContext) -> Pixels {
         let (label, offset) = match self {
             Self::Search => ("app-search-field", 22.),
-            Self::Mono => ("original-mono-name", 24.),
+            Self::Sailor => ("original-mono-name", 24.),
             _ => ("classic-app-surface-title", 22.),
         };
         visual.debug_bounds(label).unwrap().left() - px(offset)
@@ -195,7 +195,7 @@ fn original_collapsed_picker_selects_monos_and_projects_with_search_and_keyboard
                 shell
                     .visible_tabs(cx)
                     .iter()
-                    .all(|tab| !matches!(tab, TitleTab::Mono { .. }))
+                    .all(|tab| !matches!(tab, TitleTab::Sailor { .. }))
             );
         })
         .unwrap();
@@ -320,7 +320,7 @@ fn original_app_surfaces_search_uses_search_field_header_and_restores_sessions(
 
 #[gpui::test]
 fn original_app_surfaces_mono_uses_identity_header_and_restores_sessions(cx: &mut TestAppContext) {
-    assert_original_surface(Surface::Mono, cx);
+    assert_original_surface(Surface::Sailor, cx);
 }
 
 #[gpui::test]
@@ -331,7 +331,7 @@ fn original_app_surfaces_mono_overview_and_rail_back_use_original_controls(
     let visual = &mut VisualTestContext::from_window(window.into(), cx);
     window
         .update(visual, |shell, window, cx| {
-            Surface::Mono.open(shell, window, cx)
+            Surface::Sailor.open(shell, window, cx)
         })
         .unwrap();
     visual.run_until_parked();
@@ -372,7 +372,7 @@ fn original_app_surfaces_mono_overview_and_rail_back_use_original_controls(
     window
         .read_with(visual, |shell, cx| {
             assert!(!shell.workspace.right_panel_open);
-            assert!(shell.mono_active(cx), "hiding overview keeps the Mono open");
+            assert!(shell.mono_active(cx), "hiding overview keeps the Sailor open");
         })
         .unwrap();
 
@@ -404,7 +404,7 @@ fn project_clicks_leave_monos_in_original_layout(cx: &mut TestAppContext) {
             let target = window
                 .update(visual, |shell, window, cx| {
                     shell.select_project(path.into(), window, cx);
-                    Surface::Mono.open(shell, window, cx);
+                    Surface::Sailor.open(shell, window, cx);
                     let ix = shell
                         .workspace
                         .projects
@@ -424,7 +424,7 @@ fn project_clicks_leave_monos_in_original_layout(cx: &mut TestAppContext) {
             visual.run_until_parked();
             targets.push(target);
         }
-        // Visit both projects repeatedly after each has remembered a Mono.
+        // Visit both projects repeatedly after each has remembered a Sailor.
         // Exercise the real rail/space buttons, including a same-project click.
         for (path, project_selector, mono_selector, mono) in targets.iter().cycle().take(4) {
             for reopen in [true, false] {
@@ -438,7 +438,7 @@ fn project_clicks_leave_monos_in_original_layout(cx: &mut TestAppContext) {
                         assert_eq!(&shell.workspace.project, path);
                         assert!(
                             !shell.mono_active(cx),
-                            "original-layout project clicks leave the Mono (boxy={boxy})"
+                            "original-layout project clicks leave the Sailor (boxy={boxy})"
                         );
                         let session = shell.workspace.active.expect("the project shows a session");
                         assert_eq!(shell.session_metadata(session, cx).summary.cwd, *path);
@@ -471,7 +471,7 @@ fn new_layout_projects_restore_the_last_session_or_mono_tab(cx: &mut TestAppCont
                 .update(visual, |shell, window, cx| {
                     shell.select_project(path.into(), window, cx);
                     let session = shell.workspace.active.unwrap();
-                    Surface::Mono.open(shell, window, cx);
+                    Surface::Sailor.open(shell, window, cx);
                     let mono = shell.mono_manager().read(cx).active.clone().unwrap();
                     let ix = shell
                         .workspace
@@ -527,7 +527,7 @@ fn new_layout_projects_restore_the_last_session_or_mono_tab(cx: &mut TestAppCont
         click(stable(format!("mono-rail-{}", targets[0].2)), visual);
         assert_mono(0, visual);
         // Both same-project clicks and returning from another project restore
-        // a selected Mono in either new frame style.
+        // a selected Sailor in either new frame style.
         click(targets[0].0, visual);
         assert_mono(0, visual);
         click(targets[1].0, visual);
@@ -547,7 +547,7 @@ fn original_monos_leave_project_tabs_unchanged_and_close_as_surfaces(cx: &mut Te
             .update(visual, |shell, window, cx| {
                 let order = shell.workspace.title_order.clone();
                 let focus = shell.workspace.scope_focus.clone();
-                Surface::Mono.open(shell, window, cx);
+                Surface::Sailor.open(shell, window, cx);
                 let mono = shell.mono_manager().read(cx).active.clone().unwrap();
                 let ix = shell
                     .workspace
@@ -572,7 +572,7 @@ fn original_monos_leave_project_tabs_unchanged_and_close_as_surfaces(cx: &mut Te
                     shell
                         .visible_tabs(cx)
                         .iter()
-                        .all(|tab| !matches!(tab, TitleTab::Mono { .. }))
+                        .all(|tab| !matches!(tab, TitleTab::Sailor { .. }))
                 );
             })
             .unwrap();
@@ -615,7 +615,7 @@ fn original_monos_leave_project_tabs_unchanged_and_close_as_surfaces(cx: &mut Te
         visual.refresh().unwrap();
         assert!(
             visual.debug_bounds(mono_selector).is_some(),
-            "switching to either new layout gives the open Mono a tab"
+            "switching to either new layout gives the open Sailor a tab"
         );
     }
 }
@@ -627,7 +627,7 @@ fn original_layout_hides_saved_mono_tabs_until_returning_to_new_layout(cx: &mut 
         let visual = &mut VisualTestContext::from_window(window.into(), cx);
         window
             .update(visual, |shell, window, cx| {
-                Surface::Mono.open(shell, window, cx)
+                Surface::Sailor.open(shell, window, cx)
             })
             .unwrap();
         visual.run_until_parked();
@@ -692,7 +692,7 @@ fn original_app_surfaces_keep_icon_rail_and_remember_closed_sessions(cx: &mut Te
         Surface::Notes,
         Surface::Automations,
         Surface::Search,
-        Surface::Mono,
+        Surface::Sailor,
     ] {
         window
             .update(visual, |shell, window, cx| surface.open(shell, window, cx))
@@ -816,7 +816,7 @@ fn original_app_surfaces_leave_both_new_layout_styles_tabbed(cx: &mut TestAppCon
             Surface::Notes,
             Surface::Automations,
             Surface::Search,
-            Surface::Mono,
+            Surface::Sailor,
         ] {
             window
                 .update(visual, |shell, window, cx| surface.open(shell, window, cx))

@@ -1,4 +1,4 @@
-//! The React Mono habit schedule, claiming and run-history policy.
+//! The React Sailor habit schedule, claiming and run-history policy.
 use super::files;
 use chrono::{DateTime, Datelike, Duration, Local, Timelike};
 use serde::{Deserialize, Serialize};
@@ -236,7 +236,7 @@ pub fn update<T>(
         let mut habits = parse(file.text.as_deref())?;
         let result = change(&mut habits)?;
         if habits.len() > MAX {
-            return Err("At most 20 habits per Mono".into());
+            return Err("At most 20 habits per Sailor".into());
         }
         let text = serde_json::to_string_pretty(&habits).map_err(|e| e.to_string())? + "\n";
         match files::save(root, id, None, "habits.json", &text, Some(&file.hash)) {

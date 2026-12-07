@@ -250,7 +250,7 @@ export function mobileMessages(session: Session) {
     .map((block) => ({ id: block.id, role: block.role, text: block.text }));
 }
 /**
- * A session a Mono started, as its card shows it. One the desktop no longer
+ * A session a Sailor started, as its card shows it. One the desktop no longer
  * has open cannot be running, so it reads as done, as on the desktop.
  */
 function mobileLaunch(launch: MonoSpawnedSession, live: readonly Session[]) {
@@ -279,7 +279,7 @@ export async function mobileConversation(
     ? listMonos().find((mono) => mono.id === id.slice(5))
     : undefined;
   if (id.startsWith("mono:") && !mono)
-    throw new Error("Mono is no longer available");
+    throw new Error("Sailor is no longer available");
   const sessionId = mono ? mono.sessionId : id;
   const session = sessionId
     ? (live.find((session) => session.id === sessionId) ??

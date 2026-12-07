@@ -19,7 +19,7 @@ import {
 } from "../../features/monos/model/floatingMono";
 
 type Host = Omit<FloatingMonoHost, "create"> & {
-  /** Add a Mono to the roster and return its id. */
+  /** Add a Sailor to the roster and return its id. */
   create(): string;
 };
 
@@ -119,7 +119,7 @@ export function useFloatingMono(
       });
       return { monos, hosted, mascots: floatingMonoMenuMascots(monos) };
     };
-    // The native side only opens Monos it has heard of. This runs inside a
+    // The native side only opens Crew it has heard of. This runs inside a
     // drain, so it must not wait on the sync queue, which waits on the drain.
     const create = async (from: string) => {
       const to = current.current.host.create();

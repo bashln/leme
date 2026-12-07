@@ -42,7 +42,7 @@ function render(props: Partial<Parameters<typeof MonoRailSection>[0]> = {}) {
   return onCreate;
 }
 
-const intro = () => document.body.querySelector('[aria-label="Meet Monos"]');
+const intro = () => document.body.querySelector('[aria-label="Meet Crew"]');
 const button = (label: string) =>
   [...document.body.querySelectorAll("button")].find(
     (entry) => entry.textContent === label,
@@ -53,7 +53,7 @@ it("shows the intro card in place of the list while there is no mono", () => {
   expect(intro()).not.toBeNull();
   expect(container.querySelector('[aria-label="New mono"]')).toBeNull();
 
-  act(() => button("Create mono").click());
+  act(() => button("Create sailor").click());
   expect(onCreate).toHaveBeenCalledOnce();
 });
 

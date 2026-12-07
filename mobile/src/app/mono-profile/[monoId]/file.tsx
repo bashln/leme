@@ -25,8 +25,8 @@ const PLACEHOLDERS: Record<MonoFile, string> = {
   memory: "What it remembers between conversations",
 };
 
-// A Mono's soul or memory as Markdown, as the desktop's editor has them. It
-// saves over the text it opened, so a change the Mono made meanwhile is never
+// A Sailor's soul or memory as Markdown, as the desktop's editor has them. It
+// saves over the text it opened, so a change the Sailor made meanwhile is never
 // lost; Save keeps it, and leaving with changes saves them too.
 export default function MonoFileScreen() {
   const { monoId, file } = useLocalSearchParams<{

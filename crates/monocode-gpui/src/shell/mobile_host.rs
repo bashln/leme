@@ -56,7 +56,7 @@ pub(super) struct Mobile {
     /// Sessions whose current turn a phone started: their approvals,
     /// questions and finish are sent to it.
     started: HashSet<i64>,
-    /// The last message of each Mono conversation not open here, by its
+    /// The last message of each Sailor conversation not open here, by its
     /// session, with the update time it was read at: read again only once
     /// the conversation has changed.
     mono_previews: HashMap<i64, MonoPreview>,
@@ -87,7 +87,7 @@ struct GitJob {
 #[derive(Clone, PartialEq)]
 enum Target {
     Session(i64),
-    Mono(String),
+    Sailor(String),
 }
 
 /// A conversation read from disk, reused until the session opens on desktop.
@@ -97,13 +97,13 @@ struct Saved {
     rows: Vec<Row>,
     harness: String,
     cwd: String,
-    /// The store cursor for turns above `rows`: a long Mono loads only its
+    /// The store cursor for turns above `rows`: a long Sailor loads only its
     /// newest page.
     history: Option<i64>,
-    /// The Mono's name, so its saved turns are drawn as Mono turns, as they
+    /// The Sailor's name, so its saved turns are drawn as Sailor turns, as they
     /// are once its chat opens, and keep their heights when it does.
     mono: Option<String>,
-    /// The cards of the sessions the Mono started, as they stood on reading.
+    /// The cards of the sessions the Sailor started, as they stood on reading.
     launches: HashMap<i64, Value>,
 }
 
@@ -148,7 +148,7 @@ struct Snapshot<'a> {
     waiting: Option<&'static str>,
     mono: Option<String>,
     pending: Vec<turns::Pending>,
-    /// A Mono's launched sessions, as the phone's cards show them.
+    /// A Sailor's launched sessions, as the phone's cards show them.
     launches: &'a HashMap<i64, Value>,
     /// The question the agent waits on, as the phone's card shows it; null
     /// for none, as always for a saved conversation.
@@ -347,7 +347,7 @@ impl Shell {
 
     // MARK: catalog
 
-    /// Projects on the rail and those Monos work in.
+    /// Projects on the rail and those Crew work in.
     fn mobile_projects(&self, cx: &App) -> Vec<String> {
         let mut paths: Vec<String> = Vec::new();
         let monos = self
@@ -477,7 +477,7 @@ impl Shell {
             })
             .collect();
         let entries = self.mobile_catalog_sessions(&paths, cx);
-        let monos: Vec<(monocode_core::mono::Mono, Option<Value>)> = self
+        let monos: Vec<(monocode_core::mono::Sailor, Option<Value>)> = self
             .monos
             .as_ref()
             .map(|m| {
@@ -505,7 +505,7 @@ impl Shell {
                     .collect()
             })
             .unwrap_or_default();
-        // A Mono's conversation not open here still shows its last message
+        // A Sailor's conversation not open here still shows its last message
         // on the phone, read from its saved history.
         let saved_monos: Vec<(i64, Option<u64>)> = monos
             .iter()
@@ -601,11 +601,11 @@ impl Shell {
                 })
                 .collect();
             Ok::<_, String>((
-                // `monoTools`: this desktop answers the phone's Mono profile,
+                // `monoTools`: this desktop answers the phone's Sailor profile,
                 // editing, reset, delete and create; the older app doesn't,
                 // and its phones hide them. `push`: it notifies phones through
                 // Expo, so they no longer post their own alerts. `monoFiles`:
-                // it reads and saves a Mono's soul and memory for the phone.
+                // it reads and saves a Sailor's soul and memory for the phone.
                 json!({"projects": projects, "monos": monos, "sessions": sessions, "monoTools": true, "push": true, "monoFiles": true}),
                 ids,
                 previews,
@@ -633,8 +633,8 @@ impl Shell {
                 .monos
                 .as_ref()
                 .is_some_and(|m| m.read(cx).roster.get(mono).is_some())
-                .then(|| Target::Mono(mono.to_owned()))
-                .ok_or_else(|| "Mono is no longer available".into());
+                .then(|| Target::Sailor(mono.to_owned()))
+                .ok_or_else(|| "Sailor is no longer available".into());
         }
         let session = self
             .mobile
@@ -648,11 +648,11 @@ impl Shell {
         Ok(Target::Session(session))
     }
 
-    /// The sessions a Mono started, as the cards in its chat show them on the
+    /// The sessions a Sailor started, as the cards in its chat show them on the
     /// phone: the phone's IDs for each and the project it runs in, its title
     /// and how it stands. None for a session's own conversation.
     fn mobile_launches(&self, target: &Target, cx: &App) -> HashMap<i64, Value> {
-        let Target::Mono(mono) = target else {
+        let Target::Sailor(mono) = target else {
             return HashMap::new();
         };
         let Some(mono) = self
@@ -872,7 +872,7 @@ impl Shell {
             let ids = turns::turn_ids(&source);
             if older {
                 let (start, end, more) = watch::before(&ids, &before, limit)?;
-                // At the top of the loaded rows; a long Mono keeps the rest in
+                // At the top of the loaded rows; a long Sailor keeps the rest in
                 // the store.
                 if start == end
                     && let Some(cursor) = snapshot.history
@@ -933,7 +933,7 @@ impl Shell {
     ) {
         let (session, name) = match target {
             Target::Session(id) => (Some(*id), None),
-            Target::Mono(mono) => {
+            Target::Sailor(mono) => {
                 let found = self.monos.as_ref().and_then(|m| {
                     let mono = m.read(cx).roster.get(mono)?;
                     Some((mono.session_id, mono.label()))
@@ -981,7 +981,7 @@ impl Shell {
     ) -> Option<T> {
         let (view, mono) = match target {
             Target::Session(id) => (self.sessions.get(id)?.clone(), None),
-            Target::Mono(id) => {
+            Target::Sailor(id) => {
                 let manager = self.monos.as_ref()?.read(cx);
                 let name = manager.roster.get(id).map(|m| m.label());
                 (manager.open_chat(id)?, name)
@@ -1023,7 +1023,7 @@ impl Shell {
     ) -> Task<Result<Arc<Saved>, String>> {
         let (id, mono) = match target {
             Target::Session(id) => (Some(*id), None),
-            Target::Mono(mono) => {
+            Target::Sailor(mono) => {
                 let manager = self.monos.as_ref().map(|m| m.read(cx));
                 let found = manager.and_then(|m| m.roster.get(mono));
                 (found.and_then(|m| m.session_id), found.map(|m| m.label()))
@@ -1034,7 +1034,7 @@ impl Shell {
         let store = self.store.clone();
         cx.background_executor().spawn(async move {
             let Some(id) = id else {
-                // A Mono that has not talked yet.
+                // A Sailor that has not talked yet.
                 return Ok(Arc::new(Saved {
                     id: 0,
                     settings: Settings::default(),
@@ -1121,7 +1121,7 @@ impl Shell {
         };
         let view = match &watch.target {
             Target::Session(session) => self.sessions.get(session).cloned(),
-            Target::Mono(mono) => self.monos.as_ref().and_then(|m| m.read(cx).open_chat(mono)),
+            Target::Sailor(mono) => self.monos.as_ref().and_then(|m| m.read(cx).open_chat(mono)),
         };
         let Some(view) = view else {
             return;
@@ -1239,7 +1239,7 @@ impl Shell {
                         if limited {
                             let view = match target {
                                 Target::Session(session) => this.ensure_session(session, cx),
-                                Target::Mono(mono) => this
+                                Target::Sailor(mono) => this
                                     .monos
                                     .clone()
                                     .and_then(|m| m.update(cx, |m, cx| m.mobile_chat(&mono, cx))),
@@ -1334,7 +1334,7 @@ impl Shell {
                 }
                 Ok(reply)
             }
-            ("session.cancel", Target::Mono(mono)) => {
+            ("session.cancel", Target::Sailor(mono)) => {
                 if let Some(chat) = self.monos.as_ref().and_then(|m| m.read(cx).open_chat(mono)) {
                     chat.update(cx, |v, cx| v.stop_if_busy(cx));
                 }
@@ -1352,7 +1352,7 @@ impl Shell {
                 };
                 let view = match target {
                     Target::Session(id) => self.ensure_session(*id, cx),
-                    Target::Mono(mono) => self
+                    Target::Sailor(mono) => self
                         .monos
                         .clone()
                         .and_then(|m| m.update(cx, |m, cx| m.mobile_chat(mono, cx))),
@@ -1366,7 +1366,7 @@ impl Shell {
             ("session.configure", target) => {
                 let view = match target {
                     Target::Session(id) => self.ensure_session(*id, cx),
-                    Target::Mono(mono) => self
+                    Target::Sailor(mono) => self
                         .monos
                         .clone()
                         .and_then(|m| m.update(cx, |m, cx| m.mobile_chat(mono, cx))),
@@ -1428,7 +1428,7 @@ impl Shell {
             ("session.answerQuestion" | "session.keepQuestionOpen", target) => {
                 let view = match target {
                     Target::Session(id) => self.sessions.get(id).cloned(),
-                    Target::Mono(mono) => {
+                    Target::Sailor(mono) => {
                         self.monos.as_ref().and_then(|m| m.read(cx).open_chat(mono))
                     }
                 }
@@ -1444,10 +1444,10 @@ impl Shell {
                 })?;
                 Ok(reply)
             }
-            ("session.rename", Target::Mono(_)) => {
-                Err("A Mono's conversation can't be renamed".into())
+            ("session.rename", Target::Sailor(_)) => {
+                Err("A Sailor's conversation can't be renamed".into())
             }
-            ("session.archive" | "session.delete", Target::Mono(_)) => {
+            ("session.archive" | "session.delete", Target::Sailor(_)) => {
                 Err("This session can't be changed from the phone".into())
             }
             _ => Err("Unsupported mobile command".into()),
@@ -1483,10 +1483,10 @@ impl Shell {
                         this.mobile.started.insert(*id);
                         Ok(())
                     }
-                    Target::Mono(mono) => this
+                    Target::Sailor(mono) => this
                         .monos
                         .clone()
-                        .ok_or("Mono is no longer available")?
+                        .ok_or("Sailor is no longer available")?
                         .update(cx, |m, cx| {
                             m.mobile_send(
                                 mono,
@@ -1613,7 +1613,7 @@ impl Shell {
 
     // MARK: notifications
 
-    /// Sends a session's notice to paired phones: always a Mono's, and
+    /// Sends a session's notice to paired phones: always a Sailor's, and
     /// another's while a phone started its current turn, which its finish
     /// ends. Not while the desktop shows that session in front of the user.
     pub(super) fn notify_mobile(
@@ -1629,7 +1629,7 @@ impl Shell {
         } else {
             self.mobile.started.contains(&id)
         };
-        // A Mono's own chat, or one of its habit runs.
+        // A Sailor's own chat, or one of its habit runs.
         let mono = self.monos.as_ref().and_then(|monos| {
             let mono = monos.read(cx).notification_mono(id)?;
             Some((mono.id.clone(), mono.label(), mono.session_id != Some(id)))
@@ -1651,7 +1651,7 @@ impl Shell {
                     body
                 },
                 // A habit run's question is in its own session, not the
-                // Mono's chat: the phone opens it as it does a Mono's
+                // Sailor's chat: the phone opens it as it does a Sailor's
                 // sessions, in any project.
                 data: if habit && self.session_summaries.contains_key(&id) {
                     let mut data = self.mobile_notice_session(summary, cx);
@@ -1679,7 +1679,7 @@ impl Shell {
                 }
             }
         };
-        // A Mono's own messages are their own category; its questions and
+        // A Sailor's own messages are their own category; its questions and
         // approvals are like any agent's.
         let category = if self
             .monos
@@ -1720,7 +1720,7 @@ impl Shell {
         self.mobile.started.remove(&id);
     }
 
-    /// A Mono's report, posted to its chat on its own.
+    /// A Sailor's report, posted to its chat on its own.
     pub(super) fn notify_mobile_post(&mut self, session: i64, body: &str, cx: &mut Context<Self>) {
         if let Some(view) = self.notification_chat(session, cx) {
             let summary = view.read(cx).summary.clone();
@@ -1851,7 +1851,7 @@ impl Shell {
             Some(conversation) => self.mobile_target(&conversation, cx).and_then(|target| {
                 let view = match &target {
                     Target::Session(id) => self.sessions.get(id).cloned(),
-                    Target::Mono(mono) => {
+                    Target::Sailor(mono) => {
                         self.monos.as_ref().and_then(|m| m.read(cx).open_chat(mono))
                     }
                 };
@@ -1885,7 +1885,7 @@ impl Shell {
                             ))
                         }
                         // Not open here: what its saved conversation runs with.
-                        Target::Mono(mono) => {
+                        Target::Sailor(mono) => {
                             let id = self
                                 .monos
                                 .as_ref()
@@ -2018,7 +2018,7 @@ impl Shell {
 
     /// The desktop footer's usage windows for a provider's accounts, from the
     /// same cache; only an explicit refresh probes again.
-    /// A document a Mono wrote, for the phone's reader: only one a Mono's
+    /// A document a Sailor wrote, for the phone's reader: only one a Sailor's
     /// chat lists, read from the store when the roster has no body for it.
     fn mobile_document(&mut self, request: Request, cx: &mut Context<Self>) {
         let id = string(&request.params, "documentId").unwrap_or_default();
@@ -2062,11 +2062,11 @@ impl Shell {
         .detach();
     }
 
-    /// A Mono's details for the phone's profile, or a change to its look.
+    /// A Sailor's details for the phone's profile, or a change to its look.
     fn mobile_mono(&mut self, request: Request, cx: &mut Context<Self>) {
         let id = string(&request.params, "monoId").unwrap_or_default();
         let Some(monos) = self.monos.clone() else {
-            return request.reply(Err("Mono is no longer available".into()));
+            return request.reply(Err("Sailor is no longer available".into()));
         };
         let result = if request.method == "mono.create" {
             let result = monos.update(cx, |monos, cx| monos.mobile_create(cx));
@@ -2126,11 +2126,11 @@ impl Shell {
         request.reply(result);
     }
 
-    /// A Mono's soul or memory for the phone to read, or its edit to save.
+    /// A Sailor's soul or memory for the phone to read, or its edit to save.
     fn mobile_mono_file(&mut self, request: Request, cx: &mut Context<Self>) {
         let id = string(&request.params, "monoId").unwrap_or_default();
         let Some(monos) = self.monos.clone() else {
-            return request.reply(Err("Mono is no longer available".into()));
+            return request.reply(Err("Sailor is no longer available".into()));
         };
         let work = monos.update(cx, |monos, cx| monos.mobile_file(&id, &request.params, cx));
         cx.spawn(async move |_, _| request.reply(work.await))

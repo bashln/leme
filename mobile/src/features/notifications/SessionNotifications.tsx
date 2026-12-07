@@ -30,20 +30,20 @@ type Seen = Pick<SessionSummary, "busy" | "waiting">;
 type Data = { projectId: string; sessionId: string };
 /** Further and further apart, for a push token that didn't come. */
 const RETRY_MS = [5_000, 15_000, 45_000];
-/** Where a pushed notification opens: a session, or a Mono's chat. */
+/** Where a pushed notification opens: a session, or a Sailor's chat. */
 type Target = Partial<Data> & { monoId?: string };
 const SESSION_CHANNEL = "sessions";
 
 /**
  * Notifications for the desktop's sessions. A desktop that can sends them
  * by push, so they arrive with the app closed: for sessions the phone
- * started, and whatever a Mono says. The phone registers its push token and
+ * started, and whatever a Sailor says. The phone registers its push token and
  * the categories it turned off each time it connects.
  *
  * With the older desktop app, they are local, after its own: an agent that
  * finishes, or stops for an approval or a question, from the session list
  * as the phone polls it, so only while the app runs and is out of view.
- * Tapping one opens its session or Mono.
+ * Tapping one opens its session or Sailor.
  */
 export function SessionNotifications() {
   const connection = useConnection();
@@ -201,7 +201,7 @@ export function SessionNotifications() {
     }
   }, [connection.connected, connection.catalog, push]);
 
-  // A tap opens the session or Mono, the app's last one too if it launched it.
+  // A tap opens the session or Sailor, the app's last one too if it launched it.
   const response = Notifications.useLastNotificationResponse();
   useEffect(() => {
     if (response?.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER)
@@ -209,8 +209,8 @@ export function SessionNotifications() {
     const data = response.notification.request.content.data as
       Target | undefined;
     void Notifications.clearLastNotificationResponseAsync();
-    // A Mono's habit run names its session too: that opens as the sheet a
-    // Mono's sessions do, in whichever project, picked for the phone or not.
+    // A Sailor's habit run names its session too: that opens as the sheet a
+    // Sailor's sessions do, in whichever project, picked for the phone or not.
     if (data?.monoId && data.projectId && data.sessionId) {
       router.push({
         pathname: "/session",

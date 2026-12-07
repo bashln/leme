@@ -7,7 +7,7 @@ import {
 } from "../../projects/model/projectChatBackground";
 
 /**
- * A Mono's background is stored like a project's, under a key no project
+ * A Sailor's background is stored like a project's, under a key no project
  * folder has, so the project background dialog can edit it as is.
  */
 export function monoBackgroundKey(monoId: string): string {
@@ -15,7 +15,7 @@ export function monoBackgroundKey(monoId: string): string {
 }
 
 /**
- * How a Mono's chat shows its image: always the Haze, dimmed the same on an
+ * How a Sailor's chat shows its image: always the Haze, dimmed the same on an
  * empty chat as in a running one. Only the image is the user's choice.
  */
 export function monoChatBackground(
@@ -32,7 +32,7 @@ export function monoChatBackground(
   };
 }
 
-/** Forgets the image along with its Mono. */
+/** Forgets the image along with its Sailor. */
 export function removeMonoBackground(monoId: string): void {
   const key = monoBackgroundKey(monoId);
   if (!loadProjectChatBackgroundSettings(key)) return;

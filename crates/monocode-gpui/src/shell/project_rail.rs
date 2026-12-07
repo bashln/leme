@@ -12,7 +12,7 @@ const ICON_RAIL_WIDTH: f32 = 48.;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 enum ProjectRailRow {
-    Monos,
+    Crew,
     Heading(&'static str),
     Group(String),
     Project { path: String, grouped: bool },
@@ -81,9 +81,9 @@ impl ProjectRailList {
             );
             self.rows = rows;
         }
-        // The global Mono roster is one naturally sized item, not a project
+        // The global Sailor roster is one naturally sized item, not a project
         // card. Its row count can change without the project list changing.
-        if self.rows.first() == Some(&ProjectRailRow::Monos) {
+        if self.rows.first() == Some(&ProjectRailRow::Crew) {
             self.state.remeasure_items(0..1);
         }
     }
@@ -333,7 +333,7 @@ impl Shell {
     fn prepare_project_rail(&mut self, compact: bool) {
         let mut rows = Vec::new();
         if self.workspace.preferences.monos {
-            rows.push(ProjectRailRow::Monos);
+            rows.push(ProjectRailRow::Crew);
         }
         let projects = &self.workspace.projects;
         let pinned: Vec<_> = projects
@@ -417,7 +417,7 @@ impl Shell {
             Some(ProjectRailRow::Project { .. })
         );
         match row {
-            ProjectRailRow::Monos => self
+            ProjectRailRow::Crew => self
                 .monos
                 .clone()
                 .map(|m| m.update(cx, |m, cx| m.project_navigation_rail(compact, cx)))

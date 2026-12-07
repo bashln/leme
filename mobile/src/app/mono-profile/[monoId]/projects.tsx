@@ -10,7 +10,7 @@ import { useWorkspace } from "@/features/workspace/WorkspaceProvider";
 import { Icon } from "@/ui/Icon";
 import { radii, themedStyles, useColors } from "@/ui/theme";
 
-// Which projects a Mono works in: every project on the desktop, checked where
+// Which projects a Sailor works in: every project on the desktop, checked where
 // it's assigned. A tap assigns or unassigns it at once, as the desktop's
 // settings do; without the desktop there it can't be changed.
 export default function MonoProjectsScreen() {
@@ -51,7 +51,7 @@ export default function MonoProjectsScreen() {
       </View>
       <Text style={styles.note}>
         {offline
-          ? "Connect to your desktop to change this Mono's projects."
+          ? "Connect to your desktop to change this Sailor's projects."
           : `${mono.name} can start sessions and make changes in the projects checked here.`}
       </Text>
     </SettingsPage>

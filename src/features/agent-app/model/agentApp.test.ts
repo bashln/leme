@@ -125,7 +125,7 @@ function fixture() {
 
 describe("agent app commands", () => {
   it.each([undefined, true, false])(
-    "uses the Mono's sidebar preference for both submitted and draft sessions: %s",
+    "uses the Sailor's sidebar preference for both submitted and draft sessions: %s",
     async (showStartedSessionsInSidebar) => {
       const { source, host } = fixture();
       host.isMono = () => true;
@@ -158,7 +158,7 @@ describe("agent app commands", () => {
     expect(launch.sidebarHidden).toBeUndefined();
   });
 
-  it("uses the owning Mono's preference when a habit starts a session", async () => {
+  it("uses the owning Sailor's preference when a habit starts a session", async () => {
     const { source, host } = fixture();
     host.isHabitRun = () => true;
     host.monoOf = () => ({
@@ -176,7 +176,7 @@ describe("agent app commands", () => {
     );
   });
 
-  it("files a Mono's sessions into a folder named after it", async () => {
+  it("files a Sailor's sessions into a folder named after it", async () => {
     const { source, host } = fixture();
     host.isMono = () => true;
     host.monoOf = () => ({
@@ -199,7 +199,7 @@ describe("agent app commands", () => {
     ]);
   });
 
-  it("leaves a hidden Mono session out of its folder", async () => {
+  it("leaves a hidden Sailor session out of its folder", async () => {
     const { source, host } = fixture();
     host.isMono = () => true;
     host.monoOf = () => ({
@@ -248,7 +248,7 @@ describe("agent app commands", () => {
       }
     });
 
-    it("lets a Mono manage sessions in a selected assigned project", async () => {
+    it("lets a Sailor manage sessions in a selected assigned project", async () => {
       const { source, host } = fixture();
       source.cwd = "/home/user";
       host.isMono = (id) => id === source.id;
@@ -328,7 +328,7 @@ describe("agent app commands", () => {
       expect(host.remove).not.toHaveBeenCalled();
     });
 
-    it("does not manage Mono chats, habit runs or orchestration workers", async () => {
+    it("does not manage Sailor chats, habit runs or orchestration workers", async () => {
       const { source, host } = fixture();
       host.isMono = () => true;
       await expect(
@@ -383,7 +383,7 @@ describe("agent app commands", () => {
     });
   });
 
-  it("allows session inspection in a Mono's projects when its chat lives at home", () => {
+  it("allows session inspection in a Sailor's projects when its chat lives at home", () => {
     const { source } = fixture();
     source.cwd = "/home/user";
     const projects = ["/code/app", "/code/site"];
@@ -398,7 +398,7 @@ describe("agent app commands", () => {
     expect(canAccessAgentAppProject(source, "/code/app")).toBe(false);
   });
 
-  it.each([undefined, true])("reports completion of Mono launches with notifyOnComplete=%s", async (notifyOnComplete) => {
+  it.each([undefined, true])("reports completion of Sailor launches with notifyOnComplete=%s", async (notifyOnComplete) => {
     const { source, host } = fixture();
     host.isMono = (id) => id === source.id;
     expect(
@@ -437,7 +437,7 @@ describe("agent app commands", () => {
     );
   });
 
-  it("does not monitor a Mono's unsent draft by default", async () => {
+  it("does not monitor a Sailor's unsent draft by default", async () => {
     const { source, host } = fixture();
     host.isMono = (id) => id === source.id;
     const result = await handleAgentApp(
@@ -455,7 +455,7 @@ describe("agent app commands", () => {
     );
   });
 
-  it.each([false, true])("leaves non-Mono launches unmonitored when habitRun=%s", async (habitRun) => {
+  it.each([false, true])("leaves non-Sailor launches unmonitored when habitRun=%s", async (habitRun) => {
     const { source, host } = fixture();
     host.isHabitRun = () => habitRun;
     const result = await handleAgentApp(
@@ -472,7 +472,7 @@ describe("agent app commands", () => {
     );
   });
 
-  it("reports completion of a sent follow-up to its calling Mono", async () => {
+  it("reports completion of a sent follow-up to its calling Sailor", async () => {
     const { source, host } = fixture();
     host.isMono = (id) => id === source.id;
     expect(
@@ -502,7 +502,7 @@ describe("agent app commands", () => {
     { reveal: true, notifyOnComplete: true },
     { reveal: true, draft: true },
     { reveal: true, placement: "right", besideSessionId: "other" },
-  ])("keeps Mono-launched sessions in the background for %j", async (options) => {
+  ])("keeps Sailor-launched sessions in the background for %j", async (options) => {
     const { source, host } = fixture();
     host.isMono = (id) => id === source.id;
     await handleAgentApp(
@@ -567,7 +567,7 @@ describe("agent app commands", () => {
           { ...input, notifyOnComplete: true },
           host,
         ),
-      ).rejects.toThrow("only available in a Mono");
+      ).rejects.toThrow("only available in a Sailor");
       expect(host.start).not.toHaveBeenCalled();
       expect(host.send).not.toHaveBeenCalled();
       await handleAgentApp(
@@ -599,10 +599,10 @@ describe("agent app commands", () => {
     expect(host.start).not.toHaveBeenCalled();
   });
 
-  it("lets a Mono page its own chat without requiring a project", async () => {
+  it("lets a Sailor page its own chat without requiring a project", async () => {
     const { source, host } = fixture();
     host.isMono = (id) => id === source.id;
-    host.readConversation = vi.fn(async () => ({ sessionId: source.id, title: "Mono", busy: false, hasDraft: false, turns: [], nextBefore: "older" }));
+    host.readConversation = vi.fn(async () => ({ sessionId: source.id, title: "Sailor", busy: false, hasDraft: false, turns: [], nextBefore: "older" }));
     const options = { before: "cursor", limit: 3, maxChars: 1200 };
     expect(await handleAgentApp(source, "own-chat", "sessions.read", { sessionId: source.id, ...options }, host)).toMatchObject({ nextBefore: "older" });
     expect(host.readConversation).toHaveBeenCalledWith(source, options);
@@ -868,7 +868,7 @@ describe("agent app commands", () => {
     expect(launch.worktreeCwd).toBe(expectedWorktree);
   });
 
-  it("validates an explicit worktree in the Mono's selected project", async () => {
+  it("validates an explicit worktree in the Sailor's selected project", async () => {
     const { source, host } = fixture();
     source.worktreeCwd = "/tmp/project-worktrees/source";
     host.isMono = () => true;
@@ -1325,7 +1325,7 @@ describe("agent app commands", () => {
     expect(host.saveArtifact).toHaveBeenCalledTimes(1);
   });
 
-  it("restricts artifact actions to Monos and lists only document metadata", async () => {
+  it("restricts artifact actions to Crew and lists only document metadata", async () => {
     const { source, host } = fixture();
     await expect(
       handleAgentApp(
@@ -1335,7 +1335,7 @@ describe("agent app commands", () => {
         { body: "Report" },
         host,
       ),
-    ).rejects.toThrow("Only a Mono");
+    ).rejects.toThrow("Only a Sailor");
     host.isMono = () => true;
     host.artifact = vi.fn(async () => artifact);
     host.artifacts = vi.fn(async () => [{ ...artifact, id: "artifact-1" }]);

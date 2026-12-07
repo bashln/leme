@@ -67,7 +67,7 @@ pub(crate) struct LaunchView {
     pub harness: String,
     pub cwd: String,
 }
-/// A message the Mono has not taken yet, shown where it will land.
+/// A message the Sailor has not taken yet, shown where it will land.
 #[derive(Clone, PartialEq)]
 pub(crate) struct PendingMessage {
     pub id: String,
@@ -145,7 +145,7 @@ enum Body {
     RemotePlan(crate::conversation::remote_plans::Plan),
     SavedDraft,
     Markdown(Arc<MarkdownRow>),
-    /// A dithered break between text replies in one Mono turn.
+    /// A dithered break between text replies in one Sailor turn.
     MonoDivider,
     Visual(Arc<monocode_core::visual::VisualDocument>),
     Plain(SharedString),
@@ -246,7 +246,7 @@ const SPRING_FRAME: f32 = 1000. / 60.;
 /// Row motion redraws the whole transcript, so it runs at no more than 60fps
 /// even on 120Hz displays; the slack keeps a 60Hz display at its full rate.
 const MOTION_FRAME: std::time::Duration = std::time::Duration::from_millis(15);
-/// Mono replies can appear together; keep their glide below 1080px/second.
+/// Sailor replies can appear together; keep their glide below 1080px/second.
 const CHAT_FOLLOW_MAX_SPEED: f32 = 18.;
 /// Steady frames only measure the tail. A large reveal measures its full
 /// new distance once before handing over to this bounded window.
@@ -425,7 +425,7 @@ pub(crate) fn run_launches(
     found
 }
 
-/// Whether the Mono has said something the user can read in `from..to`: the
+/// Whether the Sailor has said something the user can read in `from..to`: the
 /// opening sentence of any run there. A message the user sends after it reads
 /// as the next line of the chat, not as part of the prompt above.
 pub(crate) fn mono_spoke(source: &[Row], from: usize, to: usize) -> bool {
@@ -685,7 +685,7 @@ pub(crate) struct TranscriptView {
     prepared_parsers: HashMap<usize, MarkdownParser>,
     mono: bool,
     mono_groups: std::cell::RefCell<HashMap<usize, usize>>,
-    /// The Mono's mascot, colour and name, which sign its turns.
+    /// The Sailor's mascot, colour and name, which sign its turns.
     mono_look: Option<(String, u32, SharedString)>,
     /// The turn whose actions show, and since when, as `.turn-actions-hover`.
     hovered_turn: Option<(usize, Instant)>,
@@ -699,7 +699,7 @@ pub(crate) struct TranscriptView {
     hover_rows: HashMap<(usize, usize), usize>,
     /// Messages entering the chat, by source start, as useBottomChatMotion.
     entrances: HashMap<usize, Instant>,
-    /// The emoji a Mono answered a prompt with, by the prompt's start.
+    /// The emoji a Sailor answered a prompt with, by the prompt's start.
     reactions: HashMap<usize, (String, Option<Instant>)>,
     follow: Follow,
     /// monoPendingTranscriptBlocks: queued messages, after the transcript.
@@ -1175,7 +1175,7 @@ impl TranscriptView {
             })
             .into_any_element()
     }
-    /// The Mono signs its turn with its mascot and name, beside a live ticker.
+    /// The Sailor signs its turn with its mascot and name, beside a live ticker.
     fn mono_turn_header(&self, turn: usize, cx: &mut Context<Self>) -> gpui::AnyElement {
         // Completion runs share the original turn's header.
         let label = self
@@ -1227,7 +1227,7 @@ impl TranscriptView {
         let Some((mascot, color, name)) = self.mono_look.clone() else {
             return div().into_any_element();
         };
-        // As a model's "Worked for" line: the Mono's mascot on a tile, then
+        // As a model's "Worked for" line: the Sailor's mascot on a tile, then
         // its name.
         let pill = div()
             .debug_selector(|| "mono-signature-pill".into())
@@ -1794,7 +1794,7 @@ impl TranscriptView {
                 .get(&turn)
                 .and_then(|info| info.joined_turn)
                 // A steer stays beside the prompt it joins only until the
-                // Mono has replied in words; after that, the chat reads in order.
+                // Sailor has replied in words; after that, the chat reads in order.
                 .filter(|&root| {
                     root < turn && !mono_spoke(&self.source, root, prompt_start(&self.source, turn))
                 })
@@ -1835,7 +1835,7 @@ impl TranscriptView {
         let internal = turn > 0 && self.source[turn - 1].role == "mono-system";
         // A direct reply keeps its opening sentence for the conversation.
         // Notification runs keep all commentary in activity and show only
-        // their final message. Every Mono message appears whole.
+        // their final message. Every Sailor message appears whole.
         let start = self.source[..=at]
             .iter()
             .rposition(|r| r.first)
@@ -1866,7 +1866,7 @@ impl TranscriptView {
             self.launches.contains_key(&id)
         })
     }
-    /// The live state of the sessions this Mono launched, for their cards.
+    /// The live state of the sessions this Sailor launched, for their cards.
     pub(crate) fn set_launches(
         &mut self,
         launches: HashMap<i64, LaunchView>,
@@ -2651,7 +2651,7 @@ impl TranscriptView {
         if self.streaming == streaming {
             return;
         }
-        // What the user already reads while the Mono works, such as its
+        // What the user already reads while the Sailor works, such as its
         // opening sentence, must not enter again when the run settles.
         let shown: HashSet<usize> = if self.mono && !streaming {
             let run = self
@@ -2719,7 +2719,7 @@ impl TranscriptView {
             }
         }
         if !streaming && self.mono && self.visible && !cx.reduce_motion() {
-            // The reply a Mono kept in its trail while it worked appears now.
+            // The reply a Sailor kept in its trail while it worked appears now.
             let now = Instant::now();
             let run = self
                 .source
@@ -3306,7 +3306,7 @@ impl TranscriptView {
                         && self.source[i].first
                         && self.answer_visible(i)
                 });
-                // A Mono's work stays in its activity panel, never folded inline.
+                // A Sailor's work stays in its activity panel, never folded inline.
                 has_work = !self.mono
                     && final_answer.is_some_and(|answer| {
                         self.source[turn..answer].iter().any(|r| r.role == "tool")
@@ -4769,7 +4769,7 @@ impl TranscriptView {
         let nested_phase = row.in_phase();
         let thought_header = matches!(row.body, Body::Reasoning);
         let attachments = message.attachments.clone();
-        // A Mono's chat shows sent images above the bubble, like photos in a
+        // A Sailor's chat shows sent images above the bubble, like photos in a
         // messaging app; only other files stay inside it.
         let (photos, bubble_files) = if user && first && self.mono {
             attachments::split_photos(&attachments)
@@ -4874,7 +4874,7 @@ impl TranscriptView {
             Body::MonoDivider => mono_divider::render(),
             Body::Pending(_) | Body::Launch(_) | Body::SavedDraft => div().into_any_element(),
             Body::Actions { turn, complete } => {
-                // Tighten only a visible Mono reply followed by a user bubble;
+                // Tighten only a visible Sailor reply followed by a user bubble;
                 // stacked user messages keep their existing spacing.
                 let before_user = self.mono
                     && ix > 0
@@ -5248,7 +5248,7 @@ impl TranscriptView {
                     && attachments.is_empty()
                     && is_emoji_only(&text) =>
             {
-                // In a Mono's chat a few emoji stand alone: no bubble or actions.
+                // In a Sailor's chat a few emoji stand alone: no bubble or actions.
                 div()
                     .relative()
                     .text_size(px(60.))
@@ -6988,12 +6988,12 @@ mod scroll_tests {
             view.patch(7, vec![row("assistant", "Working on it")], cx);
             assert!(
                 view.mono_prose_hidden(7),
-                "a Mono message appears whole, not while it streams"
+                "a Sailor message appears whole, not while it streams"
             );
             view.patch(8, vec![row("tool", &start)], cx);
             assert!(
                 !view.mono_prose_hidden(7),
-                "the finished opening sentence shows while the Mono works"
+                "the finished opening sentence shows while the Sailor works"
             );
             view.set_pending(
                 vec![PendingMessage {
@@ -7017,7 +7017,7 @@ mod scroll_tests {
                 .unwrap();
             assert!(
                 pending > header,
-                "a message queued after the Mono spoke follows its words"
+                "a message queued after the Sailor spoke follows its words"
             );
         });
     }
@@ -7164,7 +7164,7 @@ mod scroll_tests {
                 assert!(view.entrances.is_empty(), "history must not slide in");
                 assert!(
                     bubble_top(w) > 400.,
-                    "a short Mono chat sits at the bottom, like justify-end"
+                    "a short Sailor chat sits at the bottom, like justify-end"
                 );
             })
             .unwrap();

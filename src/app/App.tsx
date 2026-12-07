@@ -1053,7 +1053,7 @@ function filesInWorkspaceTabs(tabs: readonly WorkspaceTab[]): FilePaneTab[] {
   ]);
 }
 
-/** Stable empty tab list for the title bar while a Mono is in full view. */
+/** Stable empty tab list for the title bar while a Sailor is in full view. */
 const NO_TITLE_TABS: [] = [];
 
 /** Native sheet. `window.confirm` is swallowed when a macOS menu accelerator fires. */
@@ -1170,7 +1170,7 @@ function Workspace({
     () => windowTransfer?.activeTabId ?? resumed?.activeTabId ?? seed.tab.id,
   );
   const [monoViewId, setMonoViewId] = useState<string | null>(null);
-  // A Mono opens with its overview beside the chat until it is hidden.
+  // A Sailor opens with its overview beside the chat until it is hidden.
   const [monoOverviewOpen, setMonoOverviewOpen] = useState(true);
   const [monoOverviewTab, setMonoOverviewTab] =
     useState<MonoOverviewTab>("sessions");
@@ -1178,7 +1178,7 @@ function Workspace({
   monoOverviewOpenRef.current = monoOverviewOpen;
   const monoOverviewTabRef = useRef(monoOverviewTab);
   monoOverviewTabRef.current = monoOverviewTab;
-  // The Mono whose settings dialog is open; another Mono's view closes it.
+  // The Sailor whose settings dialog is open; another Sailor's view closes it.
   const [monoSettingsFor, setMonoSettingsFor] = useState<string | null>(null);
   // A document opened from the chat shows on the overview's Documents tab,
   // the same page the tab opens it on.
@@ -1223,7 +1223,7 @@ function Workspace({
     setMonoShownSession(null);
     setMonoOverviewDocument(null);
   }, [monoOverviewOpen]);
-  // Whether the shown session, rather than the Mono's chat, holds focus.
+  // Whether the shown session, rather than the Sailor's chat, holds focus.
   const [monoShownSessionFocused, setMonoShownSessionFocused] = useState(false);
   const shownMonoSessionId =
     monoViewId && monoOverviewOpen && monoShownSession
@@ -1313,7 +1313,7 @@ function Workspace({
   const [notesViewOpen, setNotesViewOpen] = useState(false);
   const [automationsViewOpen, setAutomationsViewOpen] = useState(false);
   const [openAppViews, setOpenAppViews] = useState<AppView[]>([]);
-  // Monos open as title tabs in the inset layout, by Mono id.
+  // Crew open as title tabs in the inset layout, by Sailor id.
   const [openMonoTabs, setOpenMonoTabs] = useState<string[]>([]);
   const [titleTabOrder, setTitleTabOrder] = useState(() =>
     tabs.map((tab) => tab.id),
@@ -1452,7 +1452,7 @@ function Workspace({
     () => true,
   );
   const monosSnap = useSyncExternalStore(subscribeMonos, monosSnapshot);
-  // A deleted Mono, or Monos turned off, drop their tabs.
+  // A deleted Sailor, or Crew turned off, drop their tabs.
   const shownMonoTabs = useMemo(
     () =>
       insetLayout && monosEnabled
@@ -1472,7 +1472,7 @@ function Workspace({
       ]),
     );
   }, [insetLayout, tabs, openAppViews, shownMonoTabs]);
-  /** A Mono hides the terminal, so reaching for one leaves it. */
+  /** A Sailor hides the terminal, so reaching for one leaves it. */
   const leaveCoveringMono = useCallback(() => {
     if (monoViewIdRef.current) closeMonoView();
   }, [closeMonoView]);
@@ -1678,7 +1678,7 @@ function Workspace({
   const foregroundSurfaceRef = useRef<{
     workspaceVisible: boolean;
     standaloneSessionId?: string;
-    /** A session shown beside the Mono's chat. */
+    /** A session shown beside the Sailor's chat. */
     sideSessionId?: string;
   }>({ workspaceVisible: true });
   foregroundSurfaceRef.current = {
@@ -1945,7 +1945,7 @@ function Workspace({
 
   useEffect(() => {
     let cancelled = false;
-    // Retain known existing Mono threads before hiding their original entries.
+    // Retain known existing Sailor threads before hiding their original entries.
     // Sending a turn uses the same migration lock, so it can safely overlap.
     void (async () => {
       for (const mono of listMonos()) {
@@ -1986,7 +1986,7 @@ function Workspace({
           }
         } catch (error) {
           // Keep the original context intact; the next native operation retries.
-          console.warn("Could not migrate saved Mono Codex context", error);
+          console.warn("Could not migrate saved Sailor Codex context", error);
         }
       }
     })();
@@ -2037,7 +2037,7 @@ function Workspace({
     ? sessions.find((session) => session.id === monoViewId)
     : undefined;
   const monoCovers = !!monoViewId;
-  // The open Mono's title tab, in the inset layout.
+  // The open Sailor's title tab, in the inset layout.
   const monoViewTabId = useMemo(() => {
     const monoId = monoViewId ? monoForSession(monoViewId)?.id : undefined;
     return monoId ? monoTabId(monoId) : undefined;
@@ -2110,7 +2110,7 @@ function Workspace({
   }, [activeSkillCwd, active?.id, active?.harness]);
 
   const activeFile = activeTab ? focusedFileTab(activeTab) : undefined;
-  // A Mono belongs to no project, so its view keeps the project in place.
+  // A Sailor belongs to no project, so its view keeps the project in place.
   const sidebarCwd =
     activeFile?.projectCwd ?? activeFile?.cwd ?? active?.cwd ?? projectCwd;
   const sidebarCwdRef = useRef(sidebarCwd);
@@ -2234,7 +2234,7 @@ function Workspace({
   }, [activeHarness]);
 
   // The footer's usage follows what is in view: under the inset layout a
-  // Mono's tab keeps the footer, which then reads the Mono's model.
+  // Sailor's tab keeps the footer, which then reads the Sailor's model.
   const usageSource =
     insetLayout && monoViewSession ? monoViewSession : active;
   const usageProviders = useMemo(() => {
@@ -2346,7 +2346,7 @@ function Workspace({
   activeSessionIdRef.current = activeSessionId;
 
   // Sessions that belong in the UI: a habit's hidden run is not one of them,
-  // and asks through its Mono's chat rather than on its own.
+  // and asks through its Sailor's chat rather than on its own.
   const promptableSessions = useMemo(
     () => sessions.filter((session) => !session.ephemeral),
     [sessions],
@@ -2370,7 +2370,7 @@ function Workspace({
     // The roster is read through its snapshot.
     [monosSnap],
   );
-  // How many replies each Mono has that the user has not read, for the rail.
+  // How many replies each Sailor has that the user has not read, for the rail.
   const monoReplies = useUnseenReplyCounts(
     monoSessionIds,
     busySessionIds,
@@ -3565,7 +3565,7 @@ function Workspace({
         const close = () => {
           setTabs(next);
           // View tabs still need a valid workspace to return to underneath;
-          // a Mono's opens over it, so it moves there without revealing it.
+          // a Sailor's opens over it, so it moves there without revealing it.
           if (nextActiveTabId) {
             if (nextId && monoForTab(nextId)) {
               setActiveTabIdState(nextActiveTabId);
@@ -4259,7 +4259,7 @@ function Workspace({
 
   const onCloseTitleTab = useCallback(
     (id: string) => {
-      // The inset layout shows a Mono as its own tab, which closing another
+      // The inset layout shows a Sailor as its own tab, which closing another
       // tab leaves alone.
       if (!insetLayoutRef.current) closeMonoView();
       const closePlan = planWorkspaceTabClose({
@@ -4404,9 +4404,9 @@ function Workspace({
         setComposerFocused(true);
         return;
       }
-      // Over the Mono, only its sidebar holds panes outside the workspace: a
+      // Over the Sailor, only its sidebar holds panes outside the workspace: a
       // launched session sliding away as another opens. Its late focus must
-      // not close the Mono and send that session to its project.
+      // not close the Sailor and send that session to its project.
       if (
         monoViewIdRef.current &&
         !tabsRef.current.some((tab) => leafIds(tab.layout).includes(paneId))
@@ -4495,7 +4495,7 @@ function Workspace({
     [activeTabId],
   );
 
-  // A Mono view covers the workspace, so its session changes open on the
+  // A Sailor view covers the workspace, so its session changes open on the
   // overview's Changes tab instead of in a project tab hidden behind it.
   const openMonoChanges = useCallback((request: MonoChangesRequest) => {
     setMonoShownSession(null);
@@ -5055,10 +5055,10 @@ function Workspace({
     setComposerFocused(true);
   }, [inboxAskPortal, inboxViewOpen]);
 
-  /** The last Mono opened, which the shortcut brings back. */
+  /** The last Sailor opened, which the shortcut brings back. */
   const lastMonoIdRef = useRef<string | undefined>(undefined);
 
-  /** A Mono's conversation is a view over the existing workspace tabs. */
+  /** A Sailor's conversation is a view over the existing workspace tabs. */
   const onOpenMono = useCallback(
     async (monoId: string) => {
       setMonoActivity(null);
@@ -5075,8 +5075,8 @@ function Workspace({
         },
       });
       if (!session || request !== monoViewRequest.current) return;
-      // What the last Mono had open over its overview is its own; another
-      // Mono opens on its list.
+      // What the last Sailor had open over its overview is its own; another
+      // Sailor opens on its list.
       if (monoViewIdRef.current !== session.id) {
         setMonoShownSession(null);
         setMonoShownSessionFocused(false);
@@ -5084,7 +5084,7 @@ function Workspace({
       }
       monoViewIdRef.current = session.id;
       saveOpenMono(monoId);
-      // App views close with the Mono's arrival, not before the await, so
+      // App views close with the Sailor's arrival, not before the await, so
       // the workspace tab never shows between them.
       setSearchViewOpen(false);
       setInboxViewOpen(false);
@@ -5103,7 +5103,7 @@ function Workspace({
     [ensureOpenSession, workspaceNavigation.cancel],
   );
 
-  // A Mono open when the app last closed opens again; a moved window keeps
+  // A Sailor open when the app last closed opens again; a moved window keeps
   // what it carried.
   const reopenedMono = useRef(false);
   useEffect(() => {
@@ -5115,7 +5115,7 @@ function Workspace({
     else if (monoId) saveOpenMono(undefined);
   }, [monosEnabled, onOpenMono, windowTransfer]);
 
-  /** The shortcut opens the last Mono, or the first on the rail. */
+  /** The shortcut opens the last Sailor, or the first on the rail. */
   const onToggleMono = useCallback(() => {
     if (monoViewIdRef.current) {
       closeMonoView();
@@ -5129,7 +5129,7 @@ function Workspace({
     if (monoId) void onOpenMono(monoId);
   }, [closeMonoView, monosEnabled, onOpenMono]);
 
-  /** A new Mono opens straight away, ready to be told what it works on. */
+  /** A new Sailor opens straight away, ready to be told what it works on. */
   const onCreateMono = useCallback((projects?: readonly string[]) => {
     const monoId = createMono(projects).id;
     setMonoSettingsFor(monoId);
@@ -5142,7 +5142,7 @@ function Workspace({
         (session) => session.id === sessionId,
       );
       if (!current || !isMonoSession(sessionId))
-        throw new Error("This Mono's conversation is no longer available.");
+        throw new Error("This Sailor's conversation is no longer available.");
       if (removingSessionIds.current.has(sessionId))
         throw new Error("This conversation is already being reset.");
 
@@ -5272,7 +5272,7 @@ function Workspace({
 
   // A launched session opens over the overview, where it can be followed,
   // answered or stopped without leaving the chat. Back lands on every session
-  // the Mono started; opening the one already shown hides it again.
+  // the Sailor started; opening the one already shown hides it again.
   const showMonoLaunchedSession = useCallback(
     async (monoSessionId: string, launchedId: string) => {
       if (shownMonoSessionIdRef.current === launchedId) {
@@ -6067,7 +6067,7 @@ function Workspace({
     [onRemoveHistorySession],
   );
 
-  /** Deletes the Mono's conversation, then the Mono. Its files stay on disk. */
+  /** Deletes the Sailor's conversation, then the Sailor. Its files stay on disk. */
   const onDeleteMono = useCallback(
     async (monoId: string) => {
       const mono = findMono(monoId);
@@ -7345,7 +7345,7 @@ function Workspace({
         flushHarnessEvents();
         return false;
       }
-      // The Mono has app access in every turn, without the command.
+      // The Sailor has app access in every turn, without the command.
       const mono = isMonoSession(sessionId);
       const queuedMonoMessage =
         mono && options?.queuedMessageId
@@ -7374,7 +7374,7 @@ function Workspace({
 
       const pendingSwitch = pendingComposerSwitch(current);
 
-      // A Mono accepts consecutive messages before its provider is connected.
+      // A Sailor accepts consecutive messages before its provider is connected.
       // The pending head is delivered once ready; later messages cannot overtake it.
       if (
         mono &&
@@ -7509,7 +7509,7 @@ function Workspace({
               // behind it, so hand it to the agent now.
               current.backgroundTasks?.length
               ? "steer"
-              : // Messaging a Mono mid-reply is like texting a friend twice:
+              : // Messaging a Sailor mid-reply is like texting a friend twice:
                 // it reads the new message now, or right after if it can't.
                 mono
                 ? steerable
@@ -7671,7 +7671,7 @@ function Workspace({
         });
       }
 
-      // A Mono's chat never ends, but the provider session behind it does:
+      // A Sailor's chat never ends, but the provider session behind it does:
       // once it fills most of the model's context window, this turn starts
       // a fresh one, briefed on where the conversation was.
       const monoRotationReason =
@@ -8383,7 +8383,7 @@ function Workspace({
           if (monoRotation) {
             appContext.push(monoRotation.brief(sessionId));
           }
-          // Habit posts land in the chat outside any turn, so the Mono's
+          // Habit posts land in the chat outside any turn, so the Sailor's
           // session has not seen them; the next message carries them once.
           const habitPosts = mono ? unseenHabitPosts(current.blocks) : [];
           if (habitPosts.length) {
@@ -8403,7 +8403,7 @@ function Workspace({
               `<monocode_app>\n${handAgent ? "App access is always enabled in this thread." : "The user's Operator command enables app access in this thread, including later turns without the command."} You can start sessions, list and create project worktrees, choose a new session's checkout, read, continue, stop, archive or delete other project sessions, save unsent drafts, organize session folders, and read or write saved notes through its local CLI. Run \`${cli} --help\` when you need the exact commands and JSON fields. When reading another session, start with its latest two or three user/assistant exchanges. Request older exchanges with nextBefore or a larger excerpt only if needed. The CLI uses a session credential already in your environment; never print it. New sessions inherit this session's permission mode unless runtimeMode is set explicitly. For a new session with a draft, call sessions.start with its prompt and draft:true; do not submit a seed prompt. Sessions you start appear in the user's sidebar under this session without opening; the user opens them when they want. Only set placement right or down, or reveal:true, when the user asks to see a session open or side by side. The returned ID can be used as besideSessionId to split its pane again or moved into a folder immediately. A normal sessions.start submits its prompt but returns after acceptance, so do not wait for that agent to finish before organizing it.\n</monocode_app>`,
             );
           }
-          // A Mono reads who it is ahead of the message, so it never takes it
+          // A Sailor reads who it is ahead of the message, so it never takes it
           // for something the user pasted. A command must stay first.
           if (mono && !rawCommand) sendText = monoTurn(sendText, appContext);
           else if (appContext.length)
@@ -8559,7 +8559,7 @@ function Workspace({
               (s) => s.id === sessionId,
             );
             const visible = sessionId === activeSessionIdRef.current;
-            // A habit's hidden run speaks through its Mono's chat instead.
+            // A habit's hidden run speaks through its Sailor's chat instead.
             if (finished && !isHabitRun(sessionId))
               void announceSessionFinished(finished, visible);
           }, 0);
@@ -8646,7 +8646,7 @@ function Workspace({
       decided: "allow" | "deny" | "cancelled",
     ) => void
   >(() => {});
-  /** Adds a block to a Mono's chat outside any turn, once no reply is streaming. */
+  /** Adds a block to a Sailor's chat outside any turn, once no reply is streaming. */
   const appendToMono = (
     monoId: string,
     block: Block,
@@ -8743,7 +8743,7 @@ function Workspace({
         },
       ),
     // The chat shows it like any approval, and the usual approval banner
-    // fires for the Mono; the answer is routed back in onApproval.
+    // fires for the Sailor; the answer is routed back in onApproval.
     askApproval: (monoId, habit, runId, block) => {
       const blockId = crypto.randomUUID();
       const requestId = relayApproval({
@@ -9094,12 +9094,12 @@ function Workspace({
       }
       const conversationId = String(params.conversationId ?? "");
       const mono = conversationId.startsWith("mono:") ? findMono(conversationId.slice(5)) : undefined;
-      if (conversationId.startsWith("mono:") && !mono) throw new Error("Mono is no longer available");
+      if (conversationId.startsWith("mono:") && !mono) throw new Error("Sailor is no longer available");
       if (method === "session.rename") {
         // As the sidebar's rename, which also renames a session that isn't open.
         const title = typeof params.title === "string" ? params.title.trim() : "";
         if (!title || title.length > 200) throw new Error("Enter a title under 200 characters");
-        if (mono) throw new Error("A Mono's conversation can't be renamed");
+        if (mono) throw new Error("A Sailor's conversation can't be renamed");
         await onRenameHistorySession(conversationId, title);
         return { sessionId: conversationId };
       }
@@ -9692,7 +9692,7 @@ function Workspace({
         return;
       const mono = isMonoSession(sessionId);
       // Copy the native transcript so the other account resumes the very same
-      // provider session. Mono Codex threads live in a private store instead.
+      // provider session. Sailor Codex threads live in a private store instead.
       let carried = false;
       if (
         session.providerSessionId &&
@@ -10763,7 +10763,7 @@ function Workspace({
       const session = sessionsRef.current.find((s) => s.id === sessionId);
       if (!session || session.worktreeRemoved) return;
       // An approval a habit's hidden run asked for, put to the user in the
-      // Mono's chat: answer the run, and settle the question in the chat.
+      // Sailor's chat: answer the run, and settle the question in the chat.
       if (isMonoSession(sessionId)) {
         const asked = session.blocks.find(
           (block) => block.monoHabit && block.approval?.requestId === requestId,
@@ -11277,7 +11277,7 @@ function Workspace({
         const sourceTurnId = sourceTurns[sourceTurns.length - 1]?.[0]?.id;
         const rememberSession = (entry: MonoSpawnedSession) => {
           // A habit run is thrown away when it ends; its launches go on the
-          // report it posts to the Mono's chat instead.
+          // report it posts to the Sailor's chat instead.
           if (isHabitRun(source.id)) {
             noteHabitRunLaunch(source.id, entry);
             return;
@@ -11940,7 +11940,7 @@ function Workspace({
         : []),
       ...shownMonoTabs.flatMap((monoId): TitleTab[] => {
         const mono = findMono(monoId);
-        // Like the sidebar's Monos, a Mono's tab shows in the projects it
+        // Like the sidebar's Crew, a Sailor's tab shows in the projects it
         // works on; it keeps its place for when the project comes back.
         if (!mono || !monoWorksOn(mono, sidebarCwd)) return [];
         const look = monoLook(mono);
@@ -11968,7 +11968,7 @@ function Workspace({
     ],
     insetLayout ? titleTabOrder : [],
   );
-  // Like a browser, a Mono or app tab can be the only tab. The project's lone
+  // Like a browser, a Sailor or app tab can be the only tab. The project's lone
   // blank session tab stays underneath, out of the strip, until closing the
   // last of them shows it again.
   const shownViewTabId = settingsOpen
@@ -12182,7 +12182,7 @@ function Workspace({
   const onOpenSearch = useCallback(() => {
     workspaceNavigation.cancel();
     startTransition(() => {
-      // With the Mono closed in the same commit, no frame shows the
+      // With the Sailor closed in the same commit, no frame shows the
       // workspace tab between the two views.
       closeMonoView();
       rememberAppView("search");
@@ -12694,7 +12694,7 @@ function Workspace({
       if (nextId) navigation.select?.(nextId);
     });
   }, []);
-  /** Closing a Mono's tab puts its view away when it is the one shown. */
+  /** Closing a Sailor's tab puts its view away when it is the one shown. */
   const onCloseMonoTab = useCallback(
     (monoId: string, selectNeighbor = true) => {
       const navigation = displayedTabNavigation.current;
@@ -13141,7 +13141,7 @@ function Workspace({
           run("toggle_sidebar", a.onToggleSidebar);
         else if (shortcut === "App: Toggle Session Sidebar")
           run("toggle_session_sidebar", a.onToggleSessionSidebar);
-        else if (shortcut === "App: Toggle Mono")
+        else if (shortcut === "App: Toggle Sailor")
           run("toggle_mono", a.onToggleMono);
         else if (shortcut === "App: Go to File")
           run("go_to_file", a.onGoToFile);
@@ -13589,7 +13589,7 @@ function Workspace({
         onOpenDiff={onOpenDiff}
       />
     ) : null;
-  // Status for the cards of the sessions the open Mono launched, rebuilt only
+  // Status for the cards of the sessions the open Sailor launched, rebuilt only
   // when one changes state or title rather than on every streamed token. One
   // that is no longer open cannot be running, so it reads as done.
   // A card names its session as the sidebar does. One that is not open has
@@ -13667,10 +13667,10 @@ function Workspace({
           <SessionPane
             {...sessionPaneProps}
             session={monoShownSessionPane}
-            // The Mono view covers the workspace, so a review opens
+            // The Sailor view covers the workspace, so a review opens
             // beside the chat rather than in a hidden tab.
             onOpenDiff={onOpenMonoDiff}
-            // The Mono runs this session; handing it off or asking for a
+            // The Sailor runs this session; handing it off or asking for a
             // second opinion belongs in its own tab.
             onSecondOpinion={undefined}
             onHandoff={undefined}
@@ -13921,14 +13921,14 @@ function Workspace({
   const onOpenMonoViewSettings = monoViewMono
     ? () => setMonoSettingsFor(monoViewMono.id)
     : undefined;
-  // A new session takes over from a Mono in view.
+  // A new session takes over from a Sailor in view.
   const onNewFromTitleBar = () => {
     if (monoViewIdRef.current) closeMonoView();
     onNew();
   };
   const workspaceTitleBar = (
     <TitleBar
-      // A Mono in full view stands apart from the project's tabs, except
+      // A Sailor in full view stands apart from the project's tabs, except
       // in the inset layout, where it is one of them.
       tabs={monoCovers && !insetLayout ? NO_TITLE_TABS : titleTabs}
       content={
@@ -13945,7 +13945,7 @@ function Workspace({
           ? { look: monoLook(monoViewMono), state: monoState(monoViewSession) }
           : undefined
       }
-      // The inset layout keeps these in the Mono's pane, under its tab.
+      // The inset layout keeps these in the Sailor's pane, under its tab.
       onToggleMonoOverview={
         monoCovers && !insetLayout ? onToggleMonoOverview : undefined
       }
@@ -14138,7 +14138,7 @@ function Workspace({
         project={usageSource?.cwd ?? projectCwd}
         onSelectAccount={onSelectProviderAccount}
         onManageAccounts={() => openSettings("providers", "provider-accounts")}
-        // A Mono in full view has no terminal of its own.
+        // A Sailor in full view has no terminal of its own.
         terminals={monoCovers ? undefined : runningTerminals}
         terminalOpen={!monoCovers && runningTerminalOpen}
         onToggleTerminal={onToggleRunningTerminal}
@@ -14472,7 +14472,7 @@ function Workspace({
                                           }
                                           openMonoSessionId={shownMonoSessionId}
                                           // The inset footer stays under a
-                                          // Mono and shows its usage.
+                                          // Sailor and shows its usage.
                                           monoComposerUsage={!insetLayout}
                                         />
                                       </div>

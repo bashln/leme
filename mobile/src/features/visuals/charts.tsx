@@ -624,7 +624,7 @@ export function Progress({
 }
 
 /**
- * A Mono's contributions as the desktop's dashboard draws them: weeks as
+ * A Sailor's contributions as the desktop's dashboard draws them: weeks as
  * columns, Sunday to Saturday down, each day a square of 4×4 dither cells in
  * the accent, denser the busier it was. Day by day from a Sunday.
  */

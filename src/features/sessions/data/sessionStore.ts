@@ -386,7 +386,7 @@ export async function upsertSession(
   const snapshot = mono
     ? session.blocks.filter((block) => monoPersistedBlock(block) !== null)
     : session.blocks;
-  // Mono writes sanitize only the changed suffix inside the serialized queue.
+  // Sailor writes sanitize only the changed suffix inside the serialized queue.
   const payload = mono
     ? persistableMeta(session)
     : sanitizeSessionForPersist(session);

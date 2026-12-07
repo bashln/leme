@@ -49,16 +49,16 @@ import { useReportSessionError, type SessionErrorNotice } from "./sessionError";
 type Handle = { scrollToEnd: () => Promise<void>; selectText: (text: string) => Promise<void> };
 type Action = {
   type: "copy" | "metrics" | "error" | "link" | "session" | "choice" | "document" | "message";
-  /** A long-pressed message in a Mono's chat: whose it is. */
+  /** A long-pressed message in a Sailor's chat: whose it is. */
   role?: "user" | "agent";
   /** The long-pressed message's first row. */
   id?: string;
   url?: string;
-  /** A session a Mono started, from its card. */
+  /** A session a Sailor started, from its card. */
   sessionId?: string;
   projectId?: string;
   title?: string;
-  /** A suggested reply picked from a Mono's choices. */
+  /** A suggested reply picked from a Sailor's choices. */
   text?: string;
   documentId?: string;
   copyText?: string;
@@ -100,10 +100,10 @@ export function NativeTranscript({
   const layout = useSessionLayout();
   const colors = useColors();
   const scheme = useScheme();
-  // Classic draws the user's Mono bubbles in ink, unless an accent is picked.
+  // Classic draws the user's Sailor bubbles in ink, unless an accent is picked.
   const theme = useTheme();
   const accent = useAccent();
-  // ...and a Mono's chat picked a colour of its own.
+  // ...and a Sailor's chat picked a colour of its own.
   const chatAccent = use(AccentOverride);
   const ink = theme === "mono" && accent === "theme" && !chatAccent;
   const { fontScale, scale: pixelRatio } = useWindowDimensions();
@@ -141,7 +141,7 @@ export function NativeTranscript({
         content: colors.content,
         muted: colors.muted,
         accent: colors.accent,
-        // A Mono's chat sets the user's bubbles apart: Classic in ink (black
+        // A Sailor's chat sets the user's bubbles apart: Classic in ink (black
         // on light, off-white on dark), else in the accent, dimmed into the
         // background so it doesn't glare.
         bubble: !agent
@@ -164,7 +164,7 @@ export function NativeTranscript({
         rail: colors.rail,
         agent: agent?.name ?? "",
         reactions,
-        // The mascot drawn beside a working Mono's status.
+        // The mascot drawn beside a working Sailor's status.
         agentRects: agent
           ? (() => {
               const layers = pixelLayers(agent.mascot, agent.color);
@@ -178,7 +178,7 @@ export function NativeTranscript({
               return [...layers.body, ...layers.open];
             })()
           : [],
-        // A Mono's chat reads a size up: 17 for the body's 16, and the rest
+        // A Sailor's chat reads a size up: 17 for the body's 16, and the rest
         // in step, its line heights too.
         scale: agent ? (fontScale * 17) / 16 : fontScale,
         pixelRatio,
@@ -242,7 +242,7 @@ export function NativeTranscript({
   }, [jump, focused]);
   const scrollState = useCallback(
     ({ nativeEvent }: NativeSyntheticEvent<{ away: boolean; log?: string }>) => {
-      // Dev builds trace a Mono chat's scroll around a send.
+      // Dev builds trace a Sailor chat's scroll around a send.
       if (nativeEvent.log != null) {
         if (__DEV__) console.log("[transcript]", nativeEvent.log);
         return;
@@ -314,8 +314,8 @@ export function NativeTranscript({
 const styles = StyleSheet.create({ fill: { flex: 1 } });
 
 /**
- * Reactions the user put on a Mono's replies, by the reply's first row, kept
- * on this phone only: the Mono doesn't see them. Picking the same one again
+ * Reactions the user put on a Sailor's replies, by the reply's first row, kept
+ * on this phone only: the Sailor doesn't see them. Picking the same one again
  * takes it off.
  */
 function useReactions(conversationId: string) {

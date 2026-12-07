@@ -37,7 +37,7 @@ function ProjectFace({ path }: { path: string }) {
 }
 
 /**
- * The projects a Mono works on, one row each in its settings: face, name and
+ * The projects a Sailor works on, one row each in its settings: face, name and
  * folder. Each can be taken away; more are added from the projects on the rail.
  */
 export function MonoProjects({

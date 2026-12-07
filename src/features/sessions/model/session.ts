@@ -54,7 +54,7 @@ export type BlockRole =
   | "system"
   | "handoff";
 
-/** A session created by a Mono during this conversation turn. */
+/** A session created by a Sailor during this conversation turn. */
 export type MonoSpawnedSession = {
   sessionId: string;
   cwd: string;
@@ -267,20 +267,20 @@ export type MonoSessionCompletion = {
   sessionId: string;
   title: string;
   status: "completed" | "failed" | "cancelled";
-  /** A single report covering several sessions launched in one Mono turn. */
+  /** A single report covering several sessions launched in one Sailor turn. */
   sessionCount?: number;
 };
 
 export type QueuedMessage = {
   id: string;
-  /** User bubble already shown optimistically in a Mono's conversation. */
+  /** User bubble already shown optimistically in a Sailor's conversation. */
   blockId?: string;
   text: string;
   attachments: Attachment[];
   noteCard?: NoteComposerCard;
   handoffCard?: HandoffComposerCard;
   intent?: TurnIntent;
-  /** An app notification that must wait for an idle Mono, never steer its work. */
+  /** An app notification that must wait for an idle Sailor, never steer its work. */
   monoSessionCompletion?: MonoSessionCompletion;
   /** Delivery failed; the message remains available to retry or edit. */
   error?: string;
@@ -371,7 +371,7 @@ export type Block = {
    * conversation rather than the user narrating their own agents.
    */
   internal?: boolean;
-  /** Hidden app prompt that starts a separate completion report in a Mono chat. */
+  /** Hidden app prompt that starts a separate completion report in a Sailor chat. */
   monoSessionCompletion?: MonoSessionCompletion;
   /** Accepted session launches, kept on the originating user turn. */
   monoSpawnedSessions?: MonoSpawnedSession[];
@@ -392,12 +392,12 @@ export type Block = {
    */
   notice?: "error" | "interrupt";
   statusKey?: string;
-  /** Posted to a Mono's chat by one of its habits, outside any turn. */
+  /** Posted to a Sailor's chat by one of its habits, outside any turn. */
   monoHabit?: { id: string; name: string; at: number };
-  /** A card a Mono put in its chat; see `features/monos/model/monoCards`. */
+  /** A card a Sailor put in its chat; see `features/monos/model/monoCards`. */
   monoCard?: import("../../monos/model/monoCards").MonoCard;
   /**
-   * The emoji a Mono answered this user message with. Drawn from its reply
+   * The emoji a Sailor answered this user message with. Drawn from its reply
    * when the chat renders; see `features/monos/model/monoReaction`.
    */
   monoReaction?: string;
@@ -458,7 +458,7 @@ export type Session = {
   /** Project / working directory for this session. */
   cwd: string;
   blocks: Block[];
-  /** Mono-only database window. Older blocks are fetched separately by the viewer. */
+  /** Sailor-only database window. Older blocks are fetched separately by the viewer. */
   monoTranscript?: { before: number | null; firstBlockId: string | null };
   /** True while a harness turn is in flight. */
   busy?: boolean;
@@ -481,7 +481,7 @@ export type Session = {
   usageLimit?: UsageLimit;
   /**
    * Lives only in memory: never saved, never listed with the project's chats.
-   * A Mono's habit runs are, and disappear when the run ends.
+   * A Sailor's habit runs are, and disappear when the run ends.
    */
   ephemeral?: boolean;
   /** Provider-side conversation id (Cursor ACP session id). */

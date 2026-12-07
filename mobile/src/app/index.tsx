@@ -9,7 +9,7 @@ import { useMonoOnlyLayout } from "@/features/settings/monoOnly";
 import { MonoHome } from "@/features/workspace/MonoHome";
 export default function Index() {
   const [monoOnly] = useMonoOnlyLayout();
-  // Monos only: the list of them, each chat pushed over it.
+  // Crew only: the list of them, each chat pushed over it.
   if (monoOnly)
     return <MonoHome />;
   return <WorkspaceIndex />;

@@ -31,7 +31,7 @@ import { MONOS_ENABLED, type MobileSelection } from "./selection";
 const FADE = 24;
 
 /**
- * The projects and monos the phone shows, picked as cards; only projects
+ * The projects and crew the phone shows, picked as cards; only projects
  * while monos are off (see MONOS_ENABLED). First run shows it
  * on its own; Settings shows it `editing`, in its sheet under a native header,
  * which the page scrolls under through iOS's automatic insets.
@@ -106,14 +106,14 @@ export function WorkspacePicker({
           <>
             <Text style={styles.title}>Your mobile{"\n"}workspace</Text>
             <Text style={styles.subtitle}>
-              Pick the {MONOS_ENABLED ? "projects and monos" : "projects"} you
+              Pick the {MONOS_ENABLED ? "projects and crew" : "projects"} you
               want here.{"\n"}You can change this anytime in Settings.
             </Text>
           </>
         )}
 
         {monos.length ? (
-          <Section title="Monos" editing={editing}>
+          <Section title="Crew" editing={editing}>
             {monos.map((mono) => (
               <PickCard
                 key={mono.id}
