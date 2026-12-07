@@ -3,10 +3,10 @@ import { useSyncExternalStore } from "react";
 
 import { ACCENTS } from "@/ui/theme";
 
-/** An accent picked for one Mono's chat, or "theme" for the app's own. */
+/** An accent picked for one Sailor's chat, or "theme" for the app's own. */
 export type MonoAccent = keyof typeof ACCENTS | "theme";
 
-// Kept on this phone, per desktop and Mono, as reactions are.
+// Kept on this phone, per desktop and Sailor, as reactions are.
 const KEY = "monocode.monoAccents";
 let accents: Readonly<Record<string, MonoAccent>> = load();
 const listeners = new Set<() => void>();
@@ -26,7 +26,7 @@ function subscribe(listener: () => void) {
   };
 }
 
-/** Draws this Mono's chat in `accent`, or back in the app's own for "theme". */
+/** Draws this Sailor's chat in `accent`, or back in the app's own for "theme". */
 export function setMonoAccent(monoId: string, accent: MonoAccent) {
   const { [monoId]: _, ...rest } = accents;
   accents = accent === "theme" ? rest : { ...rest, [monoId]: accent };
@@ -34,7 +34,7 @@ export function setMonoAccent(monoId: string, accent: MonoAccent) {
   listeners.forEach((listener) => listener());
 }
 
-/** The accent picked for this Mono's chat. */
+/** The accent picked for this Sailor's chat. */
 export function useMonoAccent(monoId: string | undefined): MonoAccent {
   return useSyncExternalStore(subscribe, () => (monoId ? accents[monoId] : undefined) ?? "theme");
 }

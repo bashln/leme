@@ -33,7 +33,7 @@ const BACKGROUND_ENTER = FadeIn.duration(520).easing(Easing.out(Easing.quad));
 // Empty conversation: a dimmed Leme logo above the prompt, and the
 // project's name under it, over the background set for it on this phone, or
 // a still frame of the connect screen's ASCII field where no photo is set.
-// A Mono's chat greets with its own mascot instead, on a plain background.
+// A Sailor's chat greets with its own mascot instead, on a plain background.
 export function EmptySession({
   project,
   mono,
@@ -42,7 +42,7 @@ export function EmptySession({
   accessory,
 }: {
   project?: Project;
-  /** A Mono's chat that has nothing in it yet. */
+  /** A Sailor's chat that has nothing in it yet. */
   mono?: TranscriptAgent;
   /** From useEmptyBackground; none until a photo is picked and drawn. */
   background?: EmptyBackground | null;

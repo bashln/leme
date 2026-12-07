@@ -1,4 +1,4 @@
-//! The Overview tab: who the Mono is and what it is doing, its code
+//! The Overview tab: who the Sailor is and what it is doing, its code
 //! contributions as a dithered calendar, today's numbers, what runs next and
 //! what it made today.
 use super::*;
@@ -15,7 +15,7 @@ use std::collections::HashSet;
 use std::sync::Arc;
 use std::time::Instant;
 
-/// One day of a Mono's code contributions.
+/// One day of a Sailor's code contributions.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) struct Day {
     pub date: NaiveDate,
@@ -55,11 +55,11 @@ const LANDED_EVERY: std::time::Duration = std::time::Duration::from_secs(15 * 60
 /// The marker a session's saved history has been scanned under.
 const SCANNED: &str = "contributions-scanned:";
 
-/// A Mono's contributions as the Overview shows them.
+/// A Sailor's contributions as the Overview shows them.
 pub(super) struct Loaded {
     at: Instant,
     days: Arc<Vec<Day>>,
-    /// Pull requests merged today, by the Mono or after it opened them.
+    /// Pull requests merged today, by the Sailor or after it opened them.
     merged_today: usize,
     landed_checked: Instant,
 }
@@ -96,7 +96,7 @@ pub(super) fn days_from(items: &[Contribution], today: NaiveDate) -> Vec<Day> {
     days
 }
 
-/// Distinct pull requests merged on `day`, whether the Mono merged them or
+/// Distinct pull requests merged on `day`, whether the Sailor merged them or
 /// they merged after it opened them.
 pub(super) fn merged_on(items: &[Contribution], day: NaiveDate) -> usize {
     items
@@ -157,7 +157,7 @@ fn scan(store: &Database, session: i64) {
     }
 }
 
-/// Records pull requests the Mono opened that have merged since. Few, recent
+/// Records pull requests the Sailor opened that have merged since. Few, recent
 /// and in the background: each asks GitHub.
 fn check_landed(store: &Database, sessions: &[i64]) {
     let since = now_ms().saturating_sub(30 * 24 * 60 * 60 * 1000);
@@ -193,7 +193,7 @@ fn first_day(today: NaiveDate) -> NaiveDate {
 }
 
 /// Calendar intensity, 0 for an empty day and 1 to 4 by quartile of the
-/// Mono's own active days, so a quiet Mono still shows contrast.
+/// Sailor's own active days, so a quiet Sailor still shows contrast.
 pub(super) fn levels(days: &[Day]) -> Vec<u8> {
     let mut active: Vec<u32> = days.iter().map(Day::count).filter(|c| *c > 0).collect();
     active.sort_unstable();
@@ -236,7 +236,7 @@ const MONTHS: f32 = 18.;
 const LEGEND: f32 = 22.;
 
 /// The contribution calendar: weeks as columns, Sunday to Saturday down,
-/// each day a Bayer-dithered square in the Mono's colour.
+/// each day a Bayer-dithered square in the Sailor's colour.
 fn graph(days: Arc<Vec<Day>>, tint: Hsla, motion: Motion) -> AnyElement {
     let levels = levels(&days);
     let start = days.first().map(|d| d.date);
@@ -466,12 +466,12 @@ fn figure(text: String) -> Div {
         .child(text)
 }
 
-impl Monos {
-    /// The Mono's contributions as last loaded, reloading them in the
+impl Crew {
+    /// The Sailor's contributions as last loaded, reloading them in the
     /// background once they are stale. Drawing never touches the store.
     pub(super) fn contributions_for(
         &mut self,
-        mono: &Mono,
+        mono: &Sailor,
         today: NaiveDate,
         cx: &mut Context<Self>,
     ) -> (Arc<Vec<Day>>, usize) {
@@ -534,7 +534,7 @@ impl Monos {
 
     pub(super) fn dashboard(
         &mut self,
-        mono: &Mono,
+        mono: &Sailor,
         _window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
@@ -692,7 +692,7 @@ impl Monos {
             )
             .child(graph(days, accent_color(), Motion(shown)));
 
-        // Today's numbers: code from contributions, work from the Mono.
+        // Today's numbers: code from contributions, work from the Sailor.
         let sessions_today = mine
             .iter()
             .filter(|v| local_day(v.updated_at) == Some(today))
@@ -868,7 +868,7 @@ impl Monos {
                 }))
         }));
 
-        // New today: what the Mono wrote, newest first.
+        // New today: what the Sailor wrote, newest first.
         let mut fresh: Vec<_> = mono
             .documents
             .iter()

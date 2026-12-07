@@ -6,11 +6,11 @@ import { playCue } from "../../settings/model/sounds";
 type Look = { mascot: string; color: string };
 
 type Props = {
-  /** The mascot and color the user's first Mono will have. */
+  /** The mascot and color the user's first Sailor will have. */
   look: Look;
-  /** Creates the first Mono and opens it. */
+  /** Creates the first Sailor and opens it. */
   onCreate: () => void;
-  /** Turns Monos off, as Settings › Monos › Show monos does. */
+  /** Turns Crew off, as Settings › Crew › Show monos does. */
   onHide: () => void;
 };
 
@@ -28,8 +28,8 @@ export function monoIntroCrowd(look: Look) {
 }
 
 /**
- * Stands in for the rail's Monos while the user has none, inviting them to
- * make their first. The switch hides Monos altogether.
+ * Stands in for the rail's Crew while the user has none, inviting them to
+ * make their first. The switch hides Crew altogether.
  */
 export function MonoIntroCard({ look, onCreate, onHide }: Props) {
   const crowd = monoIntroCrowd(look);
@@ -37,20 +37,20 @@ export function MonoIntroCard({ look, onCreate, onHide }: Props) {
 
   return (
     <section
-      aria-label="Meet Monos"
+      aria-label="Meet Crew"
       data-mono-intro
       className="mx-2 overflow-hidden rounded-lg bg-content/[0.03]"
     >
       <div className="flex items-center gap-2 pl-2.5 pr-2 pt-2">
         <h3 className="min-w-0 flex-1 truncate text-[13px] font-medium text-content">
-          Meet Monos
+          Meet Crew
         </h3>
         <button
           type="button"
           role="switch"
           aria-checked
           aria-label="Show monos"
-          title="Hide monos from the rail. Turn them back on in Settings › Monos."
+          title="Hide monos from the rail. Turn them back on in Settings › Crew."
           onClick={() => {
             onHide();
             playCue("switch");
@@ -117,7 +117,7 @@ export function MonoIntroCard({ look, onCreate, onHide }: Props) {
           onClick={onCreate}
           className="h-7 w-full cursor-default rounded-md bg-content text-[12px] font-medium text-background-base hover:bg-content/85 active:scale-[0.98]"
         >
-          Create mono
+          Create sailor
         </button>
       </div>
     </section>

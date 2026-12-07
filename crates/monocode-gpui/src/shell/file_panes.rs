@@ -134,7 +134,7 @@ mod tests {
                 let mono = shell.active_title_tab(cx).unwrap();
                 let chat = shell.mono_manager().read(cx).chat().unwrap();
                 chat.read(cx).input.clone().update(cx, |input, cx| {
-                    input.set_text("Keep my Mono draft".into(), cx)
+                    input.set_text("Keep my Sailor draft".into(), cx)
                 });
                 (mono, chat)
             })
@@ -143,7 +143,7 @@ mod tests {
         visual.run_until_parked();
         assert!(
             visual.debug_bounds("mono-composer").is_some(),
-            "the action starts in the visible Mono"
+            "the action starts in the visible Sailor"
         );
         window
             .update(visual, |_, w, cx| {
@@ -198,11 +198,11 @@ mod tests {
                 let restored = shell.mono_manager().read(cx).chat().unwrap();
                 assert_eq!(
                     restored, chat,
-                    "the original live Mono conversation is retained"
+                    "the original live Sailor conversation is retained"
                 );
                 assert_eq!(
                     restored.read(cx).input.read(cx).content.as_ref(),
-                    "Keep my Mono draft"
+                    "Keep my Sailor draft"
                 );
                 assert!(restored.read(cx).input.focus_handle(cx).is_focused(w));
                 w.dispatch_action(Box::new(crate::file_editor::OpenPath(path.clone())), cx);

@@ -110,7 +110,7 @@ impl TranscriptView {
     }
 
     /// A user opens its stretch above its bubble. A standalone/internal run
-    /// opens it above the Mono's header, since its prompt is hidden.
+    /// opens it above the Sailor's header, since its prompt is hidden.
     fn mono_stamp(&self, start: usize) -> Option<u64> {
         if !self.mono || self.document {
             return None;
@@ -209,7 +209,7 @@ mod tests {
             assert_eq!(view.mono_stamp(3), None, "same-day runs stack");
             assert_eq!(view.mono_stamp(4), Some(at(19, 9, 0)));
             assert_eq!(view.mono_stamp(5), Some(at(21, 9, 1)));
-            // The Mono signs each later day again, under that day's badge.
+            // The Sailor signs each later day again, under that day's badge.
             let headers: Vec<_> = view
                 .rows
                 .iter()

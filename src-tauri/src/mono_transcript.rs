@@ -1,4 +1,4 @@
-//! Mono-only transcripts. Ordinary sessions continue to use blocks_json.
+//! Sailor-only transcripts. Ordinary sessions continue to use blocks_json.
 //! Turn boundaries have their own index, so opening a chat never scans old blocks.
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Serialize;
@@ -93,7 +93,7 @@ pub(crate) fn generated_image_paths(conn: &Connection, id: &str) -> rusqlite::Re
     Ok(paths)
 }
 
-/// A legacy Mono is converted once, transactionally, the first time it opens.
+/// A legacy Sailor is converted once, transactionally, the first time it opens.
 /// No ordinary session is visited by this migration.
 pub(crate) fn migrate_transcript(conn: &Connection, id: &str) -> rusqlite::Result<()> {
     if is_indexed(conn, id)? {
@@ -422,7 +422,7 @@ pub fn mono_session_upsert(
         || !session.model_settings.is_object()
         || !session.blocks.is_array()
     {
-        return Err("Invalid Mono session".into());
+        return Err("Invalid Sailor session".into());
     }
     let conn = store.lock_conn()?;
     upsert_with_mode(
@@ -462,7 +462,7 @@ mod tests {
                 ]
             })
             .collect();
-        serde_json::from_value(json!({"id":id, "cwd":"/tmp", "harness":"codex", "model":"model", "modelSettings":{}, "runtimeMode":"default", "title":"Mono", "blocks":blocks})).unwrap()
+        serde_json::from_value(json!({"id":id, "cwd":"/tmp", "harness":"codex", "model":"model", "modelSettings":{}, "runtimeMode":"default", "title":"Sailor", "blocks":blocks})).unwrap()
     }
 
     #[test]
@@ -632,7 +632,7 @@ mod tests {
                 .unwrap()
                 .unwrap()
                 .title,
-            "Mono"
+            "Sailor"
         );
         conn.execute("DELETE FROM sessions WHERE id = 'mono'", [])
             .unwrap();

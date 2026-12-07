@@ -1,4 +1,4 @@
-//! A Mono's details as the phone shows them (`mono.profile`): the Overview
+//! A Sailor's details as the phone shows them (`mono.profile`): the Overview
 //! tab's numbers without its drawing, its habits and documents. And the look
 //! the phone edits (`mono.update`), saved as the desktop's own editor does,
 //! and its soul and memory as Markdown (`mono.file`, `mono.saveFile`).
@@ -11,11 +11,11 @@ use monocode_core::project_appearance::MASCOTS;
 use monocode_core::time::{now_ms, relative};
 use serde_json::{Value, json};
 
-impl Monos {
+impl Crew {
     /// The Overview as data, read from what the desktop already holds: the
     /// contributions as last loaded (a first look starts them loading), the
-    /// Mono's sessions among `views`, and its habits, read from disk for a
-    /// Mono that isn't the one open here.
+    /// Sailor's sessions among `views`, and its habits, read from disk for a
+    /// Sailor that isn't the one open here.
     pub(crate) fn mobile_profile(
         &mut self,
         id: &str,
@@ -26,7 +26,7 @@ impl Monos {
             .roster
             .get(id)
             .cloned()
-            .ok_or("Mono is no longer available")?;
+            .ok_or("Sailor is no longer available")?;
         let now = now_ms();
         let today = Local::now().date_naive();
         let mine: Vec<&MonoSession> = views
@@ -156,7 +156,7 @@ impl Monos {
         }))
     }
 
-    /// A new Mono from the phone's drawer, with the roster's next mascot and
+    /// A new Sailor from the phone's drawer, with the roster's next mascot and
     /// colour and no projects yet, its chat ready to talk to.
     pub(crate) fn mobile_create(&mut self, cx: &mut Context<Self>) -> Result<Value, String> {
         let id = self.roster.create(Vec::new()).id.clone();
@@ -166,13 +166,13 @@ impl Monos {
         Ok(json!({ "monoId": id }))
     }
 
-    /// The phone's Reset conversation or Delete Mono, confirmed there.
+    /// The phone's Reset conversation or Delete Sailor, confirmed there.
     pub(crate) fn mobile_reset(
         &mut self,
         id: &str,
         cx: &mut Context<Self>,
     ) -> Result<Value, String> {
-        self.roster.get(id).ok_or("Mono is no longer available")?;
+        self.roster.get(id).ok_or("Sailor is no longer available")?;
         self.clear_conversation(id, cx);
         cx.notify();
         Ok(Value::Null)
@@ -182,7 +182,7 @@ impl Monos {
         id: &str,
         cx: &mut Context<Self>,
     ) -> Result<Value, String> {
-        self.roster.get(id).ok_or("Mono is no longer available")?;
+        self.roster.get(id).ok_or("Sailor is no longer available")?;
         self.remove_mono(id, cx);
         cx.notify();
         Ok(Value::Null)
@@ -200,7 +200,7 @@ impl Monos {
         let mono = self
             .roster
             .get_mut(id)
-            .ok_or("Mono is no longer available")?;
+            .ok_or("Sailor is no longer available")?;
         if let Some(name) = params["name"].as_str() {
             mono.name = name.trim().chars().take(40).collect();
         }
@@ -258,7 +258,7 @@ impl Monos {
 
     /// The soul or memory whole, as the phone's editor opens it, or saved over
     /// the text it opened: a save whose `expectedHash` no longer matches is
-    /// refused, so the phone never overwrites what the Mono wrote meanwhile.
+    /// refused, so the phone never overwrites what the Sailor wrote meanwhile.
     pub(crate) fn mobile_file(
         &mut self,
         id: &str,
@@ -271,7 +271,7 @@ impl Monos {
             _ => return gpui::Task::ready(Err("Unknown file".into())),
         };
         if self.roster.get(id).is_none() {
-            return gpui::Task::ready(Err("Mono is no longer available".into()));
+            return gpui::Task::ready(Err("Sailor is no longer available".into()));
         }
         let root = self.root.clone();
         let target = id.to_owned();

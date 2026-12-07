@@ -103,7 +103,7 @@ fn delete_artifact(conn: &Connection, id: &str) -> rusqlite::Result<()> {
         "DELETE FROM notes WHERE id = ?1 AND content_kind = 'artifact'",
         [id],
     )?;
-    // Update paginated Mono history and older full-session transcripts in the
+    // Update paginated Sailor history and older full-session transcripts in the
     // same transaction. Reply text and all unrelated metadata stay intact.
     tx.execute(
         "UPDATE mono_blocks SET block_json = json_set(block_json, '$.artifactCards',

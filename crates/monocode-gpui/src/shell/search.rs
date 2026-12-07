@@ -224,7 +224,7 @@ impl Shell {
         let summaries = summaries.into_values().collect();
         let live = conversations
             .iter()
-            // A paged Mono's saved search covers turns not loaded yet.
+            // A paged Sailor's saved search covers turns not loaded yet.
             .filter(|s| {
                 s.read(cx).history_loaded() && s.read(cx).transcript.read(cx).history_complete()
             })

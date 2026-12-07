@@ -38,21 +38,21 @@ import {
 } from "../../features/monos/model/mono";
 
 export type MonoRailProps = {
-  /** The Mono open in the main area, if any. */
+  /** The Sailor open in the main area, if any. */
   activeId?: string;
-  /** What each Mono is doing, by Mono id; missing reads as idle. */
+  /** What each Sailor is doing, by Sailor id; missing reads as idle. */
   states: ReadonlyMap<string, MonoState>;
-  /** Replies each Mono has that the user has not looked at yet, by Mono id. */
+  /** Replies each Sailor has that the user has not looked at yet, by Sailor id. */
   unseenCounts?: ReadonlyMap<string, number>;
   onOpen: (monoId: string) => void;
-  /** Creates a Mono, given these projects to start with. */
+  /** Creates a Sailor, given these projects to start with. */
   onCreate: (projects?: readonly string[]) => void;
   onDelete: (monoId: string) => void;
 };
 
 const IDLE: MonoState = { status: "idle" };
 
-/** A Mono's unread count as its badge shows it. */
+/** A Sailor's unread count as its badge shows it. */
 export function unreadBadge(count: number): string {
   return count > 99 ? "99+" : String(count);
 }
@@ -62,7 +62,7 @@ export function unreadLabel(count: number): string {
 }
 
 /**
- * The user's Monos, above the projects. Each opens like a project does, but
+ * The user's Crew, above the projects. Each opens like a project does, but
  * into its conversation; none belongs to a project, so they get a section of
  * their own and the shaded mascot rather than a project's flat one.
  */
@@ -76,8 +76,8 @@ export function MonoRailSection({
   project,
 }: MonoRailProps & {
   /**
-   * Lists only the Monos working on this project, as the inset sidebar does;
-   * a Mono on several projects shows in each of them.
+   * Lists only the Crew working on this project, as the inset sidebar does;
+   * a Sailor on several projects shows in each of them.
    */
   project?: string;
 }) {
@@ -92,7 +92,7 @@ export function MonoRailSection({
   const [background, setBackground] = useState<string>();
   const backgroundMono = background ? findMono(background) : undefined;
 
-  // With no Mono yet, the card stands in for the rail's section. A project
+  // With no Sailor yet, the card stands in for the rail's section. A project
   // with none of its own offers one under the label instead.
   if (monos.length === 0 && !project)
     return (
@@ -124,7 +124,7 @@ export function MonoRailSection({
             project ? "" : " px-1 text-xs leading-5 text-content/50"
           }`}
         >
-          Monos
+          Crew
         </span>
         {monos.length ? (
           <button
@@ -242,7 +242,7 @@ export function MonoRailSection({
               <button
                 type="button"
                 data-no-drag
-                title="Mono options"
+                title="Sailor options"
                 aria-label={`${look.name} options`}
                 aria-haspopup="menu"
                 onPointerDown={(event) => event.stopPropagation()}
@@ -287,7 +287,7 @@ export function MonoRailSection({
 }
 
 /**
- * Right-click menu for a Mono, like a project's: its name, mascot and color
+ * Right-click menu for a Sailor, like a project's: its name, mascot and color
  * up top, edited in place, then the actions.
  */
 function MonoMenu({
@@ -333,7 +333,7 @@ function MonoMenu({
         onClose();
       }}
       role="menu"
-      aria-label="Mono options"
+      aria-label="Sailor options"
       onContextMenu={(event) => event.preventDefault()}
       className="p-2"
     >
@@ -342,7 +342,7 @@ function MonoMenu({
         value={name}
         placeholder={defaultMonoName(mono.mascot)}
         maxLength={40}
-        aria-label="Mono name"
+        aria-label="Sailor name"
         onChange={(event) => setName(event.target.value)}
         onBlur={commitName}
         onKeyDown={(event) => {

@@ -1,4 +1,4 @@
-// Trimmed-down versions of the desktop shapes (RecentProject, Mono, SessionSummary).
+// Trimmed-down versions of the desktop shapes (RecentProject, Sailor, SessionSummary).
 // These will be filled from the paired desktop once sync exists.
 
 import type { MascotStatus } from "@/features/mascots/PixelMascot";
@@ -90,7 +90,7 @@ export type FileContents = {
 /** One of a project's other working copies, named by its branch. */
 export type Worktree = { path: string; name: string };
 
-export type Mono = {
+export type Sailor = {
   id: string;
   name: string;
   mascot: string;
@@ -207,17 +207,17 @@ export type TurnItem =
     }
   | { type: "work"; id: string; live: boolean; phases: WorkPhase[] }
   | { type: "notice"; id: string; text: string; error?: boolean }
-  /** Sessions a Mono started, as cards under the reply after the launch. */
+  /** Sessions a Sailor started, as cards under the reply after the launch. */
   | { type: "sessions"; id: string; sessions: LaunchedSession[] }
-  /** A Mono's suggested replies; `chosen` is the reply sent after them. */
+  /** A Sailor's suggested replies; `chosen` is the reply sent after them. */
   | { type: "choices"; id: string; options: string[]; chosen?: string }
-  /** A document a Mono wrote, opened in the reader. */
+  /** A document a Sailor wrote, opened in the reader. */
   | { type: "document"; id: string; documentId: string; title: string; kind: string };
 
 // The desktop's LaunchedSessionState (src/features/monos/model/monoSpawnedSessions.ts).
 export type LaunchedSessionState = "working" | "input" | "draft" | "failed" | "stopped" | "done";
 
-/** A session a Mono started, as its card in the Mono's chat. */
+/** A session a Sailor started, as its card in the Sailor's chat. */
 export type LaunchedSession = {
   id: string;
   projectId: string;
@@ -236,7 +236,7 @@ export type Turn = {
   footer?: boolean;
   /** What the footer's copy button copies: the turn's replies, as on desktop. */
   copyText?: string;
-  /** Token accounting for the footer's metrics button; Monos leave it out. */
+  /** Token accounting for the footer's metrics button; Crew leave it out. */
   metrics?: TurnMetrics;
   durationMs?: number;
 };

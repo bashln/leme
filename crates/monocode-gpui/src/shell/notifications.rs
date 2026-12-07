@@ -734,7 +734,7 @@ impl Shell {
                     window.activate_window();
                     return;
                 }
-                // Habit runs share their live Conversation with the Mono
+                // Habit runs share their live Conversation with the Sailor
                 // manager. Adopt that entity so controls answer the running
                 // provider, rather than constructing a disconnected history.
                 if !this.sessions.contains_key(&id)
@@ -973,7 +973,7 @@ impl Shell {
                 stack.child(errors::card(
                     "mono-error",
                     message,
-                    icon_button("mono-error-close", "Dismiss Mono error", "close")
+                    icon_button("mono-error-close", "Dismiss Sailor error", "close")
                         .debug_selector(|| "mono-error-close".into())
                         .on_click(cx.listener(move |_, _, _, cx| {
                             monos.update(cx, |monos, cx| monos.dismiss_error(cx));
@@ -1005,7 +1005,7 @@ impl Shell {
                         .child(state.approvals.clone()),
                 )
             });
-        // Toasts remain actionable above dialogs, including Mono settings.
+        // Toasts remain actionable above dialogs, including Sailor settings.
         gpui::deferred(stack).with_priority(110).into_any_element()
     }
 
@@ -1229,7 +1229,7 @@ impl Shell {
     }
 
     /// The pane host positions the returned card at top/right 12px, clipped to
-    /// the exact session surface, so split chats and Mono sessions stay scoped.
+    /// the exact session surface, so split chats and Sailor sessions stay scoped.
     pub(super) fn linked_notice(
         &mut self,
         id: i64,

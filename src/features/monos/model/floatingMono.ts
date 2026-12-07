@@ -111,7 +111,7 @@ export type FloatingMonoHost = {
   openFile(path: string): void | Promise<void>;
   openArtifact?(monoId: string, id: string): void | Promise<void>;
   resume(sessionId: string): void;
-  /** Add a Mono and show it in place of the chat that asked. */
+  /** Add a Sailor and show it in place of the chat that asked. */
   create?(fromMonoId: string): Promise<void>;
 };
 
@@ -122,7 +122,7 @@ export async function deliverFloatingMonoRequest(
   accept: () => Promise<boolean>,
 ): Promise<Session | undefined> {
   const session = await host.open(request.monoId);
-  if (!session) throw new Error("That Mono is no longer available.");
+  if (!session) throw new Error("That Sailor is no longer available.");
   if (!(await accept())) return undefined;
   const action = request.action;
   switch (action.kind) {
@@ -160,7 +160,7 @@ export async function deliverFloatingMonoRequest(
       host.resume(session.id);
       break;
     case "create":
-      if (!host.create) throw new Error("New Monos are unavailable here.");
+      if (!host.create) throw new Error("New crew members are unavailable here.");
       await host.create(request.monoId);
       break;
     default:

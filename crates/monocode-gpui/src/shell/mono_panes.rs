@@ -1,21 +1,21 @@
-//! Monos share the session pane tree: a Mono tab pulled onto a pane joins
-//! its split, and a tab dropped on the visible Mono splits beside it. A Mono
+//! Crew share the session pane tree: a Sailor tab pulled onto a pane joins
+//! its split, and a tab dropped on the visible Sailor splits beside it. A Sailor
 //! pane renders the same chat as its tab, and becomes that tab again once it
 //! stands alone.
 use super::*;
 
-/// The drop target standing for the visible Mono, before it becomes a pane.
+/// The drop target standing for the visible Sailor, before it becomes a pane.
 pub(super) const MONO_VIEW: i64 = i64::MIN + 1;
 
 impl Shell {
     pub(super) fn mono_pane_id(&self, id: i64) -> Option<&str> {
         match self.workspace.mono_panes.get(&id)? {
-            TitleTab::Mono { id, .. } => Some(id),
+            TitleTab::Sailor { id, .. } => Some(id),
             _ => None,
         }
     }
 
-    /// The visible Mono as a drop target: its whole view, by edge.
+    /// The visible Sailor as a drop target: its whole view, by edge.
     pub(super) fn mono_view_hit(&self, position: Point<Pixels>, cx: &App) -> Option<(i64, Edge)> {
         if !self.mono_active(cx) || self.app_view_open() {
             return None;
@@ -35,7 +35,7 @@ impl Shell {
         Some((MONO_VIEW, crate::pane_layout::edge_from_point(x, y, rect)))
     }
 
-    /// A drop on the visible Mono first turns it into a lone pane in its own
+    /// A drop on the visible Sailor first turns it into a lone pane in its own
     /// tab, so the drop can split beside it like any other pane.
     pub(super) fn resolve_mono_target(&mut self, target: i64, cx: &mut Context<Self>) -> i64 {
         if target != MONO_VIEW {
@@ -43,7 +43,7 @@ impl Shell {
         }
         let Some(mono) = self
             .active_title_tab(cx)
-            .filter(|tab| matches!(tab, TitleTab::Mono { .. }))
+            .filter(|tab| matches!(tab, TitleTab::Sailor { .. }))
         else {
             return target;
         };
@@ -53,7 +53,7 @@ impl Shell {
         self.workspace.mono_tab_pane(mono)
     }
 
-    /// A Mono tab released over a pane, or over another visible Mono.
+    /// A Sailor tab released over a pane, or over another visible Sailor.
     pub(super) fn drop_mono_tab(
         &mut self,
         mono: TitleTab,
@@ -74,7 +74,7 @@ impl Shell {
         self.open_mono_pane(pane, window, cx);
     }
 
-    /// Focus a Mono's pane, showing the tab that holds it.
+    /// Focus a Sailor's pane, showing the tab that holds it.
     pub(super) fn open_mono_pane(
         &mut self,
         pane: i64,
@@ -107,7 +107,7 @@ impl Shell {
         cx.notify();
     }
 
-    /// The focused Mono pane's composer.
+    /// The focused Sailor pane's composer.
     pub(super) fn focus_mono_pane(&self, window: &mut Window, cx: &mut Context<Self>) -> bool {
         let Some(id) = self
             .workspace
@@ -123,7 +123,7 @@ impl Shell {
         true
     }
 
-    /// Opening a Mono that lives in a split focuses its pane instead of
+    /// Opening a Sailor that lives in a split focuses its pane instead of
     /// showing the same chat a second time.
     pub(super) fn redirect_mono_to_pane(&mut self, id: &str, cx: &mut Context<Self>) -> bool {
         let Some(pane) = self.workspace.mono_pane(id) else {
@@ -152,8 +152,8 @@ impl Shell {
         })
     }
 
-    /// Panes whose Mono was deleted close; a Mono left alone in its tab
-    /// becomes its Mono tab again, shown when it had focus.
+    /// Panes whose Sailor was deleted close; a Sailor left alone in its tab
+    /// becomes its Sailor tab again, shown when it had focus.
     pub(super) fn settle_mono_panes(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if self.workspace.mono_panes.is_empty() {
             return;
@@ -183,7 +183,7 @@ impl Shell {
         self.persist(cx);
     }
 
-    /// A Mono pane: its split header over the Mono's chat.
+    /// A Sailor pane: its split header over the Sailor's chat.
     pub(super) fn mono_pane_surface(
         &mut self,
         pane: i64,
@@ -215,7 +215,7 @@ impl Shell {
     pub(super) fn mono_pane_mark(&self, pane: i64, cx: &App) -> Option<PaneMark> {
         let id = self.mono_pane_id(pane)?;
         let mono = self.monos.as_ref()?.read(cx).roster.get(id)?.clone();
-        Some(PaneMark::Mono(mono.mascot, mono.color))
+        Some(PaneMark::Sailor(mono.mascot, mono.color))
     }
 }
 
@@ -262,8 +262,8 @@ mod tests {
                 mono
             })
             .unwrap();
-        let TitleTab::Mono { id, .. } = mono.clone() else {
-            panic!("expected a Mono");
+        let TitleTab::Sailor { id, .. } = mono.clone() else {
+            panic!("expected a Sailor");
         };
         let visual = &mut VisualTestContext::from_window(window.into(), cx);
         visual.run_until_parked();
@@ -280,7 +280,7 @@ mod tests {
                 let pane = shell
                     .workspace
                     .mono_pane(&id)
-                    .expect("the Mono joined the split");
+                    .expect("the Sailor joined the split");
                 assert_eq!(shell.workspace.layout(first).leaf_ids(), [first, pane]);
                 assert_eq!(shell.workspace.active, Some(pane));
                 assert!(!shell.mono_active(cx));
@@ -298,7 +298,7 @@ mod tests {
                 ))
                 .is_some()
         );
-        // Opening the Mono from elsewhere focuses its pane instead.
+        // Opening the Sailor from elsewhere focuses its pane instead.
         window
             .update(visual, |shell, w, cx| {
                 shell.open(first, w, cx);
@@ -312,7 +312,7 @@ mod tests {
                 assert_eq!(shell.workspace.active, Some(mono_pane));
             })
             .unwrap();
-        // Closing the conversation's pane leaves the Mono as its own tab.
+        // Closing the conversation's pane leaves the Sailor as its own tab.
         window
             .update(visual, |shell, w, cx| shell.close_pane(first, w, cx))
             .unwrap();
@@ -346,8 +346,8 @@ mod tests {
                 shell.active_title_tab(cx).unwrap()
             })
             .unwrap();
-        let TitleTab::Mono { id, .. } = mono.clone() else {
-            panic!("expected a Mono");
+        let TitleTab::Sailor { id, .. } = mono.clone() else {
+            panic!("expected a Sailor");
         };
         let visual = &mut VisualTestContext::from_window(window.into(), cx);
         visual.run_until_parked();
@@ -364,7 +364,7 @@ mod tests {
                 let pane = shell
                     .workspace
                     .mono_pane(&id)
-                    .expect("the Mono became a pane");
+                    .expect("the Sailor became a pane");
                 let key = shell.workspace.tab_of(first).unwrap();
                 assert_eq!(shell.workspace.layout(key).leaf_ids(), [first, pane]);
                 assert_eq!(shell.workspace.active, Some(first));
@@ -372,7 +372,7 @@ mod tests {
                 assert_eq!(shell.visible_tabs(cx), [TitleTab::Session(key)]);
             })
             .unwrap();
-        // Its header pulls it back onto the strip as the Mono tab.
+        // Its header pulls it back onto the strip as the Sailor tab.
         let pane = window
             .update(visual, |shell, _, _| {
                 shell.workspace.mono_pane(&id).unwrap()

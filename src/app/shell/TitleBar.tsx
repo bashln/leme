@@ -78,7 +78,7 @@ const APP_VIEW_ICONS = {
 export type Tab = {
   id: string;
   appView?: AppView;
-  /** A Mono open as a tab; its name is the title. */
+  /** A Sailor open as a tab; its name is the title. */
   mono?: { mascot: string; color: string; status: MonoState["status"] };
   /** Project folder name, e.g. `agent-terminal`. */
   project: string;
@@ -116,7 +116,7 @@ type Props = {
   activeId: string;
   cwd: string;
   /**
-   * The Mono filling the main area. It takes the tabs' place, and nothing
+   * The Sailor filling the main area. It takes the tabs' place, and nothing
    * project-scoped belongs beside it.
    */
   mono?: { look: MonoLook; state: MonoState };
@@ -125,11 +125,11 @@ type Props = {
    * breadcrumb and actions.
    */
   content?: ReactNode;
-  /** Shows or hides the Mono's overview panel beside its chat. */
+  /** Shows or hides the Sailor's overview panel beside its chat. */
   onToggleMonoOverview?: () => void;
   monoOverviewOpen?: boolean;
   onOpenMonoSettings?: () => void;
-  /** The full-height Mono panel owns these while it is open. */
+  /** The full-height Sailor panel owns these while it is open. */
   hideWindowControls?: boolean;
   projectRailOpen?: boolean;
   sessionSidebarOpen?: boolean;
@@ -670,7 +670,7 @@ export function TabVisitNav({
   );
 }
 
-/** A Mono's overview toggle and settings, beside its conversation. */
+/** A Sailor's overview toggle and settings, beside its conversation. */
 export function MonoViewActions({
   name,
   overviewOpen,
@@ -1049,7 +1049,7 @@ function TitleBarComponent({
     railClosed &&
     Boolean(onOpenInbox || onOpenNotes || onOpenSettings);
   const showRightPanelToggle = inset && Boolean(onToggleRightPanel);
-  // A Mono's own overview holds its changes; app views have none beside them.
+  // A Sailor's own overview holds its changes; app views have none beside them.
   const rightPanelOff = !!mono || rightPanelUnavailable;
   const changesDot = rightPanelDot && !rightPanelOff;
   const trailingControls =
@@ -1167,7 +1167,7 @@ function TitleBarComponent({
       ) : compactRail ? (
         <div
           data-compact-title-nav
-          // A full Mono's title bar starts beside the 48px compact rail.
+          // A full Sailor's title bar starts beside the 48px compact rail.
           className={`flex shrink-0 items-center ${
             trafficLightsVisible ? (mono ? "pl-[22px]" : "pl-[70px]") : "pl-1.5"
           }`}
@@ -1368,7 +1368,7 @@ function TitleBarComponent({
 
 export const TitleBar = memo(TitleBarComponent);
 
-/** In a Mono's view the title bar names it and shows its status. */
+/** In a Sailor's view the title bar names it and shows its status. */
 function MonoTitle({ look, state }: { look: MonoLook; state: MonoState }) {
   return (
     <div

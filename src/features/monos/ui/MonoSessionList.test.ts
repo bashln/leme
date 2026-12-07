@@ -229,7 +229,7 @@ it("holds a loading card's place invisibly, and shows a known one at once when r
     ]),
   );
   expect(container.textContent).toContain("Cached review");
-  // Switching Monos remounts the list; the card comes straight back.
+  // Switching Crew remounts the list; the card comes straight back.
   act(() => root.unmount());
   root = createRoot(container);
   vi.mocked(listSessionsByProject).mockReturnValue(new Promise(() => {}));

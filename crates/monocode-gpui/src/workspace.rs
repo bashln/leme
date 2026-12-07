@@ -29,13 +29,13 @@ impl AppView {
     }
 }
 
-/// The title strip has one order, including conversations, app views and Monos.
+/// The title strip has one order, including conversations, app views and Crew.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub(crate) enum TitleTab {
     Session(i64),
     Search,
     App(AppView),
-    Mono {
+    Sailor {
         id: String,
         project: String,
         worktree: String,
@@ -46,7 +46,7 @@ impl TitleTab {
     pub fn session(&self) -> Option<i64> {
         match self {
             Self::Session(id) => Some(*id),
-            Self::Mono { .. } | Self::Search | Self::App(_) => None,
+            Self::Sailor { .. } | Self::Search | Self::App(_) => None,
         }
     }
 }
@@ -112,8 +112,8 @@ pub(crate) struct Workspace {
     /// Independent file panes use negative IDs in the layout tree. Their
     /// originating session supplies project/worktree scope and Add to Chat.
     pub review_owners: HashMap<i64, i64>,
-    /// Monos dragged into a split, by their negative pane IDs. Each keeps the
-    /// Mono tab it came from, which it becomes again once it stands alone.
+    /// Crew dragged into a split, by their negative pane IDs. Each keeps the
+    /// Sailor tab it came from, which it becomes again once it stands alone.
     pub mono_panes: HashMap<i64, TitleTab>,
     /// Terminals pulled out of a dock into a split or onto the title strip,
     /// by their negative pane IDs. Like file panes, each borrows its owner
@@ -480,7 +480,7 @@ impl Workspace {
         known.extend(state.review_owners.keys().copied());
         let owners = &state.review_owners;
         state.mono_panes.retain(|id, mono| {
-            *id < 0 && !owners.contains_key(id) && matches!(mono, TitleTab::Mono { .. })
+            *id < 0 && !owners.contains_key(id) && matches!(mono, TitleTab::Sailor { .. })
         });
         known.extend(state.mono_panes.keys().copied());
         let (owners, monos) = (&state.review_owners, &state.mono_panes);
@@ -724,7 +724,7 @@ impl Workspace {
     pub fn is_detached_pane(&self, id: i64) -> bool {
         self.review_owners.contains_key(&id) || self.terminal_panes.contains_key(&id)
     }
-    /// File, Mono and terminal panes share the negative IDs below every
+    /// File, Sailor and terminal panes share the negative IDs below every
     /// session.
     pub fn next_pane_id(&self) -> i64 {
         self.review_owners
@@ -739,11 +739,11 @@ impl Workspace {
     }
     pub fn mono_pane(&self, mono: &str) -> Option<i64> {
         self.mono_panes.iter().find_map(|(pane, tab)| {
-            matches!(tab, TitleTab::Mono { id, .. } if id == mono).then_some(*pane)
+            matches!(tab, TitleTab::Sailor { id, .. } if id == mono).then_some(*pane)
         })
     }
     /// The pane that scopes a tab to a project: its focus, unless that is a
-    /// Mono, which works across projects.
+    /// Sailor, which works across projects.
     pub fn scope_pane(&self, tab: i64) -> i64 {
         let focus = self.tab_focus(tab);
         if !self.mono_panes.contains_key(&focus) {
@@ -836,7 +836,7 @@ impl Workspace {
         };
         let focus = self.focused.remove(&tab);
         self.layouts.remove(&tab);
-        // A tab is keyed by a conversation when it holds one, never a Mono.
+        // A tab is keyed by a conversation when it holds one, never a Sailor.
         let key = if layout.contains(tab) && !self.mono_panes.contains_key(&tab) {
             tab
         } else {
@@ -965,9 +965,9 @@ impl Workspace {
         self.focused.insert(key, focus);
         self.active = Some(focus);
     }
-    /// A Mono tab dropped on a pane edge leaves the strip for the split.
+    /// A Sailor tab dropped on a pane edge leaves the strip for the split.
     pub fn place_mono(&mut self, mono: TitleTab, target: i64, edge: Edge) -> Option<i64> {
-        if !matches!(mono, TitleTab::Mono { .. }) || self.tab_of(target).is_none() {
+        if !matches!(mono, TitleTab::Sailor { .. }) || self.tab_of(target).is_none() {
             return None;
         }
         let pane = self.next_pane_id();
@@ -977,7 +977,7 @@ impl Workspace {
         self.place(pane, target, edge);
         Some(pane)
     }
-    /// The visible Mono becomes a split's first pane, its tab keeping its
+    /// The visible Sailor becomes a split's first pane, its tab keeping its
     /// slot, so a tab or pane can be dropped beside it.
     pub fn mono_tab_pane(&mut self, mono: TitleTab) -> i64 {
         let pane = self.next_pane_id();
@@ -999,8 +999,8 @@ impl Workspace {
         self.active = Some(pane);
         pane
     }
-    /// A Mono pane left alone in its tab becomes its Mono tab again, in the
-    /// same slot; one no tab holds is forgotten. Returns the Mono when it
+    /// A Sailor pane left alone in its tab becomes its Sailor tab again, in the
+    /// same slot; one no tab holds is forgotten. Returns the Sailor when it
     /// had focus, for the caller to show.
     pub fn settle_mono_panes(&mut self) -> Option<TitleTab> {
         let mut focused = None;
@@ -1326,7 +1326,7 @@ mod tests {
         assert_eq!(h.back.len(), 50);
     }
     fn mono(id: &str) -> TitleTab {
-        TitleTab::Mono {
+        TitleTab::Sailor {
             id: id.into(),
             project: "/work".into(),
             worktree: "/work".into(),
@@ -1342,14 +1342,14 @@ mod tests {
         assert!(pane < 0);
         assert_eq!(s.layout(1).leaf_ids(), vec![1, pane]);
         assert_eq!(s.active, Some(pane));
-        assert_eq!(s.scope_pane(1), 1, "a Mono never scopes its tab");
+        assert_eq!(s.scope_pane(1), 1, "a Sailor never scopes its tab");
         assert_eq!(
             s.title_order,
             vec![TitleTab::Session(1), TitleTab::Session(2)]
         );
         assert_eq!(s.mono_pane("m"), Some(pane));
         assert_eq!(s.settle_mono_panes(), None);
-        // Restarting keeps the Mono in its split.
+        // Restarting keeps the Sailor in its split.
         let saved = serde_json::to_string(&s).unwrap();
         let restored = Workspace::restore(
             Some(&saved),
@@ -1358,7 +1358,7 @@ mod tests {
         );
         assert_eq!(restored.layout(1).leaf_ids(), vec![1, pane]);
         assert_eq!(restored.mono_pane("m"), Some(pane));
-        // Detached to the strip, it is the Mono tab again in the same slot.
+        // Detached to the strip, it is the Sailor tab again in the same slot.
         s.detach(pane, 1);
         assert_eq!(s.settle_mono_panes(), Some(mono("m")));
         assert_eq!(
@@ -1383,12 +1383,12 @@ mod tests {
         assert_eq!(s.layout(1).leaf_ids(), vec![1, pane]);
         assert_eq!(s.title_order, vec![TitleTab::Session(1)]);
         assert_eq!(s.settle_mono_panes(), None);
-        // Closing the conversation's pane leaves the Mono on its own.
+        // Closing the conversation's pane leaves the Sailor on its own.
         assert!(s.close_pane(1));
         assert_eq!(s.settle_mono_panes(), Some(mono("m")));
         assert_eq!(s.title_order, vec![mono("m")]);
         assert!(s.tabs.is_empty());
-        // A closed tab forgets its Mono pane.
+        // A closed tab forgets its Sailor pane.
         s.open(1);
         s.place_mono(mono("m"), 1, Edge::Bottom);
         s.close(1);

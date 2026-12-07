@@ -963,14 +963,14 @@ pub fn harness_spawn(
                 crate::codex_mono_store::prepare(&app, account.as_ref().map(|a| a.id.as_str()))?;
             let private_path = serde_json::to_string(&store.home).map_err(|e| e.to_string())?;
             // Explicit config takes precedence over CODEX_SQLITE_HOME. Override
-            // both so a user's sqlite_home cannot index Monos in the Codex app.
+            // both so a user's sqlite_home cannot index Crew in the Codex app.
             cmd.env("CODEX_HOME", &store.home)
                 .env("CODEX_SQLITE_HOME", &store.home)
                 .args(["-c", &format!("sqlite_home={private_path}")]);
             Some(Arc::new(store))
         }
         Some(_) => {
-            return Err("Private Mono storage is only supported for Codex app-server".into())
+            return Err("Private Sailor storage is only supported for Codex app-server".into())
         }
     };
 

@@ -493,7 +493,7 @@ impl Protocol {
                         && lifecycle::recoverable_codex_resume(&message)
                     {
                         if self.request.settings.mono.is_some() {
-                            return Err("The saved Mono Codex context could not be resumed. Retry to keep its saved context.".into());
+                            return Err("The saved Sailor Codex context could not be resumed. Retry to keep its saved context.".into());
                         }
                         self.request.provider_id = None;
                         return self.frame(json!({"id":1,"result":{}}), stdin);
@@ -1911,7 +1911,7 @@ mod tests {
     fn a_monos_rules_reach_codex_as_developer_instructions() {
         let mut p = protocol(Kind::Codex);
         p.request.settings.mono = Some(crate::agent::MonoContext {
-            mono: crate::mono::Mono {
+            mono: crate::mono::Sailor {
                 projects: vec!["/repo".into()],
                 ..Default::default()
             },

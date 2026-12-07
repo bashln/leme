@@ -410,9 +410,9 @@ type Props = {
   updateNotice?: InstalledUpdate | null;
   onOpenWhatsNew?: (version: string) => void;
   onDismissUpdate?: () => void;
-  /** The Monos on the rail; absent while Monos are off. */
+  /** The Crew on the rail; absent while the crew is off. */
   monos?: MonoRailProps;
-  /** A Mono fills the main area, which has no project sidebar. */
+  /** A Sailor fills the main area, which has no project sidebar. */
   monoViewActive?: boolean;
 };
 
@@ -787,7 +787,7 @@ function SidebarComponent({
       inWorktreeFocus(session, focusedWorktree),
   );
   // Sessions saved hidden still show when a listed session started them:
-  // /operator launches were once hidden like a Mono's by mistake. A Mono's
+  // /operator launches were once hidden like a Sailor's by mistake. A Sailor's
   // chat is never listed, so its hidden launches stay hidden.
   const shownSessionIds = new Set(
     listableSessions
@@ -983,7 +983,7 @@ function SidebarComponent({
     notesActive ||
     automationsActive ||
     settingsOpen;
-  // A remembered Mono sits underneath these views; select it only while visible.
+  // A remembered Sailor sits underneath these views; select it only while visible.
   const railMonos = monos
     ? { ...monos, activeId: otherViewActive ? undefined : monos.activeId }
     : undefined;
@@ -2669,7 +2669,7 @@ function SidebarComponent({
           }
         >
           {navList}
-          {/* The project's Monos, above its folders. */}
+          {/* The project's Crew, above its folders. */}
           {inset && railMonos && inProject ? (
             <MonoRailSection {...railMonos} project={cwd} />
           ) : null}
@@ -3584,9 +3584,9 @@ function CompactProjectRail({
   onTogglePanel?: () => void;
   onLeaveActive?: () => void;
   titleBarAbove: boolean;
-  /** Monos have no row here, so the project button lists them too. */
+  /** Crew have no row here, so the project button lists them too. */
   monos?: MonoRailProps;
-  /** A Mono fills the main area: no workspace tab is the current one. */
+  /** A Sailor fills the main area: no workspace tab is the current one. */
   monoViewActive?: boolean;
 }) {
   const monosSnap = useSyncExternalStore(subscribeMonos, monosSnapshot);
@@ -3603,7 +3603,7 @@ function CompactProjectRail({
   const pickerMonos = useMemo((): PickerMonos | undefined => {
     if (!monos) return undefined;
     return {
-      // Pinned Monos have their own buttons; the picker keeps "New mono".
+      // Pinned Crew have their own buttons; the picker keeps "New mono".
       items: monosPinned ? [] : monoItems,
       activeId: monos.activeId,
       onOpen: monos.onOpen,
@@ -3662,7 +3662,7 @@ function CompactProjectRail({
           <>
             <div
               role="group"
-              aria-label="Monos"
+              aria-label="Crew"
               data-compact-rail-monos
               className="flex flex-col items-center gap-1.5"
             >
@@ -4249,7 +4249,7 @@ const NO_STARTED_SESSIONS: {
  * Sessions started through the app CLI are named `app-<caller>-<request>`, so
  * each finds its caller among the listed sessions. One a started session
  * started in turn joins the same top-level session. Sessions whose caller is
- * not listed, such as a Mono's, stay where they are.
+ * not listed, such as a Sailor's, stay where they are.
  */
 export function groupStartedSessions<T extends { id: string }>(
   sessions: readonly T[],

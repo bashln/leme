@@ -288,7 +288,7 @@ export function useColors() {
 }
 
 /**
- * An accent for everything inside, over the app's: a Mono's chat drawn in
+ * An accent for everything inside, over the app's: a Sailor's chat drawn in
  * the colour picked for it. `#rrggbb`, or null for the app's own.
  */
 export const AccentOverride = createContext<string | null>(null);

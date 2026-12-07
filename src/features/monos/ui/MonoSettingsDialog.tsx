@@ -63,7 +63,7 @@ type Props = {
 };
 
 /**
- * Who the Mono is and how it works, in a dialog of its own: its name, face,
+ * Who the Sailor is and how it works, in a dialog of its own: its name, face,
  * model and projects under General, then its soul and memory.
  */
 export function MonoSettingsDialog({
@@ -248,7 +248,7 @@ function GeneralSection({
           <ConfirmReset
             label="Reset conversation"
             title={`Reset ${agent.name}'s conversation?`}
-            body="All messages in this Mono's conversation will be deleted and any active reply will be stopped. This can't be undone."
+            body="All messages in this Sailor's conversation will be deleted and any active reply will be stopped. This can't be undone."
             kept="Its soul, memory and habits will be kept."
             failure="Could not reset the conversation."
             onConfirm={onReset}
@@ -334,7 +334,7 @@ function SettingRow({
   );
 }
 
-/** The Mono's face, which opens its mascots and colors in a popover. */
+/** The Sailor's face, which opens its mascots and colors in a popover. */
 function LookButton({ monoId, agent }: { monoId: string; agent: MonoLook }) {
   const [open, setOpen] = useState(false);
   const anchor = useRef<HTMLButtonElement>(null);
@@ -391,7 +391,7 @@ function LookButton({ monoId, agent }: { monoId: string; agent: MonoLook }) {
   );
 }
 
-/** The Mono's name, edited in place; empty goes back to its mascot's name. */
+/** The Sailor's name, edited in place; empty goes back to its mascot's name. */
 function NameField({ monoId, fallback }: { monoId: string; fallback: string }) {
   const saved = () => findMono(monoId)?.name ?? "";
   const [draft, setDraft] = useState(saved);

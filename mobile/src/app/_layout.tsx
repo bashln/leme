@@ -84,7 +84,7 @@ const screenOptions = (colors: Palette) => ({
     animation: "default",
     gestureEnabled: true,
   } satisfies NativeStackNavigationOptions,
-  // A Mono's session over its chat: a session's header, presented as a
+  // A Sailor's session over its chat: a session's header, presented as a
   // modal the way a file opens.
   sessionSheet: {
     ...nativeHeader(colors),
@@ -166,7 +166,7 @@ export default function RootLayout() {
 function LinkedWorkspace() {
   const connection = useConnection();
   const { screens } = useNavigationLook();
-  // Monos only: no drawer, and the frame stands aside for the list and for
+  // Crew only: no drawer, and the frame stands aside for the list and for
   // each chat's own frame.
   const [monoOnly] = useMonoOnlyLayout();
   // Switching layouts: covered while the app starts over in the new one.
@@ -187,7 +187,7 @@ function LinkedWorkspace() {
                   over the rest as native modals; everything else swaps in place,
                   as a plain slot did. */}
               <Stack screenOptions={{ headerShown: false, animation: "none" }}>
-                {/* Monos only: the list and each chat under native headers, a
+                {/* Crew only: the list and each chat under native headers, a
                     chat pushing over the list as a session does over its
                     project, its buttons morphing as it goes. */}
                 <Stack.Screen

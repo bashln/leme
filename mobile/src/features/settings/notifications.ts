@@ -3,13 +3,13 @@ import { useSyncExternalStore } from "react";
 
 /**
  * What this phone is notified of: the desktop's agent categories
- * (NOTIFICATION_CATEGORIES in notificationPreferences.ts), and what Monos
+ * (NOTIFICATION_CATEGORIES in notificationPreferences.ts), and what Crew
  * say, each on until turned off.
  */
 export const NOTIFICATION_CATEGORIES = [
   { id: "agentInput", label: "Approvals and questions" },
   { id: "agentFinished", label: "Agent finished" },
-  { id: "monoMessages", label: "Messages from Monos" },
+  { id: "monoMessages", label: "Messages from Crew" },
 ] as const;
 
 export type NotificationCategory =

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ModelList } from "@/features/models/ModelPicker";
 import { monoConversationId } from "@/features/workspace/WorkspaceProvider";
 
-// The Mono's model, picked from every provider's, pushed inside its profile
+// The Sailor's model, picked from every provider's, pushed inside its profile
 // rather than in a sheet of its own; searched from the header.
 export default function MonoModelScreen() {
   const { monoId } = useLocalSearchParams<{ monoId: string }>();

@@ -347,7 +347,7 @@ function groupTranscriptTurns(
     if (block.internal && !managed) {
       if (isMonoCompletionPrompt(block)) {
         if (current.length > 0) turns.push(current);
-        // Mono replies need a stable turn before their first output arrives.
+        // Sailor replies need a stable turn before their first output arrives.
         // Keep the hidden prompt as its identity and timing, not visible text.
         current = retainCompletionPrompts ? [block] : [];
       }
@@ -386,7 +386,7 @@ export function joinedTurnStart(
   return undefined;
 }
 
-/** The hidden turn the app writes when a session a Mono launched finishes. */
+/** The hidden turn the app writes when a session a Sailor launched finishes. */
 export function isMonoCompletionPrompt(block: Block): boolean {
   // Older completion deliveries lost their marker but kept the receipt ID.
   return (
@@ -409,7 +409,7 @@ export function opensNewStretch(at: number, previousAt?: number): boolean {
   );
 }
 
-/** When the latest run in a Mono turn started, for measuring the gap after it. */
+/** When the latest run in a Sailor turn started, for measuring the gap after it. */
 export function monoTurnLatestStart(turn: Block[]): number | undefined {
   let latest = turn[0].monoHabit?.at ?? turn[0].startedAt;
   for (const block of turn) {
@@ -424,7 +424,7 @@ export function monoTurnLatestStart(turn: Block[]): number | undefined {
 }
 
 /**
- * The Mono chat's turns. A reply the Mono sends on its own, after a session it
+ * The Sailor chat's turns. A reply the Sailor sends on its own, after a session it
  * launched finishes, continues the message above it: one header, one answer,
  * one set of actions. Only a new stretch, which gets its own day and time,
  * starts a fresh message.
@@ -450,7 +450,7 @@ export function groupMonoChatTurns(
   return groups;
 }
 
-/** The runs a merged Mono turn holds, each opened by its own prompt. */
+/** The runs a merged Sailor turn holds, each opened by its own prompt. */
 export function monoTurnRuns(turn: Block[]): Block[][] {
   const runs: Block[][] = [];
   turn.forEach((block, index) => {
@@ -538,7 +538,7 @@ export function groupTurnItems(
 }
 
 /**
- * A Mono keeps its process, including the opening message, in the activity
+ * A Sailor keeps its process, including the opening message, in the activity
  * trail. Live prose stays there until the user joins the running turn; replies
  * after a delivered follow-up stay visible even when more work arrives.
  * Settling reveals the trailing reply for uninterrupted turns.

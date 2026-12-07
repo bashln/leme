@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 
 import { useConnection } from "@/features/connection/ConnectionProvider";
 
-/** A Mono's details, as the desktop's Overview tab has them (mono.profile). */
+/** A Sailor's details, as the desktop's Overview tab has them (mono.profile). */
 export type MonoProfile = {
   /** What it's doing now, e.g. "Working on Fix the composer" or "Idle · last active 2h ago". */
   status: string;

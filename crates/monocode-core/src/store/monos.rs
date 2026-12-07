@@ -2,7 +2,7 @@ use super::{Session, Store};
 use rusqlite::OptionalExtension;
 
 impl Store {
-    /// Look up an existing Mono conversation independently of the sidebar.
+    /// Look up an existing Sailor conversation independently of the sidebar.
     /// Hidden sessions are valid conversations and must never be replaced.
     pub fn mono_session(&self, id: i64) -> Result<Option<Session>, String> {
         if !self.uses_monocode_schema() {
@@ -128,7 +128,7 @@ impl Store {
             .optional()
             .map_err(|e| e.to_string())
     }
-    /// Metadata comes from the saved conversation, in both indexed Mono history
+    /// Metadata comes from the saved conversation, in both indexed Sailor history
     /// and older sessions.blocks_json. No provider rollout is opened here.
     pub fn mono_work(&self, id: i64) -> Result<Option<crate::mono::Work>, String> {
         if !self.uses_monocode_schema() {
@@ -144,7 +144,7 @@ impl Store {
                     |r| r.get::<_, bool>(0),
                 )
                 .map_err(|e| e.to_string())?;
-        // Return only references and confirmed app receipts from SQLite. A Mono
+        // Return only references and confirmed app receipts from SQLite. A Sailor
         // can have megabytes of prose/tools; none of that crosses this boundary.
         let source = if indexed {
             "SELECT block_json AS block,seq FROM mono_blocks WHERE session_id=?1"
@@ -176,7 +176,7 @@ impl Store {
         let mut documents: Vec<crate::mono::Document> = Vec::new();
         let mut launches = Vec::new();
         for block in &blocks {
-            // Native visuals published in the Mono's chat are its visual documents.
+            // Native visuals published in the Sailor's chat are its visual documents.
             if let Some(document) = crate::mono::work::visual_document(block) {
                 if let Some(old) = documents.iter_mut().find(|d| d.id == document.id) {
                     *old = crate::mono::Document {

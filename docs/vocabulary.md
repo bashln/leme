@@ -23,5 +23,5 @@ product.
   locale, every store listing.
 - Feature names in the UI follow this table. A new noun gets a line here before
   it appears in code.
-- The existing upstream feature called "Monos" is renamed to **Crew** once the
-  feature is touched for another reason.
+- The upstream feature formerly called "Monos" is **Crew** in the product. The
+  singular is **Sailor**. Internal identifiers keep the old name on purpose.

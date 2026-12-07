@@ -97,7 +97,7 @@ pub(super) fn configure(command: &mut Command, request: &Request) -> Result<(), 
 }
 
 impl Protocol {
-    /// The native visual tools, plus a Mono's app tool.
+    /// The native visual tools, plus a Sailor's app tool.
     fn mcp_servers(&self) -> Value {
         let settings = &self.request.settings;
         let mut servers = crate::visual_bridge::acp_servers(&settings.environment);

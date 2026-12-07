@@ -692,7 +692,7 @@ impl Store {
             result
         }
     }
-    /// The cursor for the turns before `load`'s rows, when a Mono's history
+    /// The cursor for the turns before `load`'s rows, when a Sailor's history
     /// is paged rather than loaded whole.
     pub fn history_before(&self, session: i64) -> Result<Option<i64>, String> {
         if self.shared.is_none() || self.remote_session(session)?.is_some() {

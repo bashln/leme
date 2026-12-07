@@ -1426,7 +1426,7 @@ impl ModelList {
 
 pub(crate) enum ProjectPicked {
     Project(String),
-    Mono(String),
+    Sailor(String),
     New,
     Remote,
 }
@@ -1544,7 +1544,7 @@ impl ProjectPicker {
     fn pick(&mut self, ix: usize, cx: &mut Context<Self>) {
         let monos = self.matching_monos(cx);
         if let Some(mono) = monos.get(ix) {
-            cx.emit(ProjectPicked::Mono(mono.id.clone()));
+            cx.emit(ProjectPicked::Sailor(mono.id.clone()));
         } else if let Some(path) = self
             .matches(cx)
             .into_iter()
@@ -1586,7 +1586,7 @@ impl Render for ProjectPicker {
                         move || format!("project-picker-mono-{id}")
                     })
                     .role(Role::ListBoxOption)
-                    .aria_label(format!("{}, Mono", mono.name))
+                    .aria_label(format!("{}, Sailor", mono.name))
                     .aria_selected(current)
                     .cursor_pointer()
                     .flex_shrink_0()
@@ -1636,7 +1636,7 @@ impl Render for ProjectPicker {
                             .flex_shrink_0()
                             .text_size(px(11.))
                             .text_color(content(0.4))
-                            .child("Mono"),
+                            .child("Sailor"),
                     )
                     .on_hover(cx.listener(move |this, hovered: &bool, _, cx| {
                         if *hovered {
@@ -1775,7 +1775,7 @@ impl Render for ProjectPicker {
                     .aria_label(if self.monos.is_empty() {
                         "Projects"
                     } else {
-                        "Monos and projects"
+                        "Crew and projects"
                     })
                     .flex_1()
                     .min_h_0()

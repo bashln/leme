@@ -275,7 +275,7 @@ fn mono_steered_bubbles_align_and_stay_together_after_the_answer_and_reload(
                 view.streaming(true, cx);
                 view.patch(
                     0,
-                    // The Mono is still thinking: nothing said yet.
+                    // The Sailor is still thinking: nothing said yet.
                     vec![row("user", "what"), row("assistant", "")],
                     cx,
                 );
@@ -347,10 +347,10 @@ fn mono_steered_bubbles_align_and_stay_together_after_the_answer_and_reload(
                 .enumerate()
                 .filter(|(_, row)| matches!(row.body, Body::WorkLine { .. }))
                 .collect();
-            assert_eq!(headers.len(), 1, "one Mono reply for the whole burst");
+            assert_eq!(headers.len(), 1, "one Sailor reply for the whole burst");
             assert!(
                 users[1].0 < headers[0].0,
-                "both user messages stay before the Mono reply"
+                "both user messages stay before the Sailor reply"
             );
             assert_eq!(view.mono_group_start(3), 1);
             let (response, _) = view.response_rows(1);
@@ -429,7 +429,7 @@ fn a_steer_after_the_mono_spoke_reads_in_order_as_a_new_turn(cx: &mut TestAppCon
     });
     view.update(cx, |view, cx| {
         // Provider-side the steer joins the running turn; on screen it follows
-        // the Mono's opening sentence, and the rest of the reply comes after it.
+        // the Sailor's opening sentence, and the rest of the reply comes after it.
         view.turns.insert(
             3,
             monocode_core::agent::TurnInfo {
@@ -470,7 +470,7 @@ fn a_steer_after_the_mono_spoke_reads_in_order_as_a_new_turn(cx: &mut TestAppCon
                 .filter(|r| matches!(r.body, Body::WorkLine { .. }))
                 .count(),
             2,
-            "the Mono's words after the steer open a new turn"
+            "the Sailor's words after the steer open a new turn"
         );
         assert!(!view.stacks_on_next(0));
     });
@@ -514,11 +514,11 @@ fn mono_follow_ups_stay_above_thinking_until_the_final_answer(cx: &mut TestAppCo
                 .position(|r| matches!(r.body, Body::WorkLine { turn: 1, .. }))
                 .unwrap();
             if spoke {
-                // Once the Mono has said something, the chat reads in order.
+                // Once the Sailor has said something, the chat reads in order.
                 assert!(!view.stacks_on_next(0));
                 assert!(
                     pending > thinking,
-                    "a message sent after the Mono spoke follows its words"
+                    "a message sent after the Sailor spoke follows its words"
                 );
             } else {
                 assert!(
@@ -1214,7 +1214,7 @@ fn mono_badge_ticker_tracks_work_at_the_top_of_the_turn(cx: &mut TestAppContext)
         ),
         ("Read", r#"{"file_path":"notes.md"}"#, "Reading file…"),
         ("Write", r#"{"file_path":"notes.md"}"#, "Editing file…"),
-        ("Grep", r#"{"pattern":"Mono"}"#, "Exploring project…"),
+        ("Grep", r#"{"pattern":"Sailor"}"#, "Exploring project…"),
     ] {
         window
             .update(cx, |view, _, cx| {
@@ -1316,7 +1316,7 @@ fn mono_reply_dividers_separate_messages_and_let_cards_do_the_job(cx: &mut TestA
                     assert_eq!(
                         dividers,
                         usize::from(mono && card.is_none()),
-                        "Mono={mono}, ending={card:?}"
+                        "Sailor={mono}, ending={card:?}"
                     );
                 }
             });
@@ -1541,7 +1541,7 @@ fn mono_notifications_show_only_the_final_message_live_and_after_reload(cx: &mut
                 view.patch(
                     report - 1,
                     vec![
-                        row("mono-system", "[Scheduled Mono report]"),
+                        row("mono-system", "[Scheduled Sailor report]"),
                         row("assistant", "The daily check is complete."),
                     ],
                     cx,

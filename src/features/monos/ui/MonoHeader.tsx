@@ -14,7 +14,7 @@ type Props = {
 };
 
 /**
- * Heads the Mono's conversation: the mascot stands on a name pill,
+ * Heads the Sailor's conversation: the mascot stands on a name pill,
  * like a messaging app's group header, so the thread reads as a chat with
  * someone rather than another session.
  */
