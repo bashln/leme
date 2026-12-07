@@ -21,6 +21,7 @@ Each one is enforced, not remembered.
 | Only workflows we own | `readiness` |
 | A release builds from a tag and installs | Release workflow, verified by running the artifact |
 | The phone app builds | Android workflow, APK artifact |
+| A green dependency update merges without a human | `dependabot-automerge.yml`, merges after the gate passes |
 
 ## Rules
 
