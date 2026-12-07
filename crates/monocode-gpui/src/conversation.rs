@@ -112,7 +112,7 @@ enum ComposerMenu {
     Access,
     Account,
     Workspace,
-    /// A Mono's model setting pill: 0 is effort, then each model control.
+    /// A Sailor's model setting pill: 0 is effort, then each model control.
     Setting(usize),
     /// The commit pill's chevron above the composer.
     GitActions,
@@ -1587,7 +1587,7 @@ impl Conversation {
         if self.needs_history_restore() || self.stopping {
             self.defer_history_action(
                 move |this, cx| {
-                    // Mono callers may configure their live context immediately
+                    // Sailor callers may configure their live context immediately
                     // after installing a transfer. Keep that context at replay.
                     let mono = this.settings.mono.take();
                     let environment = std::mem::take(&mut this.settings.environment);
@@ -2766,7 +2766,7 @@ impl Conversation {
         &mut self,
         cx: &mut Context<Self>,
     ) -> Option<Entity<crate::composer_runner::Runner>> {
-        // A Mono already signs its turns with its own mascot.
+        // A Sailor already signs its turns with its own mascot.
         if self.settings.mono.is_some()
             || cx
                 .try_global::<crate::settings::Preferences>()

@@ -2,14 +2,14 @@ import type { Block, Session } from "../../sessions/model/session";
 import { contextRatio } from "../../sessions/model/contextUsage";
 
 /**
- * A Mono's chat never ends, but the provider session behind it does. Every
+ * A Sailor's chat never ends, but the provider session behind it does. Every
  * turn resends the whole native context, so once it fills most of the model's
  * context window, the next turn quietly starts a fresh provider session.
  * That session gets the soul and memory (see `monoFiles`)
  * plus a brief of where the conversation was: recent exchanges word for word
  * and a line for each earlier one. Nothing is summarized by a model, so a
  * rotation costs nothing and the brief never drifts into a summary of a
- * summary; the full transcript stays in the chat for the Mono to read.
+ * summary; the full transcript stays in the chat for the Sailor to read.
  */
 
 /** Rotate at 80% of the reported window, leaving room for the next turn. */
@@ -57,7 +57,7 @@ export function rotationReason(
   return ratio !== null && ratio >= ROTATE_RATIO ? "context" : undefined;
 }
 
-/** The user's turns and what the Mono finally said in each. */
+/** The user's turns and what the Sailor finally said in each. */
 function exchanges(blocks: readonly Block[], afterId?: string): Exchange[] {
   const after = afterId
     ? blocks.findIndex((block) => block.id === afterId)

@@ -25,7 +25,7 @@ import {
 import { selectedWorkspace } from "@/features/connection/selection";
 import type { ModelCatalog, ModelChoice } from "@/features/models/types";
 import { toWire, type Attachment } from "@/features/sessions/attachments";
-import type { DisplayedQuestionPrompt, Message, UsageLimitState, Mono, MonoSubsessions, Project, QuestionPrompt, QuestionReply, SessionSummary, Turn, TurnItem } from "./types";
+import type { DisplayedQuestionPrompt, Message, UsageLimitState, Sailor, MonoSubsessions, Project, QuestionPrompt, QuestionReply, SessionSummary, Turn, TurnItem } from "./types";
 import { applyFrames, type WatchFrame } from "./watchUpdates";
 /**
  * The workspace: what the desktop has and what can be done with it. Changes
@@ -53,7 +53,7 @@ const sameValue = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringi
 
 type Workspace = {
   projects: Project[];
-  monos: Mono[];
+  monos: Sailor[];
   sessions: SessionSummary[];
   watch: (id: string | null) => void;
   startSession: (
@@ -89,13 +89,13 @@ type Workspace = {
   configureSession: (conversationId: string, choice: Partial<ModelChoice>) => Promise<void>;
   /** Renames a session as the desktop sidebar does; the new title shows at once. */
   renameSession: (session: SessionSummary, title: string) => Promise<void>;
-  /** Every project on the desktop, chosen for this phone or not, as a Mono can work in any. */
+  /** Every project on the desktop, chosen for this phone or not, as a Sailor can work in any. */
   allProjects: Project[];
   /**
-   * Changes a Mono's look or projects. Shown at once, as the desktop's catalog
+   * Changes a Sailor's look or projects. Shown at once, as the desktop's catalog
    * will have it; undone if the desktop refuses.
    */
-  editMono: (mono: Mono, change: MonoChange) => Promise<void>;
+  editMono: (mono: Sailor, change: MonoChange) => Promise<void>;
   /** Deletes a session on the desktop. It leaves every list at once, and comes
    *  back if the desktop refuses. */
   deleteSession: (conversationId: string) => Promise<void>;
@@ -480,7 +480,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
           id,
           items: [
             userItem(id, text, at, attachments),
-            // A Mono's chat shows it thinking at once, as the desktop's turn
+            // A Sailor's chat shows it thinking at once, as the desktop's turn
             // will, so taking that turn over moves nothing on screen.
             ...(conversationId.startsWith("mono:")
               ? [{ type: "header" as const, id: `${id}:header`, live: true, label: "Thinking…", entries: [] }]
@@ -604,7 +604,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     [mutate, refresh],
   );
   const editMono = useCallback(
-    async (mono: Mono, change: MonoChange) => {
+    async (mono: Sailor, change: MonoChange) => {
       const next: Partial<Record<MonoField, unknown>> = {};
       if (change.name !== undefined) next.name = change.name.trim();
       if (change.mascot !== undefined) next.mascot = change.mascot;

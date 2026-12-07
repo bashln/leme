@@ -19,7 +19,7 @@ import { ACCENTS, paletteFor, radii, themedStyles, useColors, useScheme } from "
 
 const TILE_GAP = 10;
 
-// A Mono's look: its name, then which mascot it is and in what colour, as the
+// A Sailor's look: its name, then which mascot it is and in what colour, as the
 // desktop's look editor. Each change shows everywhere at once and saves on the
 // desktop behind it; without the desktop there it can't be changed.
 export default function EditMonoScreen() {
@@ -190,7 +190,7 @@ export default function EditMonoScreen() {
 
       <ChatColor monoId={monoId} />
       {offline ? (
-        <Text style={styles.note}>Connect to your desktop to change this Mono.</Text>
+        <Text style={styles.note}>Connect to your desktop to change this Sailor.</Text>
       ) : null}
     </SettingsPage>
   );
@@ -198,7 +198,7 @@ export default function EditMonoScreen() {
 
 const CHAT_ACCENTS: MonoAccent[] = ["theme", ...(Object.keys(ACCENTS) as MonoAccent[])];
 
-/** The colour this Mono's chat is drawn in, over the app's accent: its
+/** The colour this Sailor's chat is drawn in, over the app's accent: its
  *  bubbles, links and send button. Kept on this phone, so it needs no desktop. */
 function ChatColor({ monoId }: { monoId: string }) {
   const styles = useStyles();

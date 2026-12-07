@@ -15,7 +15,7 @@
 
 ## Product
 
-- [ ] Rename the "Monos" feature to **Crew** (see `docs/vocabulary.md`).
+- [x] Rename the "Monos" feature to **Crew**, singular **Sailor**.
 - [ ] Publish releases under our own name and account
       (`.github/workflows/release.yml`).
 - [ ] Updater: configure endpoint and key with the first release.

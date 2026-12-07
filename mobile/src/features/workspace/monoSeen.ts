@@ -1,7 +1,7 @@
 import Storage from "expo-sqlite/kv-store";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 
-import type { Mono } from "./types";
+import type { Sailor } from "./types";
 
 // What the user last saw of each mono, per desktop: its activity then, so a
 // reply that came after reads as new. Kept on the phone, as the desktop sends
@@ -38,21 +38,21 @@ function subscribe(listener: () => void) {
 
 /** A mono's last reply, as far as the phone can tell; null when it can't,
  *  as when the desktop sends no message for a conversation it hasn't open. */
-function activity(mono: Mono) {
+function activity(mono: Sailor) {
   return mono.lastMessage || mono.lastActiveAt
     ? `${mono.lastActiveAt}\n${mono.lastMessage}`
     : null;
 }
 
 /** Marks the mono's latest as seen, as its chat shows it. */
-export function markMonoSeen(desktop: string | undefined, mono: Mono) {
+export function markMonoSeen(desktop: string | undefined, mono: Sailor) {
   load(desktop);
   const now = activity(mono);
   if (now !== null && seen[mono.id] !== now) save({ ...seen, [mono.id]: now });
 }
 
 /** Marks the mono's latest as not seen, so it reads as new until opened again. */
-export function markMonoUnread(desktop: string | undefined, mono: Mono) {
+export function markMonoUnread(desktop: string | undefined, mono: Sailor) {
   load(desktop);
   if (seen[mono.id] !== "") save({ ...seen, [mono.id]: "" });
 }
@@ -62,7 +62,7 @@ export function markMonoUnread(desktop: string | undefined, mono: Mono) {
  * counts as seen, so a new phone doesn't open to every mono marked; one still
  * working has nothing finished to show yet.
  */
-export function useUnreadMonos(desktop: string | undefined, monos: Mono[]): Set<string> {
+export function useUnreadMonos(desktop: string | undefined, monos: Sailor[]): Set<string> {
   load(desktop);
   const current = useSyncExternalStore(subscribe, () => seen);
   useEffect(() => {

@@ -292,7 +292,7 @@ impl SettingsView {
         let mut rows = Vec::new();
         match &target {
             Target::ResetMono(mono) => {
-                let default = monocode_core::mono::Mono {
+                let default = monocode_core::mono::Sailor {
                     name: String::new(),
                     mascot: mono.mascot.clone(),
                     ..Default::default()
@@ -733,7 +733,7 @@ impl SettingsView {
                 if busy {
                     "Resetting…"
                 } else {
-                    "Reset Mono"
+                    "Reset Sailor"
                 }
             }
             Target::DeleteTree(_) => {

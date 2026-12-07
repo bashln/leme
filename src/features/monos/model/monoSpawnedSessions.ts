@@ -182,7 +182,7 @@ export function monoSpawnedSessions(
   return [...found.values()];
 }
 
-/** Where a launched session stands, for its card in the Mono's chat. */
+/** Where a launched session stands, for its card in the Sailor's chat. */
 export type LaunchedSessionState =
   "working" | "input" | "draft" | "failed" | "stopped" | "done";
 
@@ -203,7 +203,7 @@ export function launchedSessionState(session: Session): LaunchedSessionState {
 
 /**
  * Where a turn's launched sessions go: each after the first reply that came
- * after its launch, so a Mono reporting back later in the same turn writes
+ * after its launch, so a Sailor reporting back later in the same turn writes
  * below them, as it happened. A launch no reply has followed goes at the end.
  */
 export function launchAnchors(

@@ -8,7 +8,7 @@ type Props = {
 };
 
 /**
- * The Monos status line: a dot (accent when it needs you, the project color
+ * The Crew status line: a dot (accent when it needs you, the project color
  * pulsing while it works, grey at rest), the state, and what it is on.
  */
 export function MonoStatus({ state, color, className = "" }: Props) {

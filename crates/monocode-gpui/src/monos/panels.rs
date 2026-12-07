@@ -41,7 +41,7 @@ impl Route {
         }
     }
 }
-/// What a Mono's details panel showed when another Mono was opened.
+/// What a Sailor's details panel showed when another Sailor was opened.
 #[derive(Clone, Debug, PartialEq)]
 pub(super) struct PanelView {
     pub(super) tab: OverviewTab,
@@ -59,7 +59,7 @@ impl Default for PanelView {
 }
 impl PanelView {
     /// The view to show again, keeping only a page whose subject still exists.
-    /// Reviews and habit pages depend on state reloaded per Mono, so they
+    /// Reviews and habit pages depend on state reloaded per Sailor, so they
     /// return to their tab's list.
     pub(super) fn restored(mut self, exists: impl Fn(&Route) -> bool) -> Self {
         self.route = self.route.filter(|route| {
@@ -68,7 +68,7 @@ impl PanelView {
         self
     }
 }
-impl Monos {
+impl Crew {
     pub(super) fn remember_panel_view(&mut self) {
         if let Some(id) = self.active.clone() {
             let view = PanelView {
@@ -276,7 +276,7 @@ struct SubAgent<'a> {
     branch: bool,
     state: AgentState,
 }
-/// A sub-agent the Mono started: who it is (model and provider) first, then
+/// A sub-agent the Sailor started: who it is (model and provider) first, then
 /// what it was asked to do and where.
 fn sub_agent_card(agent: SubAgent) -> Stateful<Div> {
     let kind = Kind::from_id(agent.harness);
@@ -470,12 +470,12 @@ fn empty(message: &str) -> AnyElement {
         .into_any_element()
 }
 struct LookChanged {
-    mono: Mono,
+    mono: Sailor,
 }
 /// Enter in the name field: MonoMenu commits the name and closes.
 struct LookSubmitted;
 struct LookEditor {
-    mono: Mono,
+    mono: Sailor,
     name: Entity<Input>,
     color: Entity<Input>,
     settings: bool,
@@ -487,14 +487,14 @@ struct LookEditor {
 impl EventEmitter<LookChanged> for LookEditor {}
 impl EventEmitter<LookSubmitted> for LookEditor {}
 impl LookEditor {
-    fn new(mono: Mono, cx: &mut Context<Self>) -> Self {
+    fn new(mono: Sailor, cx: &mut Context<Self>) -> Self {
         let name = cx.new(|cx| {
-            let mut f = Input::field("Mono name", mono.label(), content(0.45), cx);
+            let mut f = Input::field("Sailor name", mono.label(), content(0.45), cx);
             f.set_text(mono.name.clone(), cx);
             f
         });
         let color = cx.new(|cx| {
-            let mut f = Input::field("Custom Mono color", "#rrggbb", content(0.4), cx);
+            let mut f = Input::field("Custom Sailor color", "#rrggbb", content(0.4), cx);
             f.set_text(format!("#{:06x}", mono.color), cx);
             f
         });
@@ -906,7 +906,7 @@ impl LookEditor {
             .into_any_element()
     }
 }
-impl Monos {
+impl Crew {
     fn open_settings_look(&mut self, id: &str, window: &mut Window, cx: &mut Context<Self>) {
         let Some(mono) = self.roster.get(id).cloned() else {
             return;
@@ -1002,7 +1002,7 @@ impl Monos {
             .map(|f| f.read(cx).content.to_string())
             .unwrap_or_default()
     }
-    pub(super) fn topbar(&self, mono: &Mono, cx: &mut Context<Self>) -> AnyElement {
+    pub(super) fn topbar(&self, mono: &Sailor, cx: &mut Context<Self>) -> AnyElement {
         let id = mono.id.clone();
         div()
             .absolute()
@@ -1012,7 +1012,7 @@ impl Monos {
             .flex()
             .items_center()
             .child(
-                icon_button("mono-settings", "Mono settings", "settings")
+                icon_button("mono-settings", "Sailor settings", "settings")
                     .debug_selector(|| "mono-settings".into())
                     .on_click(cx.listener(move |this, _, window, cx| {
                         this.settings = Some(SettingsSection::General);
@@ -1134,7 +1134,7 @@ impl Monos {
             .id("mono-overview-tabs")
             .debug_selector(|| "mono-overview-tabs".into())
             .role(Role::TabList)
-            .aria_label("Mono details")
+            .aria_label("Sailor details")
             .h(px(TITLE_BAR_HEIGHT))
             .flex_1()
             .min_w_0()
@@ -1200,7 +1200,7 @@ impl Monos {
     }
     pub(super) fn overview_panel(
         &mut self,
-        mono: &Mono,
+        mono: &Sailor,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
@@ -1225,7 +1225,7 @@ impl Monos {
             .child(body)
             .into_any_element()
     }
-    fn session_list(&mut self, mono: &Mono, cx: &mut Context<Self>) -> AnyElement {
+    fn session_list(&mut self, mono: &Sailor, cx: &mut Context<Self>) -> AnyElement {
         let filter = self.field(
             "mono-session-search",
             "Search sub-agents…",
@@ -1316,7 +1316,7 @@ impl Monos {
                     }))
 }))).into_any_element()
     }
-    fn document_list(&mut self, mono: &Mono, cx: &mut Context<Self>) -> AnyElement {
+    fn document_list(&mut self, mono: &Sailor, cx: &mut Context<Self>) -> AnyElement {
         let filter = self.field(
             "mono-document-search",
             "Search documents…",
@@ -1459,7 +1459,7 @@ impl Monos {
     }
     pub(super) fn route_page(
         &mut self,
-        mono: &Mono,
+        mono: &Sailor,
         route: Route,
         window: &mut Window,
         cx: &mut Context<Self>,
@@ -1618,7 +1618,7 @@ impl Monos {
             Route::NewHabit => self.habit_page(mono, None, window, cx),
         }
     }
-    fn activity_view(&mut self, mono: &Mono, cx: &mut Context<Self>) -> AnyElement {
+    fn activity_view(&mut self, mono: &Sailor, cx: &mut Context<Self>) -> AnyElement {
         let Some(chat) = self.chat() else {
             return empty("Loading…");
         };
@@ -1662,7 +1662,7 @@ impl Monos {
     }
     pub(super) fn settings_modal(
         &mut self,
-        mono: &Mono,
+        mono: &Sailor,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Option<AnyElement> {
@@ -1851,7 +1851,7 @@ impl Monos {
                                 div().absolute().right_3().top_1p5().child(
                                     icon_button(
                                         "mono-settings-close",
-                                        "Close Mono settings",
+                                        "Close Sailor settings",
                                         "close",
                                     )
                                     .size(px(28.))
@@ -1871,7 +1871,7 @@ impl Monos {
     }
     fn general_settings(
         &mut self,
-        mono: &Mono,
+        mono: &Sailor,
         _window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
@@ -2027,7 +2027,7 @@ impl Monos {
                     .on_click(cx.listener(move |this,_,w,cx|this.reset_conversation(&reset,w,cx))).into_any_element())))
             .into_any_element()
     }
-    fn heartbeat_intervals(&self, mono: &Mono, cx: &mut Context<Self>) -> AnyElement {
+    fn heartbeat_intervals(&self, mono: &Sailor, cx: &mut Context<Self>) -> AnyElement {
         let enabled = mono.heartbeat_minutes > 0;
         div()
             .flex()
@@ -2072,7 +2072,7 @@ impl Monos {
         id: &'static str,
         on: bool,
         disabled: bool,
-        change: fn(&mut Mono, bool),
+        change: fn(&mut Sailor, bool),
         cx: &mut Context<Self>,
     ) -> AnyElement {
         div()
@@ -2135,7 +2135,7 @@ impl Monos {
         });
         let menu = cx.new(|cx| {
             Menu::new(
-                "Mono options",
+                "Sailor options",
                 vec![
                     MenuItem::Custom(AnyView::from(editor), focus.clone()),
                     MenuItem::Separator,
@@ -2243,7 +2243,7 @@ impl Monos {
         cx.notify();
     }
     /// What sessions it starts run on, as its settings show it.
-    fn subsession_choice(&self, mono: &Mono, cx: &App) -> SubsessionChoice {
+    fn subsession_choice(&self, mono: &Sailor, cx: &App) -> SubsessionChoice {
         let set = mono.subsessions.clone().unwrap_or_default();
         let chat = self.chat();
         let own = chat
@@ -2261,7 +2261,7 @@ impl Monos {
             })
             .unwrap_or_default();
         let models = monocode_core::catalog::cached_models_for(kind, &profile).unwrap_or_default();
-        // Inherited, its effort levels are those of the Mono's own model.
+        // Inherited, its effort levels are those of the Sailor's own model.
         let model = if set.harness.is_some() {
             set.model.clone()
         } else {
@@ -2636,7 +2636,7 @@ impl Monos {
     }
 }
 
-/// The model and effort for sessions a Mono starts, as its settings show it.
+/// The model and effort for sessions a Sailor starts, as its settings show it.
 struct SubsessionChoice {
     /// Set only when a provider is picked; inherited shows no logo.
     provider: Option<Kind>,

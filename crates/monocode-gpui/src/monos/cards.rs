@@ -358,7 +358,7 @@ pub(crate) fn render(
         )
         .into_any_element()
 }
-/// launchedSessionState: where a session the Mono started stands.
+/// launchedSessionState: where a session the Sailor started stands.
 fn launched_state(session: &Conversation, cx: &App) -> &'static str {
     if session.needs_approval() {
         "input"
@@ -377,7 +377,7 @@ fn launched_state(session: &Conversation, cx: &App) -> &'static str {
 /// LaunchedSessionCard: how each session `mono` started stands, for its cards
 /// in the chat and on the phone.
 pub(crate) fn launch_views(
-    mono: &monocode_core::mono::Mono,
+    mono: &monocode_core::mono::Sailor,
     owner: &crate::shell::Shell,
     cx: &App,
 ) -> HashMap<i64, crate::transcript::LaunchView> {
@@ -426,7 +426,7 @@ pub(crate) fn launch_views(
         })
         .collect()
 }
-impl Monos {
+impl Crew {
     pub(super) fn refresh_cards(&mut self, cx: &mut Context<Self>) {
         let Some(mono) = self.current().cloned() else {
             return;

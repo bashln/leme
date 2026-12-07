@@ -4,7 +4,7 @@ pub(crate) struct MonoSession {
     pub id: i64,
     pub title: String,
     pub cwd: String,
-    /// Running, waiting on Mono input, or still settling a stop.
+    /// Running, waiting on Sailor input, or still settling a stop.
     pub busy: bool,
     pub has_messages: bool,
     pub archived: bool,
@@ -40,7 +40,7 @@ impl Shell {
         self.sessions.remove(&id);
     }
     #[cfg(test)]
-    pub(crate) fn mono_manager(&self) -> Entity<crate::monos::Monos> {
+    pub(crate) fn mono_manager(&self) -> Entity<crate::monos::Crew> {
         self.monos.as_ref().unwrap().clone()
     }
     #[cfg(all(target_os = "macos", not(test)))]
@@ -53,7 +53,7 @@ impl Shell {
             .is_some_and(|m| m.read(cx).active.is_some())
     }
     pub(crate) fn mono_session_views(&self, cx: &App) -> Vec<MonoSession> {
-        // A Mono's launches are usually hidden from the sidebar, so they are
+        // A Sailor's launches are usually hidden from the sidebar, so they are
         // known by summary only, outside the sidebar's order.
         let listed: HashSet<_> = self.order.iter().collect();
         let hidden = self
@@ -82,7 +82,7 @@ impl Shell {
             })
             .collect()
     }
-    /// Load the sessions a Mono launched that the sidebar hides, so its panel
+    /// Load the sessions a Sailor launched that the sidebar hides, so its panel
     /// can list and open them. They stay out of the sidebar.
     pub(crate) fn mono_track_sessions(&mut self, ids: Vec<i64>, cx: &mut Context<Self>) {
         let missing: Vec<_> = ids

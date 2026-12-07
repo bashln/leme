@@ -5,7 +5,7 @@
 //!
 //! Known gaps against the React port, because native rows do not carry them:
 //! approvals are not persisted, so no "Waiting for approval on desktop" notice
-//! (the live header still says `waiting`); there are no Mono habits, operator
+//! (the live header still says `waiting`); there are no Sailor habits, operator
 //! prompts or background-task labels; and assignment wrappers stay in user
 //! text, as the desktop shows them.
 use crate::transcript::{self as desk, attachments, dates, phases};
@@ -35,12 +35,12 @@ pub(crate) struct Source<'a> {
     pub busy: bool,
     /// "Waiting for approval" or "Waiting for answers", for the live header.
     pub waiting: Option<&'a str>,
-    /// The Mono's display name, for a Mono conversation (inline work).
+    /// The Sailor's display name, for a Sailor conversation (inline work).
     pub mono: Option<&'a str>,
     /// Approvals and questions the live chat waits on. Rows never record
     /// them, so they come from the conversation and end the latest turn.
     pub pending: &'a [Pending],
-    /// The sessions a Mono started, as the phone's cards show them, by
+    /// The sessions a Sailor started, as the phone's cards show them, by
     /// session: where each runs and how it stands. Only these get cards.
     pub launches: &'a HashMap<i64, Value>,
 }
@@ -63,7 +63,7 @@ struct Run {
     end: usize,
 }
 
-/// A turn as the phone shows it: one run, or a Mono's run and the completion
+/// A turn as the phone shows it: one run, or a Sailor's run and the completion
 /// runs that continue it (groupMonoChatTurns).
 struct Turn {
     runs: Vec<Run>,
@@ -247,7 +247,7 @@ fn compact(items: &mut [Value]) {
     }
 }
 
-/// A card the Mono put in its chat, as the phone shows it: suggested replies,
+/// A card the Sailor put in its chat, as the phone shows it: suggested replies,
 /// checked once one is sent, or a document. Other cards stay on the desktop.
 fn mono_card(rows: &[Row], at: usize, end: usize) -> Option<Value> {
     let value: Value = serde_json::from_str(&joined(&rows[at..end])).ok()?;
@@ -274,7 +274,7 @@ fn mono_card(rows: &[Row], at: usize, end: usize) -> Option<Value> {
         _ => None,
     }
 }
-/// ArtifactCard: a document the Mono wrote, opened in the phone's reader.
+/// ArtifactCard: a document the Sailor wrote, opened in the phone's reader.
 fn document_item(value: &Value, id: &str) -> Option<Value> {
     Some(json!({
         "type": "document",
@@ -684,7 +684,7 @@ fn reaction(text: &str) -> Option<&str> {
         .filter(|emoji| emoji.chars().count() <= 16)
 }
 
-/// A Mono's turn, as its chat shows it: the user's messages, the Mono's
+/// A Sailor's turn, as its chat shows it: the user's messages, the Sailor's
 /// signature line, and the prose it settled on; its process stays in the
 /// signature's live status.
 fn mono_turn(source: &Source, turn: &Turn, live: bool, name: &str) -> Value {
@@ -825,7 +825,7 @@ fn mono_turn(source: &Source, turn: &Turn, live: bool, name: &str) -> Value {
     compact(&mut items);
 
     // A user opens its stretch above its bubble; a run without one, above the
-    // Mono's header.
+    // Sailor's header.
     let stamp = (first.prompt..first.key)
         .find(|&i| rows[i].first && rows[i].role == "user")
         .unwrap_or(first.prompt);

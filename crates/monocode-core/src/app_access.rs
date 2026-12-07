@@ -1,5 +1,5 @@
-//! Shared project actions for ordinary Operator threads and resident Monos.
-//! Visibility and Mono-only capabilities belong to the caller, not launch JSON.
+//! Shared project actions for ordinary Operator threads and resident Crew.
+//! Visibility and Sailor-only capabilities belong to the caller, not launch JSON.
 use crate::{
     agent::{AccessMode, Settings},
     catalog::{Model, ModelControl},
@@ -32,11 +32,11 @@ pub fn validate_operator(action: &str, input: &Value) -> Result<(), String> {
             | "worktrees.list"
             | "worktrees.create"
     ) {
-        return Err("Unknown Operator action. Run app help for project actions; memory, habits and artifacts require a Mono.".into());
+        return Err("Unknown Operator action. Run app help for project actions; memory, habits and artifacts require a Sailor.".into());
     }
     crate::mono::api::validate(action, input)?;
     if input["notifyOnComplete"] == true {
-        return Err("Completion notifications are only available in a Mono's chat".into());
+        return Err("Completion notifications are only available in a Sailor's chat".into());
     }
     Ok(())
 }
@@ -154,7 +154,7 @@ pub fn models_catalog(profiles: Vec<(Kind, crate::accounts::Profile)>) -> Result
 }
 
 /// Account choice is supplied by the caller; transports and credentials are never
-/// inherited from a Mono or an Operator grant into its child.
+/// inherited from a Sailor or an Operator grant into its child.
 pub fn launch_settings(
     input: &Value,
     source_provider: &str,

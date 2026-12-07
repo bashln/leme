@@ -420,7 +420,7 @@ fn indexed_mono_history_stays_in_its_desktop_tables_with_block_ids_intact() {
         .execute("INSERT INTO mono_transcripts VALUES(?1)", [&source])
         .unwrap();
     let blocks = vec![
-        json!({"id":"mono-prompt","role":"user","text":"Mono history","future":"keep"}),
+        json!({"id":"mono-prompt","role":"user","text":"Sailor history","future":"keep"}),
         json!({"id":"mono-answer","role":"assistant","text":"Original answer"}),
         json!({"id":"mono-draft","role":"user","text":"Draft","draft":true}),
     ];
@@ -436,7 +436,7 @@ fn indexed_mono_history_stays_in_its_desktop_tables_with_block_ids_intact() {
         )
         .unwrap();
     let t = store.load(id).unwrap();
-    assert_eq!(t.rows[0].text, "Mono history");
+    assert_eq!(t.rows[0].text, "Sailor history");
     let mut state = store.follow_ups(id).unwrap();
     state.draft = None;
     state.revision += 1;
@@ -1134,7 +1134,7 @@ fn indexed_mono_turn_receipts_restore_and_save_in_the_original_block_table() {
         .execute("INSERT INTO mono_transcripts VALUES(?1)", [&original])
         .unwrap();
     let source = vec![
-        json!({"id":"mono-prompt","role":"user","text":"Saved Mono","startedAt":100,"durationMs":7000,
+        json!({"id":"mono-prompt","role":"user","text":"Saved Sailor","startedAt":100,"durationMs":7000,
           "turnModel":{"harness":"codex","id":"codex:model","name":"Saved Model"},"future":{"keep":true}}),
         json!({"id":"mono-answer","role":"assistant","text":"Done"}),
     ];

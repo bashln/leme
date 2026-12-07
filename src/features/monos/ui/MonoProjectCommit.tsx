@@ -59,7 +59,7 @@ import {
 export type MonoProjectFile = { file: CheckpointFile; relative: string };
 
 /**
- * Live Git status for a project a Mono touched. It opens on the last status
+ * Live Git status for a project a Sailor touched. It opens on the last status
  * read for that checkout, here or in the project's Changes panel, and
  * refreshes behind it.
  */
@@ -121,7 +121,7 @@ function fail(error: unknown) {
 }
 
 /**
- * Commit a Mono's work in one project. Staging goes through the Git index,
+ * Commit a Sailor's work in one project. Staging goes through the Git index,
  * so it matches what the project's own Changes panel shows.
  */
 export function MonoProjectCommit({

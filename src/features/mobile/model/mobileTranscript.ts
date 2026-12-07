@@ -51,7 +51,7 @@ export type MobilePhase = {
   title: string;
   steps: MobileStep[];
 };
-/** A session a Mono started, as its card in the Mono's chat. */
+/** A session a Sailor started, as its card in the Sailor's chat. */
 export type MobileLaunchedSession = {
   id: string;
   /** The phone's ID for the project it runs in. */
@@ -79,7 +79,7 @@ export type MobileTurnItem =
       compact?: boolean;
     }
   | { type: "text"; id: string; text: string; streaming?: boolean }
-  /** The turn's status line: the fold line, or a Mono's signature. */
+  /** The turn's status line: the fold line, or a Sailor's signature. */
   | {
       type: "header";
       id: string;
@@ -97,12 +97,12 @@ export type MobileTurnItem =
   /** Work left open in the turn: live, or after the last answer. */
   | { type: "work"; id: string; live: boolean; phases: MobilePhase[] }
   | { type: "notice"; id: string; text: string; error?: boolean }
-  /** Sessions the Mono started, as cards under the reply after the launch. */
+  /** Sessions the Sailor started, as cards under the reply after the launch. */
   | { type: "sessions"; id: string; sessions: MobileLaunchedSession[] };
 
 export type MobileTurn = {
   id: string;
-  /** A day stamp above the turn, for a Mono's conversation kept over days. */
+  /** A day stamp above the turn, for a Sailor's conversation kept over days. */
   stampAt?: number;
   items: MobileTurnItem[];
   /** When the answer landed, for the line under a settled turn. */
@@ -110,7 +110,7 @@ export type MobileTurn = {
   footer?: boolean;
   /** What the footer's copy button copies: the turn's replies, as on desktop. */
   copyText?: string;
-  /** Token accounting for the footer's metrics button; Monos leave it out. */
+  /** Token accounting for the footer's metrics button; Crew leave it out. */
   metrics?: TurnMetrics;
   durationMs?: number;
 };
@@ -123,7 +123,7 @@ type Options = {
   mono?: { name: string };
   pendingQuestion?: boolean;
   backgroundTasks?: string[];
-  /** A Mono's launched session as its card shows it: where it runs, and how it stands. */
+  /** A Sailor's launched session as its card shows it: where it runs, and how it stands. */
   launch?: (launch: MonoSpawnedSession) => MobileLaunchedSession;
   /**
    * Which turns to build, as [start, end) over every turn's ID; the latest
@@ -306,7 +306,7 @@ export function mobileTranscript(
       if (showHeader && itemIndex === headerAt) out.push(header());
       if (fold && itemIndex >= fold.start && itemIndex <= fold.end) return;
       if (item.type !== "block") {
-        // A Mono's process lives in its status line; only what needs you shows.
+        // A Sailor's process lives in its status line; only what needs you shows.
         if (inlineWork) {
           for (const block of item.blocks.filter(needsApproval))
             out.push({

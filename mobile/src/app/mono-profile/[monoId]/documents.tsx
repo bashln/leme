@@ -6,7 +6,7 @@ import { MonoDocumentRows } from "@/features/workspace/MonoDocuments";
 import { useMonoProfile } from "@/features/workspace/monoProfile";
 import { radii, themedStyles, useColors } from "@/ui/theme";
 
-// Every document a Mono wrote, newest first, from "See all" under the few its
+// Every document a Sailor wrote, newest first, from "See all" under the few its
 // profile shows. Each opens beside it, inside the profile's sheet.
 export default function MonoDocumentsScreen() {
   const { monoId } = useLocalSearchParams<{ monoId: string }>();

@@ -75,7 +75,7 @@ const STATUS: Record<LaunchedSessionState, { label: string; icon: ReactNode }> =
   };
 
 /**
- * A session the Mono started, as a line under its reply like an artifact:
+ * A session the Sailor started, as a line under its reply like an artifact:
  * a spinner while it works, a check once it is done, and the project it runs
  * in. Without `view` (a window that does not track sessions) it shows no
  * status.

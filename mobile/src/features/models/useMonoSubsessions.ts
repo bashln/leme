@@ -1,7 +1,7 @@
 import { effortSetting } from "@/features/models/modelChoice";
 import type { CatalogModel } from "@/features/models/types";
 import { useModelCatalog } from "@/features/models/useModelCatalog";
-import type { Mono } from "@/features/workspace/types";
+import type { Sailor } from "@/features/workspace/types";
 import { monoConversationId } from "@/features/workspace/WorkspaceProvider";
 
 /** A model id as the desktop keeps it (native_model in monocode-core's
@@ -22,10 +22,10 @@ export const isModel = (entry: CatalogModel, harness: string | undefined, id: st
   (entry.id === id || nativeModel(entry.id, harness) === nativeModel(id, harness));
 
 /**
- * What the sessions a Mono starts run on when it names no model: the model
+ * What the sessions a Sailor starts run on when it names no model: the model
  * and effort set for them, or its own where they are left unset.
  */
-export function useMonoSubsessions(mono: Mono | undefined) {
+export function useMonoSubsessions(mono: Sailor | undefined) {
   const conversationId = mono ? monoConversationId(mono.id) : undefined;
   const { catalog, error } = useModelCatalog(conversationId, conversationId);
   const set = mono?.subsessions ?? null;

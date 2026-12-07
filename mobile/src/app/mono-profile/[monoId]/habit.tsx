@@ -7,7 +7,7 @@ import { SettingsPage } from "@/features/settings/SettingsUI";
 import { useMonoProfile } from "@/features/workspace/monoProfile";
 import { radii, themedStyles, useColors } from "@/ui/theme";
 
-// A habit, pushed inside a Mono's profile as the desktop opens it beside the
+// A habit, pushed inside a Sailor's profile as the desktop opens it beside the
 // list: when it runs and whether it's on, what it's told to do, and how its
 // latest runs went.
 export default function HabitScreen() {

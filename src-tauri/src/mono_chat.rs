@@ -1,4 +1,4 @@
-//! The menu bar and floating chat are views of a workspace-owned Mono.
+//! The menu bar and floating chat are views of a workspace-owned Sailor.
 //! Requests remain queued until that workspace is ready; only its owner can
 //! publish or acknowledge them. Closing either view never stops the runtime.
 
@@ -24,7 +24,7 @@ const TRAY: &str = "mono-menu-bar";
 const SELECT: &str = "mono-chat:";
 const CHANGED: &str = "mono_chat_changed";
 const REQUEST: &str = "mono_chat_request";
-/// A 384pt conversation plus the 56pt Mono rail beside it.
+/// A 384pt conversation plus the 56pt Sailor rail beside it.
 const WIDTH: f64 = 440.0;
 const HEIGHT: f64 = 560.0;
 
@@ -79,7 +79,7 @@ struct Inner {
     views: HashMap<String, View>,
     hosts: HashMap<String, Vec<HostedMono>>,
     owners: HashMap<String, String>,
-    /// Floating windows switched by their rail to a Mono other than their own.
+    /// Floating windows switched by their rail to a Sailor other than their own.
     shown: HashMap<String, String>,
     /// Floating windows whose loading UI has mounted, so they may be shown.
     ready: HashSet<String>,
@@ -88,7 +88,7 @@ struct Inner {
 }
 
 impl Inner {
-    /// The Mono a floating window shows; it starts as the one it was built for.
+    /// The Sailor a floating window shows; it starts as the one it was built for.
     fn shown<'a>(&'a self, label: &'a str) -> Option<&'a str> {
         self.shown.get(label).map(String::as_str).or_else(|| {
             label
@@ -175,7 +175,7 @@ struct MonoChatState(Mutex<Inner>);
 pub fn init(app: &AppHandle) -> tauri::Result<()> {
     app.manage(MonoChatState::default());
     let mut tray = TrayIconBuilder::with_id(TRAY)
-        .tooltip("Chat with a Mono")
+        .tooltip("Chat with a Sailor")
         .menu(&menu(app, &[], &[])?)
         .icon_as_template(true)
         .on_menu_event(|app, event| {
@@ -274,13 +274,13 @@ fn menu(
     monos: &[MonoEntry],
     mascots: &[menu_bar::MenuMascot],
 ) -> tauri::Result<Menu<tauri::Wry>> {
-    let header = MenuItemBuilder::with_id("mono-chat-header", "Monos")
+    let header = MenuItemBuilder::with_id("mono-chat-header", "Crew")
         .enabled(false)
         .build(app)?;
     let mut builder = MenuBuilder::new(app).item(&header).separator();
     if monos.is_empty() {
         let empty =
-            MenuItemBuilder::with_id("mono-chat-empty", "Create a Mono in Leme to chat here")
+            MenuItemBuilder::with_id("mono-chat-empty", "Create a Sailor in Leme to chat here")
                 .enabled(false)
                 .build(app)?;
         builder = builder.item(&empty);
@@ -290,7 +290,7 @@ fn menu(
             if let Some(icon) = menu_bar::icon_for(&mono.id, mascots) {
                 item = item.icon(icon);
             } else {
-                eprintln!("monocode: missing menu portrait for Mono {}", mono.id);
+                eprintln!("monocode: missing menu portrait for Sailor {}", mono.id);
             }
             let item = item.build(app)?;
             builder = builder.item(&item);
@@ -308,7 +308,7 @@ fn label(mono_id: &str) -> String {
     format!("{MONO_CHAT_PREFIX}{mono_id}")
 }
 
-/// Every floating window currently showing this Mono.
+/// Every floating window currently showing this Sailor.
 fn panels(app: &AppHandle, mono_id: &str) -> Vec<WebviewWindow> {
     let windows: Vec<_> = app
         .webview_windows()
@@ -374,7 +374,7 @@ pub fn mono_chat_sync(
         .iter()
         .any(|m| m.id.is_empty() || !m.id.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'-'))
     {
-        return Err("Invalid Mono identity.".into());
+        return Err("Invalid Sailor identity.".into());
     }
     let (roster_changed, menu_changed) = {
         let state = app.state::<MonoChatState>();
@@ -396,7 +396,7 @@ pub fn mono_chat_sync(
             view.monos = monos.clone();
             if !monos.iter().any(|m| m.id == *id) {
                 view.session = None;
-                view.error = Some("That Mono is no longer available.".into());
+                view.error = Some("That Sailor is no longer available.".into());
             }
         }
         inner.monos = monos;
@@ -435,7 +435,7 @@ fn owner(app: &AppHandle, mono_id: &str) -> Result<String, String> {
     let state = app.state::<MonoChatState>();
     let inner = state.0.lock().unwrap();
     if !inner.monos.iter().any(|m| m.id == mono_id) {
-        return Err("That Mono is no longer available.".into());
+        return Err("That Sailor is no longer available.".into());
     }
     if let Some(label) = inner
         .owners
@@ -477,7 +477,7 @@ pub fn open(app: &AppHandle, mono_id: String) -> Result<(), String> {
     let handle = app.clone();
     app.run_on_main_thread(move || {
         if let Err(error) = select(&handle, &mono_id) {
-            eprintln!("monocode: open floating Mono: {error}");
+            eprintln!("monocode: open floating Sailor: {error}");
             handle
                 .state::<MonoChatState>()
                 .0
@@ -495,7 +495,7 @@ fn select(app: &AppHandle, mono_id: &str) -> Result<(), String> {
     let owner = owner(app, mono_id)?;
     let mut showing = panels(app, mono_id);
     showing.sort_by_key(|w| !w.is_visible().unwrap_or(false));
-    // A window switched away still answers for the Mono it was built for.
+    // A window switched away still answers for the Sailor it was built for.
     let window = match showing
         .into_iter()
         .next()
@@ -528,8 +528,8 @@ fn select(app: &AppHandle, mono_id: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// Point a floating window at another Mono. The window stays put; only its
-/// conversation changes, and a Mono opened before shows its last snapshot.
+/// Point a floating window at another Sailor. The window stays put; only its
+/// conversation changes, and a Sailor opened before shows its last snapshot.
 fn switch(app: &AppHandle, window: &WebviewWindow, to: &str) -> Result<(), String> {
     let owner = owner(app, to)?;
     {
@@ -552,14 +552,14 @@ pub fn mono_chat_switch(
     to: String,
 ) -> Result<(), String> {
     let target = if is_workspace_window(window.label()) {
-        // A Mono added from a floating chat: switch the window that asked.
+        // A Sailor added from a floating chat: switch the window that asked.
         let mut showing = panels(&app, &from);
         showing.sort_by_key(|w| !w.is_visible().unwrap_or(false));
         showing.into_iter().next()
     } else if panel(&app, &window)? == from {
         Some(window)
     } else {
-        return Err("This action belongs to a different Mono.".into());
+        return Err("This action belongs to a different Sailor.".into());
     };
     let handle = app.clone();
     app.run_on_main_thread(move || {
@@ -568,7 +568,7 @@ pub fn mono_chat_switch(
             None => select(&handle, &to),
         };
         if let Err(error) = result {
-            eprintln!("monocode: switch floating Mono: {error}");
+            eprintln!("monocode: switch floating Sailor: {error}");
             handle
                 .state::<MonoChatState>()
                 .0
@@ -586,7 +586,7 @@ fn present(window: &WebviewWindow) -> Result<(), String> {
     if objc2::MainThreadMarker::new().is_none() {
         return Err("Floating chats must be presented on the macOS main thread.".into());
     }
-    // No Mono state lock is held across AppKit. Readiness is committed only
+    // No Sailor state lock is held across AppKit. Readiness is committed only
     // after this succeeds, so failed presentation can be retried safely.
     objc2::exception::catch(AssertUnwindSafe(|| crate::quick_composer::present(window)))
         .map_err(|exception| format!("Could not show the floating chat: {exception:?}"))
@@ -607,7 +607,7 @@ fn build(app: &AppHandle, mono_id: &str) -> tauri::Result<WebviewWindow> {
         label(mono_id),
         WebviewUrl::App("mono-chat.html".into()),
     )
-    .title("Mono chat")
+    .title("Sailor chat")
     .inner_size(WIDTH, height)
     .min_inner_size(370.0, 420.0)
     .resizable(true)
@@ -820,7 +820,7 @@ pub async fn mono_chat_action(
     action: Value,
 ) -> Result<(), String> {
     if panel(&app, &window)? != mono_id {
-        return Err("This action belongs to a different Mono.".into());
+        return Err("This action belongs to a different Sailor.".into());
     }
     let kind = action
         .get("kind")
@@ -852,7 +852,7 @@ pub async fn mono_chat_action(
             .owners
             .get(&mono_id)
             .cloned()
-            .ok_or("The Mono is still opening.")?;
+            .ok_or("The Sailor is still opening.")?;
         let id = inner.enqueue(owner.clone(), mono_id, action, Some(sender));
         (id, owner)
     };
@@ -877,7 +877,7 @@ pub async fn mono_chat_action(
             if accepted {
                 Ok(())
             } else {
-                Err("The Mono did not respond. Your message is still in the composer.".into())
+                Err("The Sailor did not respond. Your message is still in the composer.".into())
             }
         }
     }
@@ -913,7 +913,7 @@ pub fn window_closed(app: &AppHandle, label: &str) {
         .map(|p| p.request.id)
         .collect();
     for id in ids {
-        inner.finish(id, label, Err("The Mono's workspace closed.".into()));
+        inner.finish(id, label, Err("The Sailor's workspace closed.".into()));
     }
 }
 
@@ -969,7 +969,7 @@ mod tests {
         assert!(inner.publish("other-workspace", "second", json!({"text": "Second reply"})));
         assert!(inner.publish("main", "first", json!({"text": "First reply continues"})));
         assert!(!inner.publish("main", "second", json!({"text": "Wrong owner"})));
-        // Reopening one Mono reuses its snapshot; it never selects another.
+        // Reopening one Sailor reuses its snapshot; it never selects another.
         assert_eq!(
             inner.view("first").session,
             Some(json!({"text": "First reply continues"}))

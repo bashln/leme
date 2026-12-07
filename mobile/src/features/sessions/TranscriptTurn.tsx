@@ -29,7 +29,7 @@ import {
 } from "./transcriptFormat";
 import { TurnMetricsSheet } from "./TurnMetricsSheet";
 
-/** Who a Mono's turns are by, in place of the model and provider mark. */
+/** Who a Sailor's turns are by, in place of the model and provider mark. */
 export type TranscriptAgent = { name: string; mascot: string; color: string };
 
 type HeaderItem = Extract<TurnItem, { type: "header" }>;
@@ -52,12 +52,12 @@ const CONTENT_X = GUTTER + FOLD_MARK + 6;
 /** The desktop's `text-content/45` icons. */
 /** The desktop footer's `text-content/40` buttons. */
 /** The desktop's rail: content at 14% over the background, opaque so lines meet cleanly. */
-/** The desktop's `bg-content/[0.07]` pills: day stamps and a Mono's signature. */
+/** The desktop's `bg-content/[0.07]` pills: day stamps and a Sailor's signature. */
 
 /**
  * One turn, laid out as AgentTranscript does: the prompt in a bubble on the
  * right, the work folded behind one status line, the answer as full-width
- * Markdown, and when it landed underneath. A Mono's turn signs with its mascot
+ * Markdown, and when it landed underneath. A Sailor's turn signs with its mascot
  * and name in a pill and keeps its work in that line.
  */
 export const TranscriptTurn = memo(function TranscriptTurn({
@@ -266,7 +266,7 @@ function UserMessage({
   const [overflows, setOverflows] = useState(false);
   const [expanded, setExpanded] = useState(false);
 
-  // In a Mono's chat a few emoji stand alone, like a reaction: no bubble.
+  // In a Sailor's chat a few emoji stand alone, like a reaction: no bubble.
   if (mono && item.emojiOnly) {
     return (
       <View style={[styles.userRow, item.compact && styles.userRowCompact]}>
@@ -324,7 +324,7 @@ function isClamped(lines: { text: string }[], text: string) {
   return lines.map((line) => line.text).join("").length < text.replace(/\n/g, "").length;
 }
 
-/** A Mono's emoji answer, on the corner of the message it answers. */
+/** A Sailor's emoji answer, on the corner of the message it answers. */
 function Reaction({ emoji }: { emoji: string }) {
   const styles = useStyles();
   return (
@@ -407,7 +407,7 @@ function FoldLine({ item }: { item: HeaderItem }) {
   );
 }
 
-/** A Mono signs its turns with its mascot and name; live, its status runs beside. */
+/** A Sailor signs its turns with its mascot and name; live, its status runs beside. */
 function MonoHeader({ item, agent }: { item: HeaderItem; agent: TranscriptAgent }) {
   const styles = useStyles();
   const signature = (name: string) => (

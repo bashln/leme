@@ -29,9 +29,9 @@ const FOOT_FADE = 24;
 
 const pick = <T,>(items: readonly T[]) => items[Math.floor(Math.random() * items.length)];
 
-// A new Mono, made in one go as a messaging app makes a contact: its look
+// A new Sailor, made in one go as a messaging app makes a contact: its look
 // picked here, a name given, then Create makes it on the desktop with that
-// look and opens its chat. Opened from + on the Mono list and in the drawer.
+// look and opens its chat. Opened from + on the Sailor list and in the drawer.
 export default function NewMonoScreen() {
   const { command, refresh, selection, select } = useConnection();
   const insets = useSafeAreaInsets();
@@ -58,13 +58,13 @@ export default function NewMonoScreen() {
       if (selection) await select({ ...selection, monoIds: [...selection.monoIds, monoId] });
       await refresh();
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      // The sheet goes, and the screen under it opens the new Mono's chat.
+      // The sheet goes, and the screen under it opens the new Sailor's chat.
       router.back();
       monoCreated(monoId);
     } catch (reason) {
       setCreating(false);
       Alert.alert(
-        "Couldn’t create a Mono",
+        "Couldn’t create a Sailor",
         reason instanceof Error ? reason.message : String(reason),
       );
     }
@@ -91,7 +91,7 @@ export default function NewMonoScreen() {
           value={name}
           onChangeText={setName}
           maxLength={40}
-          placeholder="Name your Mono"
+          placeholder="Name your Sailor"
           placeholderTextColor={colors.muted}
           keyboardAppearance={scheme}
           returnKeyType="done"
@@ -158,7 +158,7 @@ export default function NewMonoScreen() {
           with close on the left. */}
       <Stack.Screen
         options={{
-          title: "New Mono",
+          title: "New Sailor",
           headerLeft: () => (
             <HeaderButton icon="close" label="Close" onPress={() => router.back()} />
           ),

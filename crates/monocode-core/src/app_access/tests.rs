@@ -265,7 +265,7 @@ fn char_offsets_without_a_limit_read_on_in_the_latest_message() {
 #[test]
 fn completion_report_read_calls_reach_the_cut_text_in_both_stores() {
     use crate::response::{completion_report, read_call, TurnEnd};
-    let mono = crate::mono::Mono {
+    let mono = crate::mono::Sailor {
         projects: vec!["/work/other".into(), "/work/repo".into()],
         ..Default::default()
     };
@@ -311,7 +311,7 @@ fn completion_report_read_calls_reach_the_cut_text_in_both_stores() {
         )));
         let json = &marker[marker.find('{').unwrap()..=marker.find('}').unwrap()];
         let mut input: Value = serde_json::from_str(json).unwrap();
-        // The host's path: validate, resolve the Mono project, filter by cwd.
+        // The host's path: validate, resolve the Sailor project, filter by cwd.
         crate::mono::api::validate("sessions.read", &input).unwrap();
         let project = mono.project(input["project"].as_str()).unwrap();
         assert!(store
@@ -332,7 +332,7 @@ fn completion_report_read_calls_reach_the_cut_text_in_both_stores() {
         let cut: String = read.chars().take(omitted).collect();
         assert_eq!(format!("{cut}{tail}"), expected, "shared store: {shared}");
     }
-    // A session outside the Mono's projects can't be read, so no call is offered.
+    // A session outside the Sailor's projects can't be read, so no call is offered.
     assert_eq!(mono.session_project("/elsewhere"), None);
     assert_eq!(
         mono.session_project("repo"),

@@ -126,7 +126,7 @@ afterEach(async () => {
 });
 
 describe("settings pages", () => {
-  it("saves each Mono's session visibility and restores it when settings reopen", async () => {
+  it("saves each Sailor's session visibility and restores it when settings reopen", async () => {
     const mono = createMono();
     const other = createMono();
     const toggle = (id: string) =>
@@ -134,7 +134,7 @@ describe("settings pages", () => {
         `[role="switch"][aria-label="Show sessions started by ${monoLook(findMono(id)!).name} in sidebar"]`,
       )!;
     await render("monos");
-    // Off until turned on: a Mono's sessions stay in its overview.
+    // Off until turned on: a Sailor's sessions stay in its overview.
     expect(toggle(mono.id).getAttribute("aria-checked")).toBe("false");
     expect(toggle(other.id).getAttribute("aria-checked")).toBe("false");
     await act(async () => toggle(mono.id).click());

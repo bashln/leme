@@ -25,12 +25,12 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-it("gives each new Mono a mascot and color the others are not using", () => {
+it("gives each new Sailor a mascot and color the others are not using", () => {
   const first = createMono();
   const second = createMono();
   expect(second.mascot).not.toBe(first.mascot);
   expect(second.color).not.toBe(first.color);
-  expect(monoLook(first).name).toMatch(/^Mono[A-Z]/);
+  expect(monoLook(first).name).toMatch(/^Sailor[A-Z]/);
   expect(first.projects).toEqual([]);
 });
 
@@ -44,7 +44,7 @@ it("adds each project once and takes one away by its path", () => {
   expect(findMono(id)?.projects).toEqual(["/code/site"]);
 });
 
-it("keeps the rail's order and forgets a removed Mono", () => {
+it("keeps the rail's order and forgets a removed Sailor", () => {
   const a = createMono();
   const b = createMono();
   const c = createMono();
@@ -63,7 +63,7 @@ it("names its projects the way a sentence would", () => {
   ).toBe("app, site and api");
 });
 
-it("forgets its background along with the Mono", () => {
+it("forgets its background along with the Sailor", () => {
   const mono = createMono();
   saveProjectChatBackgroundSettings(monoBackgroundKey(mono.id), {
     path: "/bg/mono.png",

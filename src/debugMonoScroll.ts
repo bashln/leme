@@ -1,4 +1,4 @@
-// TEMPORARY: traces what scrolls the Mono chat. Remove once found.
+// TEMPORARY: traces what scrolls the Sailor chat. Remove once found.
 const CHAT = "[data-mono-view] .agent-transcript";
 const inChat = (el: unknown) => el instanceof Element && !!el.closest(CHAT);
 const trace = (what: string, el?: Element) =>

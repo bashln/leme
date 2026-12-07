@@ -158,7 +158,7 @@ pub struct ProviderSwitch {
 }
 #[derive(Clone, Debug)]
 pub struct MonoContext {
-    pub mono: crate::mono::Mono,
+    pub mono: crate::mono::Sailor,
     pub root: std::path::PathBuf,
     pub executable: std::path::PathBuf,
 }
@@ -178,7 +178,7 @@ pub struct TurnInfo {
     pub started_at: Option<u64>,
     pub completed_at: Option<u64>,
     pub metrics: Option<TurnMetrics>,
-    /// The user or a Mono stopped this turn. Native stops leave no transcript
+    /// The user or a Sailor stopped this turn. Native stops leave no transcript
     /// row, so completion reports read this after a reload or restart.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub stopped: bool,

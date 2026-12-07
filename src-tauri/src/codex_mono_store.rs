@@ -1,4 +1,4 @@
-//! Mono threads retain native Codex rollouts, but outside the Codex app's home.
+//! Sailor threads retain native Codex rollouts, but outside the Codex app's home.
 //! Configuration and credentials remain shared with the selected provider account.
 
 use std::path::{Path, PathBuf};
@@ -189,7 +189,7 @@ fn prepare_files(source: &Path, home: &Path) -> Result<(), String> {
     std::fs::create_dir_all(source)
         .map_err(|e| format!("Could not open the Codex account directory: {e}"))?;
     std::fs::create_dir_all(home)
-        .map_err(|e| format!("Could not create Mono Codex storage: {e}"))?;
+        .map_err(|e| format!("Could not create Sailor Codex storage: {e}"))?;
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
@@ -199,14 +199,14 @@ fn prepare_files(source: &Path, home: &Path) -> Result<(), String> {
     let source = source.canonicalize().map_err(|e| e.to_string())?;
     let canonical_home = home.canonicalize().map_err(|e| e.to_string())?;
     if canonical_home.starts_with(&source) || source.starts_with(&canonical_home) {
-        return Err("Mono Codex storage must be separate from the normal Codex home".into());
+        return Err("Sailor Codex storage must be separate from the normal Codex home".into());
     }
     for name in STATE_NAMES {
         if std::fs::symlink_metadata(home.join(name)).is_ok_and(|m| m.file_type().is_symlink()) {
-            return Err("Mono Codex state must remain in its private storage directory".into());
+            return Err("Sailor Codex state must remain in its private storage directory".into());
         }
     }
-    // Monos provisioned before session_index.jsonl.lock became private may
+    // Crew provisioned before session_index.jsonl.lock became private may
     // still have it symlinked (or, on Windows, hard-linked) to the account
     // home from an earlier sync; drop the link so a fresh private lock
     // takes its place.
@@ -328,7 +328,7 @@ fn link_entry(source: &Path, target: &Path) -> Result<(), String> {
             return Ok(());
         }
         return Err(format!(
-            "Unexpected link in Mono Codex storage: {}",
+            "Unexpected link in Sailor Codex storage: {}",
             target.display()
         ));
     }
@@ -338,13 +338,13 @@ fn link_entry(source: &Path, target: &Path) -> Result<(), String> {
             std::fs::remove_file(target).map_err(|e| e.to_string())?;
         } else {
             return Err(format!(
-                "Unexpected entry in Mono Codex storage: {}",
+                "Unexpected entry in Sailor Codex storage: {}",
                 target.display()
             ));
         }
         #[cfg(not(windows))]
         return Err(format!(
-            "Unexpected entry in Mono Codex storage: {}",
+            "Unexpected entry in Sailor Codex storage: {}",
             target.display()
         ));
     }
@@ -392,7 +392,7 @@ fn read_keyring(service: &str, key: &str) -> Result<Option<String>, String> {
 fn write_keyring(service: &str, key: &str, value: &str) -> Result<(), String> {
     keyring::Entry::new(service, key)
         .and_then(|e| e.set_password(value))
-        .map_err(|_| "Could not share Codex credentials with Mono storage".into())
+        .map_err(|_| "Could not share Codex credentials with Sailor storage".into())
 }
 
 fn prepare_keyring(source: &Path, home: &Path) -> Result<Vec<KeyringMirror>, String> {
@@ -444,7 +444,7 @@ fn prepare_keyring(source: &Path, home: &Path) -> Result<Vec<KeyringMirror>, Str
         } else if let Ok(entry) = keyring::Entry::new(service, &private_key) {
             match entry.delete_credential() {
                 Ok(()) | Err(keyring::Error::NoEntry) => {}
-                Err(_) => return Err("Could not clear the previous Mono Codex login".into()),
+                Err(_) => return Err("Could not clear the previous Sailor Codex login".into()),
             }
         }
         mirrors.push(KeyringMirror {
@@ -521,7 +521,7 @@ fn copy_rollouts_with_edges(
 ) -> Result<(), String> {
     validate_thread_id(thread_id)?;
     if paths.is_empty() {
-        return Err("Codex did not return a saved Mono thread".into());
+        return Err("Codex did not return a saved Sailor thread".into());
     }
     let source = source.canonicalize().map_err(|e| e.to_string())?;
     let allowed_roots = [source.join("sessions"), source.join("archived_sessions")]
@@ -595,7 +595,7 @@ fn copy_rollouts_with_edges(
     if !root_name.ends_with(&format!("-{thread_id}.jsonl"))
         && !root_name.ends_with(&format!("-{thread_id}.jsonl.zst"))
     {
-        return Err("The saved Mono root does not match its thread id".into());
+        return Err("The saved Sailor root does not match its thread id".into());
     }
     let pending_dir = home.join(".monocode-migrations");
     std::fs::create_dir_all(&pending_dir).map_err(|e| e.to_string())?;
@@ -756,7 +756,7 @@ fn restore_agent_edges(home: &Path, thread_id: &str) -> Result<(), String> {
         Err(e) => return Err(e.to_string()),
     };
     let edges: Vec<AgentEdge> = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
-    let path = state_db(home)?.ok_or("Codex has not initialized the private Mono index")?;
+    let path = state_db(home)?.ok_or("Codex has not initialized the private Sailor index")?;
     apply_agent_edges(&path, edges)?;
     std::fs::remove_file(snapshot).map_err(|e| e.to_string())?;
     Ok(())

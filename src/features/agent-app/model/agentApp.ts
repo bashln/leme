@@ -128,10 +128,10 @@ export type AgentAppHost = {
   artifact?(id: string): Promise<Artifact | null>;
   saveArtifact?(artifact: ArtifactUpsert): Promise<Artifact>;
   postArtifact?(sourceSessionId: string, card: ArtifactCard): void | Promise<void>;
-  /** Whether the session is a Mono's own conversation, which owns memory. */
+  /** Whether the session is a Sailor's own conversation, which owns memory. */
   isMono(sessionId: string): boolean;
   /**
-   * The Mono a session works for: its own conversation or one of its habit
+   * The Sailor a session works for: its own conversation or one of its habit
    * runs. Its projects are the ones it may name with "project".
    */
   monoOf?(sessionId: string): {
@@ -141,9 +141,9 @@ export type AgentAppHost = {
     /** Files the sessions it starts into a folder named after it. */
     folder?: { name: string; color: string };
   } | undefined;
-  /** A hidden run of one of a Mono's habits: it may remember, not schedule. */
+  /** A hidden run of one of a Sailor's habits: it may remember, not schedule. */
   isHabitRun?(sessionId: string): boolean;
-  /** Puts a card in the Mono's chat, or holds it for a habit run's report. */
+  /** Puts a card in the Sailor's chat, or holds it for a habit run's report. */
   postCard?(sourceSessionId: string, card: MonoCard): void;
   habits?: {
     load(monoId: string): Promise<Habit[]>;
@@ -259,7 +259,7 @@ function completionRecipient(
     return undefined;
   if (!isMono)
     throw new Error(
-      "Completion notifications are only available in a Mono's chat",
+      "Completion notifications are only available in a Sailor's chat",
     );
   if (input.draft === true)
     throw new Error("An unsent draft cannot send a completion notification");
@@ -293,7 +293,7 @@ function noteTags(value: unknown): string[] {
 }
 
 /**
- * The project an action works in. A session works in its own; a Mono works on
+ * The project an action works in. A session works in its own; a Sailor works on
  * several, so it names one with "project" (its path or name), and may leave it
  * out when it has one project or is in one of its own.
  */
@@ -305,7 +305,7 @@ function requireProject(
   const mono = host.monoOf?.(source.id);
   const named = optionalString(input.project, "project", 4096);
   if (!mono) {
-    if (named) throw new Error("project is only for a Mono");
+    if (named) throw new Error("project is only for a Sailor");
     if (!looksLikeProject(source.cwd))
       throw new Error("Choose a project folder in this session first");
     return source.cwd;
@@ -333,7 +333,7 @@ function requireProject(
   throw new Error(`Pass "project" to choose one. Yours: ${choices()}`);
 }
 
-/** A Mono's chat lives outside its projects; project access follows its roster. */
+/** A Sailor's chat lives outside its projects; project access follows its roster. */
 export function canAccessAgentAppProject(
   source: Session,
   cwd: string,
@@ -372,7 +372,7 @@ export function notePreview(body: string): string {
 }
 
 /**
- * Puts a session a Mono started into the sidebar folder named after it,
+ * Puts a session a Sailor started into the sidebar folder named after it,
  * making that folder in its color the first time.
  */
 function fileInMonoFolder(
@@ -470,8 +470,8 @@ function startLaunch(
   return {
     cwd,
     prompt,
-    // Only a Mono's own preference hides what it starts. A regular session
-    // with /operator has no Mono, and its launches belong in the sidebar.
+    // Only a Sailor's own preference hides what it starts. A regular session
+    // with /operator has no Sailor, and its launches belong in the sidebar.
     ...(startingMono && startingMono.showStartedSessionsInSidebar !== true
       ? { sidebarHidden: true }
       : {}),
@@ -485,7 +485,7 @@ function startLaunch(
       ...(requestedSettings as Record<string, string>),
     }),
     runtimeMode: runtimeMode as Session["runtimeMode"],
-    // A Mono delegates work without navigating the user out of their chat.
+    // A Sailor delegates work without navigating the user out of their chat.
     reveal: host.isMono(source.id) ? false : reveal,
     workspaceMode,
     ...(workspaceMode === "current" && currentWorktree
@@ -511,7 +511,7 @@ async function handleSoul(
     ? host.monoOf?.(source.id)?.id
     : undefined;
   if (!monoId)
-    throw new Error("Only a Mono's own conversation can manage its soul");
+    throw new Error("Only a Sailor's own conversation can manage its soul");
   if (action === "soul.read") {
     const files = await host.agentFiles(monoId);
     return { file: "SOUL.md", text: files.soul, hash: files.soulHash };
@@ -598,7 +598,7 @@ async function handleMemory(
   host: AgentAppHost,
 ): Promise<unknown> {
   const monoId = host.monoOf?.(source.id)?.id;
-  if (!monoId) throw new Error("Memory belongs to the Mono's conversation");
+  if (!monoId) throw new Error("Memory belongs to the Sailor's conversation");
   const path = memoryPath(input.topic);
   const date = memoryDate(host.now?.() ?? new Date());
   const until = optionalString(input.until, "until", 10);
@@ -726,7 +726,7 @@ async function handleHabits(
     ? host.monoOf?.(source.id)?.id
     : undefined;
   if (!habits || !monoId)
-    throw new Error("Only a Mono's own conversation can manage its habits");
+    throw new Error("Only a Sailor's own conversation can manage its habits");
   const now = host.now?.() ?? new Date();
   const find = (list: Habit[]) => {
     const id = requiredString(input.id, "id", 128);
@@ -743,7 +743,7 @@ async function handleHabits(
       const schedule = habitSchedule(input.schedule);
       const habit = await habits.update(monoId, (list) => {
         if (list.length >= HABITS_MAX)
-          throw new Error(`A Mono can have at most ${HABITS_MAX} habits`);
+          throw new Error(`A Sailor can have at most ${HABITS_MAX} habits`);
         const created = newHabit(
           { name, instructions, schedule },
           now.getTime(),
@@ -839,7 +839,7 @@ async function handleArtifacts(
   host: AgentAppHost,
 ): Promise<unknown> {
   if (!(host.isMono(source.id) || host.isHabitRun?.(source.id)))
-    throw new Error("Only a Mono can create or read artifacts");
+    throw new Error("Only a Sailor can create or read artifacts");
   if (!host.artifact) throw new Error("Artifacts are unavailable");
   if (action === "artifacts.list") {
     if (!host.artifacts) throw new Error("Artifacts are unavailable");
@@ -961,7 +961,7 @@ export async function handleAgentApp(
       !host.postCard ||
       !(host.isMono(source.id) || host.isHabitRun?.(source.id))
     )
-      throw new Error("Only a Mono can put cards in its chat");
+      throw new Error("Only a Sailor can put cards in its chat");
     const card = parseCard(input);
     host.postCard(source.id, card);
     return {

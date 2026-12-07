@@ -755,7 +755,7 @@ mod tests {
                 for _ in 0..3 {
                     view.begin_measurements(window, cx);
                 }
-                // Mono rebuilds the whole group, from the prompt that opens it.
+                // Sailor rebuilds the whole group, from the prompt that opens it.
                 view.patch(
                     assistant,
                     vec![row("assistant", &format!("Answer {i}"))],

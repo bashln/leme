@@ -5,7 +5,7 @@ use serde_json::{Value, json};
 use std::sync::{Arc, Mutex, mpsc};
 struct Setup {
     window: WindowHandle<Shell>,
-    manager: Entity<Monos>,
+    manager: Entity<Crew>,
     id: String,
     project: String,
     session: i64,
@@ -72,7 +72,7 @@ fn saved_desktop_mono_opens_in_actual_manager_without_replacing_its_conversation
     };
     db.configure_agent(session.id, "codex", &settings).unwrap();
     let mut roster = Roster::default();
-    roster.monos.push(Mono {
+    roster.monos.push(Sailor {
         id: "desktop-original-mono".into(),
         session_id: Some(session.id),
         name: "Big Boss".into(),
@@ -305,7 +305,7 @@ fn detail_pages_slide_over_the_overview_and_back_without_recreating_content(
         assert_eq!(
             visual.debug_bounds(page).unwrap().left(),
             stack.left(),
-            "returning to a Mono shows its remembered page in place, without sliding"
+            "returning to a Sailor shows its remembered page in place, without sliding"
         );
         assert_eq!(s.manager.read_with(visual, |m, _| m.overview_tab), tab);
     }
@@ -353,7 +353,7 @@ fn each_mono_remembers_its_details_tab_and_open_session(cx: &mut TestAppContext)
             Some(Route::Session(session))
         )
     );
-    // An archived session falls back to the list; the other Mono keeps its tab.
+    // An archived session falls back to the list; the other Sailor keeps its tab.
     s.window
         .update(cx, |shell, w, cx| {
             s.manager.update(cx, |m, cx| m.open(&other, w, cx));
@@ -369,7 +369,7 @@ fn each_mono_remembers_its_details_tab_and_open_session(cx: &mut TestAppContext)
         .unwrap();
     cx.run_until_parked();
     assert_eq!(view(cx), (s.id.clone(), OverviewTab::Sessions, None));
-    // A card from another Mono's chat switches to that Mono's own view and
+    // A card from another Sailor's chat switches to that Sailor's own view and
     // leaves the one it came from intact.
     let pr = json!({"type":"pr", "repo":"o/r", "number":1});
     s.manager.update(cx, |m, cx| m.card_action(&other, &pr, cx));
@@ -415,7 +415,7 @@ fn a_card_switching_monos_shows_the_target_monos_habits(cx: &mut TestAppContext)
             m.habits.iter().map(|h| h.id.clone()).collect::<Vec<_>>()
         })
     };
-    // Back on the first Mono, then a card from the second's chat switches over.
+    // Back on the first Sailor, then a card from the second's chat switches over.
     s.window
         .update(cx, |_, w, cx| {
             s.manager.update(cx, |m, cx| m.open(&s.id, w, cx))
@@ -427,7 +427,7 @@ fn a_card_switching_monos_shows_the_target_monos_habits(cx: &mut TestAppContext)
     s.manager.update(cx, |m, cx| m.card_action(&other, &pr, cx));
     assert!(
         ids(cx).is_empty(),
-        "the previous Mono's habits must not linger"
+        "the previous Sailor's habits must not linger"
     );
     cx.run_until_parked();
     assert_eq!(
@@ -479,7 +479,7 @@ fn a_document_deleted_by_the_desktop_while_its_mono_is_inactive_returns_to_docum
     };
     assert!(listed(cx), "the chat's card lists the saved document");
 
-    // Open it on this Mono, then switch to another.
+    // Open it on this Sailor, then switch to another.
     let action = json!({"type":"document", "documentId":doc});
     s.manager
         .update(cx, |m, cx| m.card_action(&s.id, &action, cx));
@@ -501,7 +501,7 @@ fn a_document_deleted_by_the_desktop_while_its_mono_is_inactive_returns_to_docum
     assert_ne!(other, s.id);
 
     // The desktop deletes the artifact (src-tauri/src/artifacts.rs). Its card
-    // stays in the transcript, so the Mono keeps a placeholder entry.
+    // stays in the transcript, so the Sailor keeps a placeholder entry.
     desktop
         .execute(
             "DELETE FROM notes WHERE id = ?1 AND content_kind = 'artifact'",
@@ -936,7 +936,7 @@ fn floating_chat_leaves_the_workspace_selection_alone(cx: &mut TestAppContext) {
             let id = m.create_floating(Vec::new(), cx);
             assert_eq!(
                 m.active, before,
-                "a panel's new Mono stays out of the workspace"
+                "a panel's new Sailor stays out of the workspace"
             );
             m.open_floating(id.clone(), cx);
             assert_eq!(m.active, before);
@@ -1195,7 +1195,7 @@ fn mono_launches_ignore_tab_reveal_and_keep_the_current_chat(cx: &mut TestAppCon
                 assert_eq!(
                     shell.workspace.open_sessions(),
                     before,
-                    "a Mono launch must not create or select a tab"
+                    "a Sailor launch must not create or select a tab"
                 );
                 assert!(
                     shell.mono_session_entity(child).is_some(),
@@ -1886,7 +1886,7 @@ fn titlebar_divider_resizes_mono_details_and_closed_panels_keep_the_corner(
         let toggle = visual.debug_bounds("toggle-right-panel").unwrap();
         assert!(
             activity.right() < toggle.left(),
-            "Mono controls fit the session sidebar's minimum width"
+            "Sailor controls fit the session sidebar's minimum width"
         );
     }
     let start = visual
@@ -1999,7 +1999,7 @@ fn a_session_open_in_mono_details_keeps_its_history(cx: &mut TestAppContext) {
         .unwrap();
     visual.run_until_parked();
     // The details panel shows this session, so memory trimming must not
-    // release its transcript while the Mono view is active.
+    // release its transcript while the Sailor view is active.
     s.window
         .update(visual, |shell, _, cx| {
             assert!(shell.workspace.right_panel_open);
@@ -2329,7 +2329,7 @@ fn sidebar_mono_only_marks_unread_replies_and_swaps_the_mark_for_options_on_hove
     let row = visual.debug_bounds(row_selector).unwrap();
     assert!(visual.debug_bounds(unread_selector).is_none());
     assert!(visual.debug_bounds(options_selector).is_none());
-    // Check the painted output too: an idle Mono used to paint a gray
+    // Check the painted output too: an idle Sailor used to paint a gray
     // status dot here, even with no unread reply and no pointer over it.
     s.window
         .update(visual, |_, window, _| {
@@ -2380,8 +2380,8 @@ fn sidebar_mono_only_marks_unread_replies_and_swaps_the_mark_for_options_on_hove
     visual.simulate_click(options.center(), Default::default());
     visual.run_until_parked();
     s.manager.read_with(visual, |m, _| {
-        assert!(m.menu.is_some(), "the hover action opens Mono options");
-        assert!(m.active.is_none(), "options must not open the Mono");
+        assert!(m.menu.is_some(), "the hover action opens Sailor options");
+        assert!(m.active.is_none(), "options must not open the Sailor");
     });
 
     s.window
@@ -2411,7 +2411,7 @@ fn sidebar_mono_only_marks_unread_replies_and_swaps_the_mark_for_options_on_hove
     visual.refresh().unwrap();
     assert!(
         visual.debug_bounds(unread_selector).is_none(),
-        "a reply stays read when the Mono closes"
+        "a reply stays read when the Sailor closes"
     );
 }
 
@@ -2422,7 +2422,7 @@ fn sidebar_right_click_opens_mono_menu_outside_the_mono_and_edits_its_look(
     cx.update(input::bind);
     let s = setup(cx);
     cx.update(|cx| cx.set_reduce_motion(true));
-    // Leave the Mono, as when a session is open: only the rail remains.
+    // Leave the Sailor, as when a session is open: only the rail remains.
     s.window
         .update(cx, |_, _, cx| {
             s.manager.update(cx, |m, cx| {
@@ -2437,7 +2437,7 @@ fn sidebar_right_click_opens_mono_menu_outside_the_mono_and_edits_its_look(
     let row = s
         .manager
         .read_with(visual, |m, _| m.rail_bounds[&s.id].get())
-        .expect("the sidebar lists the Mono");
+        .expect("the sidebar lists the Sailor");
     let at = row.center();
     visual.simulate_event(gpui::MouseDownEvent {
         position: at,
@@ -2457,7 +2457,7 @@ fn sidebar_right_click_opens_mono_menu_outside_the_mono_and_edits_its_look(
     // plus the custom swatch, all in single rows.
     let first = visual
         .debug_bounds("mono-mascot-0")
-        .expect("right-click opens the Mono's menu");
+        .expect("right-click opens the Sailor's menu");
     let last = visual.debug_bounds("mono-mascot-9").unwrap();
     assert_eq!(first.top(), last.top());
     assert_eq!(first.size.height, px(32.));
@@ -2556,7 +2556,7 @@ fn habits_and_documents_search_like_sessions(cx: &mut TestAppContext) {
 
 /// A delegated session interrupted by an app restart reports its turn as
 /// unfinished, and the read call it offers names the project a multi-project
-/// Mono needs.
+/// Sailor needs.
 #[gpui::test]
 fn completion_report_flags_an_interrupted_child_and_names_its_project(cx: &mut TestAppContext) {
     let s = setup(cx);
@@ -2616,7 +2616,7 @@ fn completion_report_flags_an_interrupted_child_and_names_its_project(cx: &mut T
             .iter()
             .find(|message| message.text.starts_with("[Delegated work completed]"))
             .map(|message| message.text.clone())
-            .expect("the completion report is queued for the Mono");
+            .expect("the completion report is queued for the Sailor");
         assert!(
             report.contains(&format!(
                 "Session {child}: Child\n(its latest turn did not finish: the app quit or restarted while it was running. This is the last message it wrote, not a final answer:)"
@@ -2664,7 +2664,7 @@ fn completion_is_held_until_the_child_settles(
         .unwrap()
         .unwrap();
     cx.run_until_parked();
-    let delivered = |m: &Monos| {
+    let delivered = |m: &Crew| {
         m.roster
             .get(&s.id)
             .unwrap()
@@ -2672,7 +2672,7 @@ fn completion_is_held_until_the_child_settles(
             .iter()
             .any(|message| message.text.starts_with("[Delegated work completed]"))
     };
-    let completed = |m: &Monos| {
+    let completed = |m: &Crew| {
         m.roster
             .get(&s.id)
             .unwrap()
@@ -2808,7 +2808,7 @@ fn completion_report_flags_a_child_stopped_before_a_restart(cx: &mut TestAppCont
             .iter()
             .find(|message| message.text.starts_with("[Delegated work completed]"))
             .map(|message| message.text.clone())
-            .expect("the completion report is queued for the Mono");
+            .expect("the completion report is queued for the Sailor");
         assert!(
             report.ends_with(&format!(
                 "Session {child}: Child\n(its latest turn did not finish: it was stopped. This is the last message it wrote, not a final answer:)\n\n{progress}"

@@ -319,7 +319,7 @@ export function SessionFrame({
    *  It takes the place of this frame's own. */
   nativeHeaderHeight?: number;
   /** Draws no header or composer of its own, as for a native header, for
-   *  screens that bring their own frame or none (the Monos-only layout). */
+   *  screens that bring their own frame or none (the Crew-only layout). */
   standAside?: boolean;
 }) {
   const colors = useColors();
@@ -450,7 +450,7 @@ export function SessionFrame({
           key: sharedTrailingKey(layer.path, layer.chrome),
           still: false,
         }));
-  // The menu button opens the drawer of projects and monos.
+  // The menu button opens the drawer of projects and crew.
   const drawer = useDrawerActions();
   // Dotted while a mono has a reply the user hasn't seen.
   const unread = useAnyUnreadMono();
@@ -570,7 +570,7 @@ export function SessionFrame({
       <JumpToEndContext value={jump}>
         <SessionLayoutContext value={layout}>
           {/* No textInputNativeID: with it, iOS gives the focused composer an
-              invisible accessory view and defers its blur a frame. A Mono's
+              invisible accessory view and defers its blur a frame. A Sailor's
               chat popped mid-edit then keeps the keyboard over the list, and
               the next chat's field can't take focus. It only carries an
               offset, which nothing here sets. */}
@@ -642,7 +642,7 @@ export function SessionFrame({
                 <View>
                   <CircleButton
                     icon="sidebar"
-                    label={unread ? "Projects and monos, new replies" : "Projects and monos"}
+                    label={unread ? "Projects and crew, new replies" : "Projects and crew"}
                     onPress={drawer.open}
                   />
                   {unread ? <UnreadDot /> : null}
@@ -755,7 +755,7 @@ export function SessionFrame({
 export function useKeyboardLift(offset: number, owner?: RefObject<TextInput | null>) {
   const height = useSharedValue(0);
   const progress = useSharedValue(0);
-  // With an owner, only the keyboard raised for it. A Mono's chat popped
+  // With an owner, only the keyboard raised for it. A Sailor's chat popped
   // mid-edit takes its keyboard out sideways with it, so the keyboard's
   // height holds until the pop ends; the list's search would wait over it,
   // then drop.
