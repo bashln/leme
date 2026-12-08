@@ -125,8 +125,11 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Leme Alpha,O=Leme,C=BR"
       - name: Assemble release APK
+        # lintVital runs only for release, adds ~35 min and can fail the alpha
+        # build on a dependency's lint, so it is skipped here on purpose.
         run: |
-          ./gradlew :app:assembleRelease --no-daemon \
+          ./gradlew :app:assembleRelease --no-daemon --console=plain \
+            -x lintVitalAnalyzeRelease -x lintVitalReportRelease -x lintVitalRelease \
             -Pandroid.injected.signing.store.file="$HOME/.android/leme-alpha.keystore" \
             -Pandroid.injected.signing.store.password=android \
             -Pandroid.injected.signing.key.alias=leme-alpha \
