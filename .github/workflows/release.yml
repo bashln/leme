@@ -119,6 +119,7 @@ jobs:
       # store. Store signing needs the keystore from the vault.
       - name: Create a throwaway signing key
         run: |
+          mkdir -p "$HOME/.android"
           keytool -genkeypair -keystore "$HOME/.android/leme-alpha.keystore" \
             -storepass android -keypass android -alias leme-alpha \
             -keyalg RSA -keysize 2048 -validity 10000 \
