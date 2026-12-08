@@ -72,7 +72,7 @@ jobs:
   android:
     needs: check-version
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -128,7 +128,11 @@ jobs:
         # lintVital runs only for release, adds ~35 min and can fail the alpha
         # build on a dependency's lint, so it is skipped here on purpose.
         run: |
+          # arm64 only. One ABI instead of four makes the build four times
+          # faster, and arm64 covers modern phones. Lint vital is skipped for
+          # this alpha variant; a store build runs it across every ABI.
           ./gradlew :app:assembleRelease --no-daemon --console=plain \
+            -PreactNativeArchitectures=arm64-v8a \
             -x lintVitalAnalyzeRelease -x lintVitalReportRelease -x lintVitalRelease \
             -Pandroid.injected.signing.store.file="$HOME/.android/leme-alpha.keystore" \
             -Pandroid.injected.signing.store.password=android \
