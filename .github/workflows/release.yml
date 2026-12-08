@@ -112,13 +112,29 @@ jobs:
       - name: Build the Rust link module
         run: npm run native:android
         working-directory: mobile
-      - name: Assemble debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon
+      # A debug APK boots the Expo dev launcher, which needs Metro on the same
+      # network, so it does not start for a tester. The release variant embeds
+      # the JavaScript and starts the app directly. It is signed with a
+      # throwaway keystore here, so it installs by sideload and cannot go to a
+      # store. Store signing needs the keystore from the vault.
+      - name: Create a throwaway signing key
+        run: |
+          keytool -genkeypair -keystore "$HOME/.android/leme-alpha.keystore" \
+            -storepass android -keypass android -alias leme-alpha \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Leme Alpha,O=Leme,C=BR"
+      - name: Assemble release APK
+        run: |
+          ./gradlew :app:assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$HOME/.android/leme-alpha.keystore" \
+            -Pandroid.injected.signing.store.password=android \
+            -Pandroid.injected.signing.key.alias=leme-alpha \
+            -Pandroid.injected.signing.key.password=android
         working-directory: mobile/android
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
-          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          path: mobile/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
   publish:
@@ -132,7 +148,7 @@ jobs:
       - name: Name the artifacts and checksum them
         run: |
           cd dist
-          mv app-debug.apk "Leme-${GITHUB_REF_NAME#v}-alpha.apk"
+          mv app-release.apk "Leme-${GITHUB_REF_NAME#v}-alpha.apk"
           find . -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
           cat SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
@@ -143,8 +159,9 @@ jobs:
             Leme ${{ github.ref_name }}.
 
             Linux: `.deb` and AppImage. The AppImage expects the host WebKitGTK 4.1.
-            Android: `Leme-<version>-alpha.apk`, a debug build signed with the
-            debug key. Sideload it: `adb install -r Leme-<version>-alpha.apk`.
+            Android: `Leme-<version>-alpha.apk`, a standalone release build
+            signed with a throwaway key. Sideload it with
+            `adb install -r Leme-<version>-alpha.apk`.
             Servers: `leme-host-<target>.tar.gz` runs the agents without a window.
 
             Automatic updates are not configured yet, so this release installs

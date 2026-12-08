@@ -10,6 +10,15 @@ the upstream.
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-08
+
+### Fixed
+
+- The alpha APK was a debug build, so it booted the Expo dev launcher and asked
+  for a Metro server instead of starting the app. The release job now builds the
+  release variant, which embeds the JavaScript, and signs it with a throwaway
+  key. A tester can sideload it without a store account.
+
 ## [0.1.2] - 2026-12-08
 
 ### Added
