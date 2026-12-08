@@ -10,6 +10,20 @@ the upstream.
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-08
+
+### Added
+
+- The release publishes the Android APK next to the Linux packages, so alpha
+  testers install from the release page instead of a CI artifact.
+- Green dependency updates merge automatically; a major bump stops and asks.
+- CodeQL, secret scanning and push protection are enabled on the repository.
+
+### Changed
+
+- The agents are the Crew and one agent is a Sailor in every user-visible
+  string.
+
 ## [0.1.1] - 2026-12-07
 
 ### Fixed

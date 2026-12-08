@@ -69,17 +69,70 @@ jobs:
             build/host-packages/*.sha256
           if-no-files-found: error
 
+  android:
+    needs: check-version
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            mobile/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android,i686-linux-android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+        working-directory: mobile
+      - name: Generate native project
+        run: npx expo prebuild --platform android --clean --no-install
+        working-directory: mobile
+      - name: Install NDK and CMake
+        run: |
+          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          manager="$(ls -1d "$sdk"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -1)"
+          ndk=""
+          catalog="mobile/android/gradle/libs.versions.toml"
+          if [ -f "$catalog" ]; then
+            ndk="$(sed -n 's/^ndkVersion[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$catalog" | head -1)"
+          fi
+          [ -n "$ndk" ] || ndk="27.1.12297006"
+          yes | "$manager" --licenses > /dev/null || true
+          "$manager" --install "ndk;$ndk" "cmake;3.22.1" > /dev/null
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$sdk/ndk/$ndk" >> "$GITHUB_ENV"
+      - name: Build the Rust link module
+        run: npm run native:android
+        working-directory: mobile
+      - name: Assemble debug APK
+        run: ./gradlew :app:assembleDebug --no-daemon
+        working-directory: mobile/android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
   publish:
-    needs: [linux, host]
+    needs: [linux, host, android]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true
-      - name: Checksums
+      - name: Name the artifacts and checksum them
         run: |
           cd dist
+          mv app-debug.apk "Leme-${GITHUB_REF_NAME#v}-alpha.apk"
           find . -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
           cat SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
@@ -90,6 +143,8 @@ jobs:
             Leme ${{ github.ref_name }}.
 
             Linux: `.deb` and AppImage. The AppImage expects the host WebKitGTK 4.1.
+            Android: `Leme-<version>-alpha.apk`, a debug build signed with the
+            debug key. Sideload it: `adb install -r Leme-<version>-alpha.apk`.
             Servers: `leme-host-<target>.tar.gz` runs the agents without a window.
 
             Automatic updates are not configured yet, so this release installs
