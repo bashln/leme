@@ -9,3 +9,4 @@ runtime	env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE node_modules/.bin/vite
 rust-test	env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE cargo test --workspace > "${TMPDIR:-/tmp}/monocode-rust-test.log" 2>&1 || { tail -40 "${TMPDIR:-/tmp}/monocode-rust-test.log"; exit 1; }
 readiness	bin/readiness
 host-tests	env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null npm run test:host > "${TMPDIR:-/tmp}/leme-host-tests.log" 2>&1 || { tail -40 "${TMPDIR:-/tmp}/leme-host-tests.log"; exit 1; }
+mobile-tests	cd mobile && npm test > "${TMPDIR:-/tmp}/leme-mobile-tests.log" 2>&1 || { tail -40 "${TMPDIR:-/tmp}/leme-mobile-tests.log"; exit 1; }

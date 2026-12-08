@@ -43,6 +43,10 @@ lines on failure. Success keeps a stable hash; failure arrives with a trail.
 passing in isolation. The cap is an environment fix, not a retry: a real failure
 still fails, and the suite stays deterministic enough for a baseline.
 
+`mobile-tests` runs the phone app's own suite. Its vitest config points at
+`mobile/` and pins one worker, because the tests render React Native surfaces in
+happy-dom and contend badly when parallel.
+
 `host-tests` clears `GIT_*` and `core.hooksPath`. The host tests create temporary
 repositories and run `git commit` inside them; a developer's global hooks (this
 machine runs a gate on every commit) would otherwise fire in the fixture and fail

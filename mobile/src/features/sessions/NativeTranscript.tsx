@@ -82,7 +82,7 @@ type Props = ViewProps & {
   onScrollState: (event: NativeSyntheticEvent<{ away: boolean; log?: string }>) => void;
 };
 const NativeView = hasNativeTranscript
-  ? requireNativeView<Props>("LemeLink")
+  ? requireNativeView<Props>("MonocodeLink")
   : null;
 
 /** React owns chrome and occasional interactions. Native owns all transcript data. */

@@ -8,7 +8,7 @@ type Props = ViewProps & {
   onEnterTypingPosture: () => void;
 };
 const NativeView = hasTypingPosture
-  ? requireNativeView<Props>("LemeLink", "TypingPostureView")
+  ? requireNativeView<Props>("MonocodeLink", "TypingPostureView")
   : null;
 
 /** A newer native build adds hinge support; older builds simply omit it. */

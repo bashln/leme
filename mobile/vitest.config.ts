@@ -21,7 +21,7 @@ export default defineConfig({
     include: [
       "tests/**/*.test.ts",
       "tests/**/*.test.tsx",
-      "../tests/mobile/**/*.test.ts",
+      "src/**/*.test.ts",
     ],
     maxWorkers: 1,
     minWorkers: 1,

@@ -29,7 +29,6 @@
       },
       "predictiveBackGestureEnabled": false,
       "blockedPermissions": [
-        "android.permission.RECORD_AUDIO",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.FOREGROUND_SERVICE",
@@ -75,7 +74,7 @@
         "expo-camera",
         {
           "cameraPermission": "Scan the pairing code from your Leme desktop.",
-          "recordAudioAndroid": false,
+          "recordAudioAndroid": true,
           "barcodeScannerEnabled": true
         }
       ],
@@ -89,13 +88,22 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Dictate messages to your Leme sessions.",
-          "recordAudioAndroid": false,
+          "microphonePermission": "Talk to your crew instead of typing.",
+          "recordAudioAndroid": true,
           "enableBackgroundRecording": false,
           "enableBackgroundPlayback": false
         }
       ],
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Talk to your crew instead of typing.",
+          "speechRecognitionPermission": "Turn what you say into a message for the crew.",
+          "androidSpeechServicePackages": ["com.google.android.googlequicksearchbox"]
+        }
+      ],
+      "./plugins/withVoicePermissions"
     ],
     "experiments": {
       "typedRoutes": true,
