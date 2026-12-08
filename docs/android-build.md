@@ -34,6 +34,26 @@ npm run native:android
 cd android && ./gradlew :app:assembleDebug
 ```
 
+## Installing on a phone
+
+`adb` keeps no device list between runs. Pairing stores a key, not an address,
+and wireless debugging changes its port every time it is toggled, so
+`adb connect <host:port>` is needed for each new session. mDNS discovery is the
+only automatic path. It does not cross subnets or a VPN, so a laptop on the
+same network sees the phone and a remote server does not.
+
+`bin/android-install` remembers the address once, tries mDNS when there is no
+saved one, connects, installs the alpha APK and verifies the package:
+
+```bash
+bin/android-install              # reuse the saved address, else mDNS
+bin/android-install 192.168.0.42:41234
+```
+
+For a stable address, `adb tcpip 5555` on the phone fixes the port. Leme's own
+pairing in Settings → Mobile is a different channel. It authenticates the app to
+the host over QUIC and the app stores it, so adb cannot use it.
+
 ## Identity
 
 `mobile/app.json` owns the Android identity: package id `dev.leme.mobile`, scheme

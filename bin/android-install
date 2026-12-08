@@ -1,0 +1,57 @@
+#!/bin/sh
+# android-install - put the current alpha APK on a wireless device.
+#
+# adb keeps no list of devices between runs. Pairing stores a key, not an
+# address, and the wireless debugging port changes every time it is toggled.
+# This script remembers the last address once and reuses it. Without a saved
+# address it asks mDNS.
+set -eu
+
+ADB=${ADB:-adb}
+version=$(sed -n 's/.*"version": "\([0-9][^"]*\)".*/\1/p' src-tauri/tauri.conf.json | head -1)
+apk=${APK:-"dist/Leme-$version-alpha.apk"}
+state=${XDG_CONFIG_HOME:-$HOME/.config}/leme/android-device
+
+usage() {
+  echo "usage: $0 [host:port]" >&2
+  echo "  no argument: reuse the saved address, else ask mDNS" >&2
+}
+
+case ${1:-} in
+  -h | --help) usage; exit 0 ;;
+esac
+
+addr=${1:-}
+if [ -z "$addr" ] && [ -f "$state" ]; then
+  addr=$(cat "$state")
+  echo "using saved address $addr"
+fi
+if [ -z "$addr" ]; then
+  addr=$($ADB mdns services 2>/dev/null | awk '/_adb-tls-connect/ {print $3; exit}' || true)
+  [ -n "$addr" ] && echo "discovered $addr over mDNS"
+fi
+if [ -z "$addr" ]; then
+  echo "No device address. adb does not keep one between runs." >&2
+  echo "Run 'adb pair <ip>:<pair-port>' once, then 'adb connect <ip>:<port>'," >&2
+  echo "or pass the address: $0 192.168.0.42:41234" >&2
+  exit 1
+fi
+
+mkdir -p "$(dirname "$state")"
+printf '%s\n' "$addr" > "$state"
+
+$ADB connect "$addr" > /dev/null
+if ! $ADB devices | awk 'NR > 1 && $2 == "device"' | grep -q .; then
+  echo "Connected to $addr but no device reports ready. Wake it and try again." >&2
+  $ADB devices
+  exit 1
+fi
+
+if [ ! -f "$apk" ]; then
+  echo "APK not found at $apk. Download it from the release page first." >&2
+  exit 1
+fi
+
+$ADB install -r "$apk"
+$ADB shell pm list packages | grep -q 'dev.leme.mobile' &&
+  echo "Leme is installed on the device."
