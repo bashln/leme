@@ -8,6 +8,8 @@
 # gate contra um worktree sem ler checks.tsv que o agente pode reescrever.
 set -eu
 
+# The repo is optional and comes before the flags, but the contract documents
+# `bin/trust-check --baseline`: accept a flag in the first position too.
 repo=.
 case ${1:-} in
   '' | --*) ;;

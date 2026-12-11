@@ -24,6 +24,5 @@ export default defineConfig({
       "src/**/*.test.ts",
     ],
     maxWorkers: 1,
-    minWorkers: 1,
   },
 });

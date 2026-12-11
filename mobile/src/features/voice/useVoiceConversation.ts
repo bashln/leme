@@ -10,6 +10,7 @@ import {
   stopConversation,
   voiceTransition,
   type VoiceEffect,
+  type VoiceEvent,
   type VoiceState,
 } from "./voiceLoop";
 
@@ -31,47 +32,52 @@ type Options = {
  */
 export function useVoiceConversation({ onSend, onInterrupt, language }: Options) {
   const [state, setState] = useState<VoiceState>("idle");
-  const stateRef = useRef<VoiceState>("idle");
   const [heard, setHeard] = useState("");
+  const stateRef = useRef<VoiceState>("idle");
+  // Playback callbacks fire after this render, so they reach the loop through a
+  // ref instead of capturing a stale dispatch.
+  const stepRef = useRef<(event: VoiceEvent) => void>(() => {});
 
-  const apply = useCallback((effects: VoiceEffect[]) => {
-    for (const effect of effects) {
-      switch (effect.type) {
-        case "startListening":
-          ExpoSpeechRecognitionModule.start({
-            lang: language,
-            interimResults: true,
-            continuous: true,
-            // Android ends a session on silence; the next utterance restarts it.
-            requiresOnDeviceRecognition: false,
-            addsPunctuation: true,
-          });
-          break;
-        case "stopListening":
-          ExpoSpeechRecognitionModule.stop();
-          break;
-        case "send":
-          onSend(effect.text);
-          break;
-        case "interruptTurn":
-          onInterrupt();
-          break;
-        case "speak":
-          speak(effect.text, {
-            language,
-            onDone: () => dispatch({ type: "spoke" }),
-            onFailed: () => dispatch({ type: "spoke" }),
-          });
-          break;
-        case "stopSpeaking":
-          stopSpeaking();
-          break;
+  const apply = useCallback(
+    (effects: VoiceEffect[]) => {
+      for (const effect of effects) {
+        switch (effect.type) {
+          case "startListening":
+            ExpoSpeechRecognitionModule.start({
+              lang: language,
+              interimResults: true,
+              continuous: true,
+              requiresOnDeviceRecognition: false,
+              addsPunctuation: true,
+            });
+            break;
+          case "stopListening":
+            ExpoSpeechRecognitionModule.stop();
+            break;
+          case "send":
+            onSend(effect.text);
+            break;
+          case "interruptTurn":
+            onInterrupt();
+            break;
+          case "speak":
+            speak(effect.text, {
+              language,
+              onDone: () => stepRef.current({ type: "spoke" }),
+              onFailed: () => stepRef.current({ type: "spoke" }),
+            });
+            break;
+          case "stopSpeaking":
+            stopSpeaking();
+            break;
+        }
       }
-    }
-  }, [language, onInterrupt, onSend]);
+    },
+    [language, onInterrupt, onSend],
+  );
 
-  const dispatch = useCallback(
-    (event: Parameters<typeof voiceTransition>[1]) => {
+  const step = useCallback(
+    (event: VoiceEvent) => {
       const next = voiceTransition(stateRef.current, event);
       stateRef.current = next.state;
       setState(next.state);
@@ -80,19 +86,23 @@ export function useVoiceConversation({ onSend, onInterrupt, language }: Options)
     [apply],
   );
 
+  useEffect(() => {
+    stepRef.current = step;
+  }, [step]);
+
   useSpeechRecognitionEvent("result", (event) => {
     const text = event.results?.[0]?.transcript ?? "";
     setHeard(text);
-    if (event.isFinal && text.trim()) dispatch({ type: "utterance", text });
+    if (event.isFinal && text.trim()) step({ type: "utterance", text });
   });
 
   useSpeechRecognitionEvent("speechstart", () => {
     // Talking over the reply is the interruption signal.
-    if (stateRef.current === "speaking") dispatch({ type: "bargeIn" });
+    if (stateRef.current === "speaking") step({ type: "bargeIn" });
   });
 
   useSpeechRecognitionEvent("error", () => {
-    if (stateRef.current === "listening") dispatch({ type: "stopped" });
+    if (stateRef.current === "listening") step({ type: "stopped" });
   });
 
   const start = useCallback(() => {
@@ -111,14 +121,17 @@ export function useVoiceConversation({ onSend, onInterrupt, language }: Options)
 
   /** Call when the assistant turn settles, with the text that was produced. */
   const replyReady = useCallback(
-    (text: string) => dispatch({ type: "replyReady", text }),
-    [dispatch],
+    (text: string) => step({ type: "replyReady", text }),
+    [step],
   );
 
-  useEffect(() => () => {
-    ExpoSpeechRecognitionModule.abort();
-    stopSpeaking();
-  }, []);
+  useEffect(
+    () => () => {
+      ExpoSpeechRecognitionModule.abort();
+      stopSpeaking();
+    },
+    [],
+  );
 
   return { state, heard, start, stop, replyReady };
 }
